@@ -15,7 +15,9 @@ Figure~\ref{fig:matched} illustrates the design. With identical training pairs, 
 \label{fig:matched}
 \end{figure}
 
-The pre-registered secondary test asked whether the \emph{conditioning change}, $\Delta = \text{M1-iter} - \text{M1-ctrl}$, is low-rank. Run iteratively without this change, M1-ctrl reaches only 0.4075 recall@5, against 0.7475 for M1-iter. Recovery is the fraction of this gap that a graft closes. On the tuning set, rank 1 recovered 72.8\% and rank 2 85.1\%, so $r^*_{0.8}=2$. On the test set, the rank-2 graft recovered 86.8\% of the gap (CI $[77.7\%, 95.8\%]$), against 7\% for a random rank-2 change of the same norm (one draw, tuning set). The selected rank met the protocol's upper limit of eight and the test interval exceeded its lower-bound criterion of 50\%. The interval includes values below 80\%, the tuning threshold. This establishes sufficiency for substantial recovery. The necessity of the retained components has yet to be tested. Conversely, conditioning slightly reduces one-shot quality: M1-iter run one-shot reached 0.685, against 0.7075 for M1-ctrl (descriptive).
+The registered secondary test measured recovery for the difference between M1-iter and M1-ctrl. Run iteratively without this change, M1-ctrl reaches only 0.4075 recall@5, against 0.7475 for M1-iter. Recovery is the fraction of this gap that a graft closes. On the tuning set, rank 1 recovered 72.8\% and rank 2 85.1\%, so $r^*_{0.8}=2$. On the test set, the rank-2 graft recovered 86.8\% of the gap (CI $[77.7\%, 95.8\%]$), against 7\% for a random rank-2 change of the same norm (one draw, tuning set).
+
+The selected rank met the protocol's upper limit of eight and the test interval exceeded its lower-bound criterion of 50\%. The interval includes values below 80\%, the tuning threshold. This establishes sufficiency for substantial recovery. The necessity of the retained components has yet to be tested. Conversely, conditioning slightly reduces one-shot quality: M1-iter run one-shot reached 0.685, against 0.7075 for M1-ctrl (descriptive).
 \[
   \underbrace{\frac{0.7025-0.4075}{0.7475-0.4075}}_{\text{iterative recovery}}
   \approx 0.868,\qquad
@@ -23,7 +25,7 @@ The pre-registered secondary test asked whether the \emph{conditioning change}, 
 \]
 The two comparisons explain how high recovery can coexist with a small deficit against one-shot selection. On the 64 four-hop test questions the graft reached 0.500, between one-shot selection (0.391) and the full M1-iter (0.578) (descriptive).
 
-\section{Replication on 2WikiMultiHopQA and HotpotQA}
+\section{Replication across datasets}
 \label{sec:res_replication}
 
 The results above were obtained on MuSiQue only. A pre-registered replication repeated the rank analysis of the matched control on 2WikiMultiHopQA and HotpotQA. For each dataset, an iterative model and a pair-matched one-shot model were trained from A1 on 1,000 training questions, and their difference $\Delta$ was grafted at the fixed rank 2 onto the one-shot model, which was then run iteratively. With ten paragraphs per question, recall@5 is close to its ceiling, so the primary metric was recall@($|\text{gold}|+1$), which allows one paragraph of slack. The decision rule, fixed in advance, required on each dataset a test recovery of at least 80\% with the lower confidence bound above 50\%, and random and seed-noise controls below half of the rank-2 recovery on the tuning set. Replication required both datasets to pass.
@@ -48,7 +50,7 @@ HotpotQA & 0.839 & 0.940 & 84.4\% & 92.1\% $[81.6, 102.8]$ & 22\% & $-3$\% \\
 
 Both datasets passed (Table~\ref{tab:replication}), so the pre-registered rank-2 criterion holds on three multi-hop datasets. On the test sets, recovery remained high at recall@5 (97\% on 2WikiMultiHopQA, 98\% on HotpotQA) and at ranks 4 and 8 (98--99\%). In terms of Definition~\ref{def:functional_rank}, the conditioning change is functionally rank 2 on all three datasets. On 2WikiMultiHopQA and HotpotQA, rank 1 already exceeds the 80\% threshold on the tuning set ($r^*_{0.8}=1$; test 91\% and 84\%, descriptive), which a registered test has not yet confirmed. On HotpotQA the gap between base and full model is small (0.10), which widens the confidence interval and makes the random control less stable. The replication concerns the structure of the change, not its benefit: on these mostly two-hop datasets the iterative model did not outperform the one-shot model ($-0.011$ and $-0.004$, not significant; descriptive).
 
-\section{Earlier comparison with unmatched training data}
+\section{Earlier comparison with unmatched data}
 \label{sec:res_rank}
 
 The weight change $\Delta = \text{M1-iter} - \text{M1}$ was grafted onto M1 at ranks 1 to 16 (Equation~\ref{eq:recovery}), and the grafted model was run iteratively. Because M1 and M1-iter are the models of Section~\ref{sec:res_bottleneck}, this $\Delta$ still includes the effect of the additional training data. On the tuning set (\texttt{dev300}), M1 run iteratively reached recall@5 of 0.45, against 0.74 for M1-iter. Recovery was 74\% at rank 1, 95\% at rank 2 and 97\% at ranks 4 and 8, so $r^*_{0.8}=2$; ranks 2 to 8 differ by about two questions, which indicates a plateau from rank 2 rather than a strict ordering. A random rank-4 change of the same norm (one draw, tuning set) recovered 9\%. On the test set, the rank-2 graft recovered 84.7\% of the gain (CI $[73.6\%, 96.2\%]$) and remained below the full model (14 vs 31 discordant questions, $p=0.016$).

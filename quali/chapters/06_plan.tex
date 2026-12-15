@@ -37,7 +37,7 @@ Each follow-up experiment will be pre-registered with the protocol of Section~\r
 Experiment & Question & Design & Decision rule & Expected outcome \\
 \midrule
 W1. Direct training &
-Can the conditioning change be learned directly as a low-rank adapter instead of being extracted by SVD? &
+Can direct LoRA training match extraction? &
 Train LoRA adapters \cite{hu2022lora} of rank 1, 2 and 4 on M1-ctrl with M1-iter's conditioned pairs (same order and schedule, three seeds); compare with the extracted rank-2 graft and with full fine-tuning on the three datasets. Principal angles between the learned and extracted subspaces (descriptive). &
 Primary: the rank-2 LoRA, run iteratively, is non-inferior to the extracted rank-2 graft (margin 0.02 recall, one-sided 95\% bound). Secondary: recovery $\ge 0.8$ on each dataset. &
 Non-inferior; the learned directions may differ from the SVD directions \cite{biderman2024loralearnsless,shuttleworth2025illusion}. \\
@@ -55,7 +55,7 @@ Primary: F1 on questions with $\ge 3$ hops, cascade vs one-shot selection, confi
 The gain is retained, possibly smaller. \\
 \addlinespace
 W4. Geometry and location &
-Is the conditioning change also spectrally low-rank, are its directions stable across seeds and datasets, and is it located in attention or in the feed-forward matrices? &
+How concentrated, stable and localized is the update? &
 For each layer, dataset and seed: energy $E_r$, stable rank and principal angles between the rank-2 subspaces (Section~\ref{sec:bg_svd}). Baselines: seed-to-seed differences and Gaussian matrices of equal norm \cite{altaf2026noisebaseline}. A rank-0 graft (one-dimensional changes only), attention-only and feed-forward-only grafts, and single-layer grafts of the conditioning change. &
 Directions are shared if the first principal angle across seeds (and datasets) is smaller than the 5th percentile of the seed-noise baseline. The rank-0 graft recovers $<0.2$. &
 Shared across seeds, partly shared across datasets. \\
@@ -65,12 +65,6 @@ Does a change extracted on one dataset or model work on another? &
 All replication models start from A1, so $\Delta_2$ from dataset $A$ can be grafted onto the one-shot model of dataset $B$ (six ordered pairs), then onto A1 and A0. Random and seed-noise controls on the target. &
 Transfer if recovery $\ge 0.5$ with lower bound $>0.25$ and above both controls, per pair. &
 Transfer across datasets; weaker onto A0. \\
-\addlinespace
-Locked-set confirmation &
-Do the main claims hold on untouched data? &
-Reserve disjoint subsets of unused questions before follow-up work. Test rank-2 recovery, next-hop sensitivity and long-chain gain. &
-Fix one test per claim in advance and apply Holm correction across the three tests. &
-Rank-2 recovery holds; the long-chain test may be underpowered (about 200 four-hop questions). \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -88,7 +82,10 @@ Let $S_m$ be the difference in next-passage top-1 accuracy between the correct a
 
 In parallel, W4 will repeat the paired training contrast across seeds with repeated random and seed-noise draws. In addition to retaining only the leading components, we will subtract them from the full matrix updates, keeping the same bias and normalization changes. We will compare the loss in recall with that from removing equal-norm random components. A larger loss would support dependence on the leading components in these checkpoints. Strong performance from the remainder would indicate alternative ways of recovering the behaviour.
 
-Before optimizing routing, we will compare the extracted graft directly with one-shot and full iterative selection on unused four-hop questions. The primary endpoint will be the paired difference in full-support recall@5 against one-shot selection. We will report the gap to the full model with an interval and assess power before allocating scarce four-hop examples. W1 tests direct learning and W5 tests reuse. If data or compute are limited, further router optimization and the second reader will be deferred. The locked confirmation set will be reserved before any of these analyses.
+Before optimizing routing, we will compare the extracted graft directly with one-shot and full iterative selection on unused four-hop questions. The primary endpoint will be the paired difference in full-support recall@5 against one-shot selection. We will report the gap to the full model with an interval and assess power before allocating scarce four-hop examples. W1 tests direct learning and W5 tests reuse. If data or compute are limited, further router optimization and the second reader will be deferred.
+\subsection{Independent confirmation}
+
+Before any follow-up analysis, we will reserve disjoint subsets of unused MuSiQue training questions and unused development questions from 2WikiMultiHopQA and HotpotQA. We will check identifiers against earlier splits and publish the allocation before scoring. The proposed family comprises rank-2 recovery, next-hop sensitivity and four-hop gain. We will specify one test per claim and apply Holm correction across the family. The limited number of unused four-hop questions may leave that comparison underpowered. We will report its interval even if the decision is inconclusive.
 
 \section{Threats to validity}
 \label{sec:threats}

@@ -61,7 +61,8 @@
 
 %%%%%%  IDENTIFICATION  %%%%%%
 \NeedsTeXFormat{LaTeX2e}%
-\ProvidesClass{politex-xico}%
+% Local EPUSP qualification copy, loaded either from quali/ or directly.
+\ProvidesClass{\@currname}%
 	[2013/12/29 POLI-USP LaTeX Class]
 
 
@@ -240,7 +241,7 @@
 %%  Defining "POLIheader" pagestyle
 \fancypagestyle{POLIheader}{%
 	\fancyhf{} % clear all header and footer fields
-	\fancyhead[RO,LE]{\small\thepage}
+	\if@twoside\fancyhead[RO,LE]{\small\thepage}\else\fancyhead[R]{\small\thepage}\fi
 	\renewcommand{\headrulewidth}{0pt}
 	\renewcommand{\footrulewidth}{0pt}
 }
@@ -808,7 +809,7 @@
   \gdef\@chapapp{Apendice}
   \renewcommand{\anapchaptername}{\POLIappendixname}
   \global\let\@chapter\@anapchapter
-  \fancyhead[RO,LE]{\POLIannexname~\thechapter--\small\thepage}
+  \if@twoside\fancyhead[RO,LE]{\POLIannexname~\thechapter--\small\thepage}\else\fancyhead[R]{\POLIannexname~\thechapter--\small\thepage}\fi
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
   }
@@ -822,7 +823,7 @@
   \gdef\@chapapp{Referências}
   \renewcommand{\anapchaptername}{\POLIannexname}
   \global\let\@chapter\@anapchapter
-  \fancyhead[RO,LE]{\POLIbibliographyname~\small\thepage}
+  \if@twoside\fancyhead[RO,LE]{\POLIbibliographyname~\small\thepage}\else\fancyhead[R]{\POLIbibliographyname~\small\thepage}\fi
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
   }
@@ -1095,7 +1096,7 @@
     \begin{minipage}{.49\textwidth}
       \begin{espacoumemeio}
         \begin{sloppypar}
-            {\comentarioformat\ABNTcomentariodata}\\[0.3cm]
+            {\raggedright\comentarioformat\ABNTcomentariodata\par}\vspace{0.3cm}
         \end{sloppypar}
 
       \end{espacoumemeio}
@@ -1130,7 +1131,7 @@
      \vspace{1.5cm}
       \begin{espacoumemeio}
         \begin{sloppypar}
-            {\comentarioformat\ABNTcomentariodata}\\[0.3cm]
+            {\raggedright\comentarioformat\ABNTcomentariodata\par}\vspace{0.3cm}
         \end{sloppypar}
 
         \ABNTifnotempty{\ABNTareaconcdata}%
