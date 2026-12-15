@@ -105,6 +105,14 @@ Every repeated number matches the results files. The following were fixed:
   - attention and feed-forward have not been separated.
 - **Follow-up W4** now includes attention-only, feed-forward-only and single-layer grafts of the conditioning change.
 
+## 2026-12-15 — Functional rank and evidence use
+
+- Reordered the results around the matched control and replication. Both abstracts now distinguish the iterative recovery denominator from the one-shot comparison. The full iterative model supplied the long-chain and reader results.
+- Distinguished matrix-wise truncation, activation directions and behavioral specificity using task singular vectors and the two refusal studies.
+- Reconciled the exploratory status of exp02 and the predesignated secondary in exp12. The [reading guide](EXPERIMENT_MAP.md) links the reports without moving pinned experiments.
+- Proposed counterfactual context tests, complementary component removal and direct comparison of the graft on long chains. These are plans. No protocol was registered and no new data were scored.
+- Updated the one-sided page headers and title-page paragraph formatting in the qualification class and separated independent confirmation from the follow-up table.
+
 ## Open items for the author
 
 - Optional: give the schedule in calendar months once the exam date is set (the in-text reminder was removed on 2026-11-16).
