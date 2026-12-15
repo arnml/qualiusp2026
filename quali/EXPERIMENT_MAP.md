@@ -26,7 +26,7 @@
 | [exp15](../experiments/exp15_answer_f1/README.md) | Answer F1 on ≥ 3-hop (order-controlled) | Ch. 5.5 | C | +0.076 F1 [+0.041, +0.112]; top 5 beats all paragraphs with 69% fewer tokens |
 | [exp14](../experiments/exp14_benefit_router/README.md) | Benefit-router cascade | Ch. 5.6 | C (primary); secondary b fragile | +0.027 recall@5 vs one-shot at 41 of 74 passes |
 | [exp16](../experiments/exp16_rank2_replication/README.md) | Rank-2 replication on 2Wiki + HotpotQA | Ch. 5.2 | 2Wiki passed, HotpotQA numerical pass with exclusion discrepancy | rank 2 → 97.1% (2Wiki), 92.1% (HotpotQA); random ≤ 22% |
-| [exp17](../experiments/exp17_hotpot_audit/PROTOCOL.md) | Exclusion audit and new evaluation | Ch. 5.2 | retrospective subset, separate registered test | 88.6% on 335 outside-pool exp16 questions |
+| [exp17](../experiments/exp17_hotpot_audit/README.md) | Exclusion audit and new evaluation | Ch. 5.2 | registered test passed | 89.5% [78.8, 100] on 700 new questions, 88.6% on 335 retrospective questions |
 
 ## Historical studies (appendix only)
 

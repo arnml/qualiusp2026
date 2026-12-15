@@ -14,6 +14,8 @@ The ranker used 1,000 of 2,000 reserved training questions. The other 1,000 supp
 
 \textbf{2WikiMultiHopQA} \cite{ho2020twowiki} and HotpotQA each contribute 1,000 training, 300 tuning and 1,000 evaluation questions to the original replication. Each question has ten candidates. HotpotQA has two supporting passages and 2WikiMultiHopQA has two to four. The HotpotQA split excluded the earlier 1,400 development and test identifiers. The exclusion check missed a separate 4,000-question pool used for failure analysis and for fitting a pair scorer with A1 frozen. The replication models started from A1 and did not use that scorer. A1 itself had already been fine-tuned on HotpotQA training data.
 
+For a pre-registered follow-up, we excluded the union of the earlier HotpotQA splits, the exploratory pool and both replication evaluation splits. Of the 1,572 remaining validation questions, a fixed hash ordering assigned 150 to tuning and 700 to testing, leaving 722 unused. The protocol allowed a refit if we could not verify the original checkpoints. We therefore trained all three models again from the verified A1 checkpoint, using the original procedure and seeds.
+
 The repository retains split manifests and the sampling code. The retrospective audit reconstructed the exploratory pool from the pinned validation file and verified its order against the cached identifiers. The overlap and its consequences are reported in Section~\ref{sec:res_replication}.
 
 \section{Models}

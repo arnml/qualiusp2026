@@ -19,7 +19,9 @@ On MuSiQue, two models saw the same training pairs in the same order. Only one s
 
 [Experiment 12](experiments/exp12_matched_control/README.md) estimates recovery as (70.25 − 40.75) / (74.75 − 40.75). Its registered secondary passed. The primary comparison of full iteration with one-shot selection was inconclusive (+4.0 percentage points, 95% CI −0.5 to +8.5). Whether the compact update uses the meaning of the earlier evidence remains open.
 
-[Experiment 16](experiments/exp16_rank2_replication/README.md) measured 97.1% recovery on 2Wiki and 92.1% on HotpotQA with separate updates and a dataset-specific cutoff. The HotpotQA test included 665 questions from an earlier exploratory pool. On the other 335, retrospective recovery was 88.6%. [Experiment 17](experiments/exp17_hotpot_audit/PROTOCOL.md) addresses the exclusion discrepancy.
+[Experiment 16](experiments/exp16_rank2_replication/README.md) measured 97.1% recovery on 2Wiki and 92.1% on HotpotQA with separate updates and a dataset-specific cutoff. The HotpotQA test included 665 questions from an earlier exploratory pool. On the other 335, retrospective recovery was 88.6%.
+
+[Experiment 17](experiments/exp17_hotpot_audit/README.md) refitted the models and tested **700 new HotpotQA questions**. The rank-2 graft recovered **89.5%** of the iterative gap (95% CI 78.8–100). The control, graft and full model succeeded on 577, 654 and 663 questions. One-shot selection succeeded on 658. The low-rank result concerns the conditioning update under iterative inference.
 
 The full iterative model improved four-hop recall by 5.5 percentage points and answer F1 by 0.076 on questions with at least three hops. The [claim ledger](experiments/HYPOTHESES.md) records subgroup selection, null results and uncertainty.
 

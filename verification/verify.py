@@ -138,8 +138,13 @@ def recovery():
             for c in ("iter_iter", "ctrl_oneshot")]
     paired(x, y, load(folder(13)/"results/results.json")["primary_4hop"], np.random.default_rng(0))
     assert sensitivity() == load(AUDIT/"results/sensitivity.json")
-    if (AUDIT/"results/hits.json").exists():
-        assert evaluate(load(AUDIT/"results/hits.json")) == load(AUDIT/"results/results.json")
+    hits = load(AUDIT/"results/hits.json")
+    assert hits["pin"] == "8e7ecc2a489556956df6b693280b54bf90094610" and hits["reuse"] is False
+    assert set(hits["hashes"]) == {"hp_iter", "hp_ctrl", "hp_ctrl_s1"}
+    assert all(re.fullmatch("[0-9a-f]{64}", h) for h in hits["hashes"].values())
+    result = evaluate(hits)
+    assert result == load(AUDIT/"results/results.json")
+    print(f"exp17 {result['verdict']}, test recovery {result['test']['recovery']:.2%}")
 
 
 def sources():

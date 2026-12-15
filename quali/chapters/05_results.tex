@@ -48,14 +48,20 @@ HotpotQA & 0.839 & 0.940 & 84.4\% & 92.1\% $[81.6, 102.8]$ & 22\% & $-3$\% \\
 \end{tabular}
 \end{table}
 
-Both datasets met the numerical criteria (Table~\ref{tab:replication}). Recovery at the common cutoff of five was 97\% on 2WikiMultiHopQA and 98\% on HotpotQA. Rank 1 reached the tuning threshold on both datasets. Its held-out estimates of 91\% and 84\% are descriptive. The full iterative model showed no significant improvement over one-shot selection on either dataset ($-0.011$ and $-0.004$, respectively).
+Both datasets in the original replication met the numerical criteria (Table~\ref{tab:replication}). Recovery at the common cutoff of five was 97\% on 2WikiMultiHopQA and 98\% on HotpotQA. Rank 1 reached the tuning threshold on both datasets. Its held-out estimates of 91\% and 84\% are descriptive. The full iterative model showed no significant improvement over one-shot selection on either dataset ($-0.011$ and $-0.004$, respectively).
 
 \subsection{HotpotQA exclusion audit}
 \label{sec:audit}
 
 An identifier audit found that 202 of 300 tuning questions and 665 of 1,000 test questions had appeared in the exploratory pool of experiment 5. Experiment 7 reused that pool for a separate scorer. The original exclusion check covered the 1,400 identifiers in the earlier split files. It missed questions selected by the pool sampler. This limits the claim of independent evaluation. The audit found no evidence that the replication rankers trained on those validation labels.
 
-Among the 335 test questions outside the pool, the iterative control, graft and full model recovered all support on 278, 309 and 313 questions. The graft thus closed 31 of the 35 net additional successes, or 88.6\% (paired bootstrap 95\% CI $[66.7,113.2]$). Recovery on the 665 overlapping questions was 93.9\%. The subsets may differ in difficulty. Their comparison cannot identify the effect of prior exposure. These retrospective estimates leave the original result visible and motivate a new evaluation on disjoint identifiers.
+Among the 335 test questions outside the pool, the iterative control, graft and full model recovered all support on 278, 309 and 313 questions. The graft thus closed 31 of the 35 net additional successes, or 88.6\% (paired bootstrap 95\% CI $[66.7,113.2]$). Recovery on the 665 overlapping questions was 93.9\%. The subsets may differ in difficulty. Their comparison cannot identify the effect of prior exposure.
+
+\textbf{Pre-registered follow-up.} On the 150 new tuning questions, the full model exceeded the iterative control by 14 percentage points, above the required five. The graft recovered 76.2\% of that gap. Both controls fell below half that value (random 9.5\%, seed noise 4.8\%).
+
+On the 700 new test questions, the iterative control, graft and full model recovered all support on 577, 654 and 663 questions, respectively. The full-model gap was 12.3 percentage points (95\% CI $[9.7,15.0]$). The graft gained 11.0 points, closing $77/86$ of the gap, or \textbf{89.5\%} (95\% CI $[78.8,100]$). The lower bound on the gap was positive and recovery met both pre-specified thresholds. All 5,000 paired bootstrap samples had positive denominators.
+
+The one-shot control recovered all support on 658 questions, four more than the graft. The evidence supports recovery under iterative inference. It gives no reason to prefer the graft to one-shot selection on this task. Because we refitted the models as well as changing the questions, the difference from the original estimate cannot be attributed to the exclusions.
 
 \section{Earlier comparison with unmatched data}
 \label{sec:res_rank}

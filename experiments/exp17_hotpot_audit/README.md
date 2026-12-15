@@ -25,3 +25,20 @@ Run the following here to reproduce [sensitivity.json](results/sensitivity.json)
 ## Prospective evaluation
 
 The [allocation](split_ids.json) excludes the original manifests, the [pool](pool_ids.json) and both exp16 splits. Of 1,572 remaining IDs, 150 were assigned to checks and 700 to evaluation. The other 722 are outside this study. The active account required the registered refit branch with verified A1. This exercise tests new IDs on the same dataset with one fitted update.
+
+### Registered decision — passed on 2026-12-15
+
+The original checkpoints could not be verified on the mounted Drive. We refitted all three models once on a Colab T4 under the registered fallback, using PyTorch 2.14.1+cu130, Transformers 5.24.1 and NumPy 2.4.6. The [compact outcomes](results/hits.json) include the code revision, versions and SHA-256 of each fitted model. No changes to the registered split or analysis were needed.
+
+| Split | Iterative control | Rank 2 | Full | Full minus control, points (95% CI) | Recovery (95% CI) |
+|---|---:|---:|---:|---:|---:|
+| Tuning (150) | 122 | 138 | 143 | 14.0 [8.7, 20.0] | 76.2% [47.8, 100] |
+| Test (700) | 577 | 654 | 663 | 12.3 [9.7, 15.0] | 89.5% [78.8, 100] |
+
+The tuning gap exceeded five points. Random and seed-noise recovery were 9.5% and 4.8%, both below half the observed tuning recovery. The graft gained 10.7 points on tuning and 11.0 on test. Neither split had a nonpositive denominator in 5,000 paired draws. The test gap was positive throughout its interval, recovery exceeded 80% and its lower bound exceeded 50%.
+
+One-shot selection succeeded on 658/700, compared with 654/700 for the graft. These data support recovery under iterative inference. They do not establish an advantage over one-shot selection, semantic use of evidence, or the causal effect of earlier exposure. The refit and sample both changed.
+
+Reproduce [the decision](results/results.json) from this directory. Each vector encodes successes in manifest order, most significant bit first, with zero padding on the right.
+
+    uv run --frozen python analyze.py results/hits.json

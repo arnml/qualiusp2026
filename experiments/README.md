@@ -27,4 +27,4 @@ The first hash identifies the earliest protocol or design in Git. The second ide
 
 ## Follow-up
 
-[Exp17](exp17_hotpot_audit/PROTOCOL.md) was registered at 8e7ecc2 after the [adversarial review](reviews/codex_exp17_hotpot.md). It separates a retrospective analysis of exp16 from a fixed-rank evaluation on new question IDs.
+[Exp17](exp17_hotpot_audit/PROTOCOL.md) was registered at 8e7ecc2 after the [adversarial review](reviews/codex_exp17_hotpot.md). It separates a retrospective analysis of exp16 from a fixed-rank evaluation on new question IDs. The [registered test](exp17_hotpot_audit/README.md) passed with 89.5% recovery on 700 questions after a full refit.

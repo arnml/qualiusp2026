@@ -1,6 +1,6 @@
 # Experiment log: cheaper multi-hop evidence selection
 
-**2026-12-15 audit.** [Registration history](README.md) distinguishes retrospective records from original designs. [Exp17](exp17_hotpot_audit/PROTOCOL.md) excludes the exp05/07 pool missed in exp16. Historical claims below are dated.
+**2026-12-15 audit.** [Registration history](README.md) distinguishes retrospective records from original designs. [Exp17](exp17_hotpot_audit/README.md) excluded the exp05/07 pool missed in exp16. The registered refit passed on 700 new questions with 89.5% recovery [78.8, 100]. The [exp07 correction](exp07_chain_selector/README.md) fixes two displayed baselines without changing paired contrasts. Historical claims below are dated.
 
 For the qualification, see the [research questions and evidence](../quali/EXPERIMENT_MAP.md). The chronological record below preserves earlier objectives. No new experiments were scored in this revision.
 
