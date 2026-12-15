@@ -1,0 +1,13 @@
+name: Verify research record
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+      - run: uv run --project experiments/exp17_hotpot_audit --frozen python verification/verify.py
