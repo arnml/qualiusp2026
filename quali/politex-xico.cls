@@ -804,7 +804,8 @@
 }
 
 %% \appendix
-\renewcommand{\appendix}{
+\renewcommand{\appendix}{%
+  \clearpage % Finish references before changing the running header.
   \setcounter{chapter}{0}
   \resetsubcounters{chapter}
   \gdef\thechapter{\Alph{chapter}}
@@ -812,7 +813,7 @@
   \gdef\@chapapp{Apendice}
   \renewcommand{\anapchaptername}{\POLIappendixname}
   \global\let\@chapter\@anapchapter
-  \if@twoside\fancyhead[RO,LE]{\POLIannexname~\thechapter--\small\thepage}\else\fancyhead[R]{\POLIannexname~\thechapter--\small\thepage}\fi
+  \if@twoside\fancyhead[RO,LE]{\POLIappendixname~\thechapter--\small\thepage}\else\fancyhead[R]{\POLIappendixname~\thechapter--\small\thepage}\fi
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
   }
