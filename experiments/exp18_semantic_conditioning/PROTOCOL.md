@@ -33,3 +33,7 @@ Report paired discordances, bootstrap intervals, sign distribution of the intera
 ## Execution amendment 1, before any scoring
 
 Notebook 088c6bf stopped on the byte hash of the Drive tokenizer before downloading MuSiQue or loading the evaluation models. A1 weights matched. Keep the registered input sequences fixed. Require the same sorted 30,522-entry vocabulary digest and the exact registered hashes of all questions, all 20 passages per question and all five prefixes, plus the complete manifest comparison before scoring. Record the actual tokenizer file digest in output. If these inputs differ, stop. This permits serialization differences only insofar as the actual scored inputs stay identical. No change to examples, model selection, endpoints, decision rule or bootstrap.
+
+## Execution amendment 2, before fitting or scoring
+
+Notebook 94bceff verified the vocabulary and dataset, selected the registered refit branch, then stopped creating the nested input folder. Create the missing parent directories, reuse only the byte-verified training file and display subprocess progress. The registration and analysis are unchanged.

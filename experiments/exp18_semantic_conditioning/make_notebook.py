@@ -39,7 +39,11 @@ train=work/'musique_ans_v1.0_train.jsonl'
 url='https://huggingface.co/datasets/bdsaglam/musique/resolve/22873a405dd809893b22ada0b499299fb612d2df/'+train.name
 print('Downloading MuSiQue')
 try:
-    run('curl','-fsSL','--retry','2','-o',str(train),url)
+    cached=next((p for p in Path('/content').glob('tmp*/'+train.name) if sha(p)=='83a75b1e11e4e9bb8f8308e72ac40ca617ae4431b3a0d955b61cab259248490a'),None)
+    if cached:
+        shutil.copyfile(cached,train)
+    else:
+        run('curl','-fsSL','--retry','2','-o',str(train),url)
     assert sha(train)=='83a75b1e11e4e9bb8f8308e72ac40ca617ae4431b3a0d955b61cab259248490a'
 except (subprocess.CalledProcessError,AssertionError):
     run('gdown','-q','1tGdADlNjWFaHLeZZGShh2IRcpO6Lv24h','-O','musique.zip')
@@ -63,7 +67,7 @@ if not reuse:
     for file in ('train.py','data.py','split_ids.json'):
         (fit/file).write_bytes(subprocess.check_output(['git','show',e12+':experiments/exp12_matched_control/'+file]))
     source=fit.parent/'exp08_musique/data'
-    source.mkdir(exist_ok=True)
+    source.mkdir(parents=True,exist_ok=True)
     ids=set(json.loads((fit/'split_ids.json').read_bytes())['train'])
     subset=source/train.name
     subset.write_bytes(b''.join(line for line in train.open('rb') if json.loads(line)['id'] in ids))
@@ -71,7 +75,11 @@ if not reuse:
     os.environ['MODELS_DIR']=str(models)
     for mode,tag in zip(('ctrl','iter'),tags):
         if not (models/tag/'model/model.safetensors').exists():
-            run(sys.executable,str(fit/'train.py'),'--mode',mode,'--tag',tag,'--seed','0','--n-questions','1000')
+            training=subprocess.Popen([sys.executable,'-u',str(fit/'train.py'),'--mode',mode,'--tag',tag,'--seed','0','--n-questions','1000'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+            for msg in training.stdout:
+                if 'it/s' not in msg:
+                    print(msg,end='',flush=True)
+            assert training.wait()==0
         print('Finished',tag)
 os.environ['MODELS_DIR']=str(models)
 meta=dict(pin=PIN,tokenizer_sha=tokenizer_sha,reuse=reuse,hashes=hashes(models),versions=[torch.__version__,transformers.__version__,np.__version__])
