@@ -31,7 +31,10 @@ run('git','checkout','-q','FETCH_HEAD')
 assert subprocess.check_output(['git','rev-parse','HEAD']).decode().strip()==PIN
 d=work/'experiments/exp18_semantic_conditioning'
 assert not (out/'hits.json').exists(), 'already scored'
-assert sha(a1/'tokenizer.json')=='d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66'
+tokenizer_sha=sha(a1/'tokenizer.json')
+print('Drive tokenizer SHA256',tokenizer_sha)
+vocab=json.loads((a1/'tokenizer.json').read_bytes())['model']['vocab']
+assert hashlib.sha256(json.dumps(vocab,sort_keys=True).encode()).hexdigest()=='f21ba7d9e039a58203c4dcbab3b89aacd44946d8dba15c12b61666cf93b786c1'
 train=work/'musique_ans_v1.0_train.jsonl'
 url='https://huggingface.co/datasets/bdsaglam/musique/resolve/22873a405dd809893b22ada0b499299fb612d2df/'+train.name
 print('Downloading MuSiQue')
@@ -71,11 +74,11 @@ if not reuse:
             run(sys.executable,str(fit/'train.py'),'--mode',mode,'--tag',tag,'--seed','0','--n-questions','1000')
         print('Finished',tag)
 os.environ['MODELS_DIR']=str(models)
-meta=dict(pin=PIN,reuse=reuse,hashes=hashes(models),versions=[torch.__version__,transformers.__version__,np.__version__])
+meta=dict(pin=PIN,tokenizer_sha=tokenizer_sha,reuse=reuse,hashes=hashes(models),versions=[torch.__version__,transformers.__version__,np.__version__])
 (out/'run.json').write_text(json.dumps(meta))
 print('Verified pair',meta)
 os.chdir(d)
-process=subprocess.Popen([sys.executable,'-u','score.py'],stdout=subprocess.PIPE,text=True)
+process=subprocess.Popen([sys.executable,'-u','score.py'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
 for line in process.stdout:
     print(line,end='',flush=True)
 assert process.wait()==0

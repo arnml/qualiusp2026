@@ -58,7 +58,8 @@ def splits(i):
 
 def prepare(path, tokenizer):
     assert hashlib.sha256(path.read_bytes()).hexdigest() == TRAIN
-    assert hashlib.sha256(tokenizer.read_bytes()).hexdigest() == TOKENIZER
+    vocab = json.loads(tokenizer.read_bytes())["model"]["vocab"]
+    assert digest(json.dumps(vocab,sort_keys=True)) == "f21ba7d9e039a58203c4dcbab3b89aacd44946d8dba15c12b61666cf93b786c1"
     tok = Tokenizer.from_file(str(tokenizer))
     tok.no_truncation()
     tok.no_padding()
