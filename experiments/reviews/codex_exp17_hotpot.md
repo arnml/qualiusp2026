@@ -1,0 +1,9 @@
+### Adversarial review
+
+The null is that the graft does not reliably recover an iterative advantage on previously unexposed HotpotQA IDs. Removing known overlaps improves the audit, but it does not create an independent dataset: the remaining questions share the same validation source, task format, adapted A1, and model development history. A positive result would therefore support a narrow within-family claim. It would not establish generalization beyond HotpotQA or prove that prior ID exposure affected exp16.
+
+The recovery ratio is especially fragile. The tuning gate requires a 0.05 gap, but the test only requires a positive lower gap bound; a small test gap could still produce a large, noisy ratio. Setting bootstrap ratios to zero when their denominators are nonpositive makes the interval depend on a discontinuous convention. The single seed and reused checkpoints also leave training variation unresolved. Retrospective overlap differences may reflect question difficulty rather than exposure.
+
+### Fixes before scoring
+
+Freeze and publish the exact normalized exclusion IDs, SHA256 ordering, split IDs, file hashes, checkpoint provenance, and control definitions. Specify that nonpositive real recovery fails the tuning control gate. Report test full, control, and graft scores, the absolute graft gain, gap intervals, ratio interval, and the fraction of bootstrap draws with nonpositive denominators. Keep every stated threshold and failure rule unchanged. Label a pass as evidence for this fixed HotpotQA split and model run; treat the exp16 subsets strictly as sensitivity analyses.
