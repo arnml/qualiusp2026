@@ -1,0 +1,70 @@
+{
+  "A0_output": {
+    "auc": 0.8245894633599552,
+    "top3_both": 0.58
+  },
+  "layer0": {
+    "meandiff_auc": 0.4985435056746532,
+    "meandiff_top3": 0.08333333333333333,
+    "probe_auc": 0.5006231609920135,
+    "probe_top3": 0.08333333333333333,
+    "corr_meandiff_vs_A0score": -0.00936360450164908
+  },
+  "layer1": {
+    "meandiff_auc": 0.6103005464480874,
+    "meandiff_top3": 0.17333333333333334,
+    "probe_auc": 0.6203306711503431,
+    "probe_top3": 0.19666666666666666,
+    "corr_meandiff_vs_A0score": 0.1945792921115591
+  },
+  "layer2": {
+    "meandiff_auc": 0.6044024099761806,
+    "meandiff_top3": 0.16333333333333333,
+    "probe_auc": 0.6256179066834804,
+    "probe_top3": 0.17666666666666667,
+    "corr_meandiff_vs_A0score": 0.2274000398576926
+  },
+  "layer3": {
+    "meandiff_auc": 0.6463948437718929,
+    "meandiff_top3": 0.2,
+    "probe_auc": 0.7307201905562561,
+    "probe_top3": 0.36,
+    "corr_meandiff_vs_A0score": 0.38971610444609955
+  },
+  "layer4": {
+    "meandiff_auc": 0.7455296343001261,
+    "meandiff_top3": 0.39,
+    "probe_auc": 0.8520989211153146,
+    "probe_top3": 0.6233333333333333,
+    "corr_meandiff_vs_A0score": 0.6972935050012272
+  },
+  "layer5": {
+    "meandiff_auc": 0.8078191116715707,
+    "meandiff_top3": 0.57,
+    "probe_auc": 0.8856109009387697,
+    "probe_top3": 0.6533333333333333,
+    "corr_meandiff_vs_A0score": 0.9380110816925664
+  },
+  "layer6": {
+    "meandiff_auc": 0.8243806921675775,
+    "meandiff_top3": 0.5766666666666667,
+    "probe_auc": 0.8777578114053525,
+    "probe_top3": 0.6566666666666666,
+    "corr_meandiff_vs_A0score": 0.9854546287371928
+  },
+  "pooler": {
+    "meandiff_auc": 0.8245866610620709,
+    "meandiff_top3": 0.58,
+    "probe_auc": 0.8342279669328849,
+    "probe_top3": 0.5933333333333334,
+    "corr_meandiff_vs_A0score": 0.9999986961454994
+  },
+  "lexical": {
+    "overlap_auc_gold_vs_distr": 0.6106764046518145,
+    "corr_A0score_overlap_distractors": 0.3503452012164917,
+    "corr_A0score_overlap_gold": 0.3865456734432241,
+    "mean_overlap_gold": 0.1117879800673236,
+    "mean_overlap_distr": 0.08681099646134866,
+    "mean_overlap_distr_outranking_gold": 0.10205432761272779
+  }
+}
