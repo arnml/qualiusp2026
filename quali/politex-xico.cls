@@ -62,8 +62,11 @@
 %%%%%%  IDENTIFICATION  %%%%%%
 \NeedsTeXFormat{LaTeX2e}%
 % Local EPUSP qualification copy, loaded either from quali/ or directly.
-\ProvidesClass{\@currname}%
-	[2013/12/29 POLI-USP LaTeX Class]
+\IfFileExists{quali/politex-xico.cls}{%
+  \ProvidesClass{quali/politex-xico}[2013/12/29 POLI-USP LaTeX Class]%
+}{%
+  \ProvidesClass{politex-xico}[2013/12/29 POLI-USP LaTeX Class]%
+}
 
 
 %%%%%%  REQUIRED PACKAGES  %%%%%%
