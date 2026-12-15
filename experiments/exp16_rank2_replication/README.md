@@ -1,5 +1,7 @@
 # exp16: rank-2 replication on 2WikiMultiHopQA and HotpotQA
 
+> **Correction, 2026-12-15.** The original 1,400 IDs were excluded. The exp05 pool was absent from the checked manifests. It overlaps 202 tuning and 665 test questions. The numerical decision below is preserved with this qualification. See [exp17](../exp17_hotpot_audit/PROTOCOL.md). The original protocol and predictions remain unchanged.
+
 **Question.** Is the pure conditioning change (Δ = iter − ctrl, matched training pairs) a rank-2 change on datasets other than MuSiQue?
 Protocol: [`PROTOCOL.md`](PROTOCOL.md) (pre-registered at `353fcd8`, Codex review in `../reviews/codex_exp16_*`, deviation 1: A1 may be loaded from either Google account's Drive, sha check unchanged).
 
