@@ -160,6 +160,14 @@ def conditioning():
         assert len({first,target,neg}) == 3 and {first,target,neg,j} <= set(range(20))
         assert 32 <= n <= 192 and donor in ids - {q} and re.fullmatch("[0-9a-f]{64}",digest)
     print("Exp18 IDs, donor membership, allocation order and candidate indices verified.")
+    from runpy import run_path
+    data = load(d/"results/hits.json")
+    assert data["pin"] == "5b1e661dc4644fa5836a40cfc4bd515a16f78639"
+    assert data["reuse"] is False and set(data["hashes"]) == {"m1_ctrl","m1_iter_s0"}
+    assert all(re.fullmatch("[0-9a-f]{64}", s) for s in [data["tokenizer_sha"], *data["hashes"].values()])
+    report = run_path(str(d/"analyze.py"))["analyze"](data)
+    assert report == load(d/"results/results.json")
+    print(f"exp18 {report['primary']}, interaction {100*report['contrasts']['interaction']['mean']:+.2f} points")
 
 
 def sources():

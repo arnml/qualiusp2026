@@ -5,7 +5,7 @@
 ## Core
 
 1. Audit exposure and reserve disjoint questions before follow-up work. Include training pools, descriptive samples and the [exp17 allocation](../experiments/exp17_hotpot_audit/README.md). Its 700-question test passed. Only 722 validation IDs remained outside the audited HotpotQA sets at that point.
-2. Test next-passage sensitivity with matched distractors, holding the candidate set and token budget fixed.
+2. Exclude the [491 experiment 18 IDs](../experiments/exp18_semantic_conditioning/manifest.json) from reuse. Replicate predecessor sensitivity on a locked sample. Test relation use separately by swapping two named entities’ roles while preserving vocabulary and candidates.
 3. Repeat the matched contrast across seeds and controls. Measure the vector-only update and remove leading components.
 4. Compare direct low-rank training against extraction. Test the graft on long chains against both one-shot and full iteration.
 5. Confirm a limited family of claims on reserved data with multiplicity control. Report uncertainty even if the available four-hop sample is small.

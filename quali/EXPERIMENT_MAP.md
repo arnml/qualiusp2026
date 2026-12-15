@@ -5,7 +5,7 @@
 ## Reading paths
 
 - **RQ1, functional recovery** — start with exp12. Exp11 and exp06 provide earlier contrasts with different controls.
-- **RQ2, evidence sensitivity** — planned. No completed experiment isolates semantic use from input-format adaptation.
+- **RQ2, evidence sensitivity** — exp18 tests predecessor sensitivity. A role-reversal test remains open.
 - **RQ3, replication** — exp16 trains separate updates. Cross-model transfer is open.
 - **RQ4, utility** — exp12, exp13, exp15 and exp14 compare deployment choices. Exp02 and exp07–10 explain the original cost problem.
 - **Historical record** — the appendix indexes the original studies and follow-up audit. Directory names remain stable for pinned notebooks and protocols.
@@ -27,6 +27,7 @@
 | [exp14](../experiments/exp14_benefit_router/README.md) | Benefit-router cascade | Ch. 5.6 | C (primary); secondary b fragile | +0.027 recall@5 vs one-shot at 41 of 74 passes |
 | [exp16](../experiments/exp16_rank2_replication/README.md) | Rank-2 replication on 2Wiki + HotpotQA | Ch. 5.2 | 2Wiki passed, HotpotQA numerical pass with exclusion discrepancy | rank 2 → 97.1% (2Wiki), 92.1% (HotpotQA); random ≤ 22% |
 | [exp17](../experiments/exp17_hotpot_audit/README.md) | Exclusion audit and new evaluation | Ch. 5.2 | registered test passed | 89.5% [78.8, 100] on 700 new questions, 88.6% on 335 retrospective questions |
+| [exp18](../experiments/exp18_semantic_conditioning/README.md) | Predecessor sensitivity | Ch. 5.1 | C for interaction, exploratory preservation unresolved | +39.9 points [34.2, 45.6] on 491 questions |
 
 ## Historical studies (appendix only)
 
@@ -39,4 +40,4 @@
 
 ## Proposed work
 
-See [Chapter 6](chapters/06_plan.tex) for priorities and decision rules. Reserve independent data first. Next-hop sensitivity, component removal, seed robustness and four-hop graft performance precede optional routing improvements. These proposals are not registered protocols.
+See [Chapter 6](chapters/06_plan.tex) for priorities and decision rules. Reserve independent data first. Role reversal, replication of sensitivity, component removal, seed robustness and four-hop graft performance precede optional routing improvements. These proposals are not registered protocols.

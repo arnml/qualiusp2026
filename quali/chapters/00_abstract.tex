@@ -6,7 +6,7 @@ Treinamos dois seletores com os mesmos pares de pergunta e parágrafo candidato,
 
 No MuSiQue, o modelo com atualização de posto 2 incluiu todos os parágrafos de suporte entre os cinco primeiros em 70,25\% das perguntas, ante 70,75\% para o controle com seleção única. Mesmo para o modelo iterativo completo, a vantagem global sobre a seleção única foi incerta ($+0{,}040$, IC 95\% $[-0{,}005;0{,}085]$). O modelo completo aumentou a revocação em 0,055 nas perguntas de quatro saltos e o F1 das respostas em 0,076 nas de três ou mais saltos. Ainda não se sabe se a atualização compacta preserva esses ganhos.
 
-A dissertação investigará se a atualização explora o conteúdo das evidências anteriores ou se facilita principalmente o processamento de entradas mais longas. Avaliaremos a estabilidade entre treinos e o treino direto de adaptadores de posto baixo. Serão medidos separadamente a qualidade da seleção, o desempenho do leitor, o consumo de \textit{tokens} e o custo computacional do seletor.
+Em 491 perguntas de dois saltos, substituir um distrator pelo primeiro parágrafo de suporte aumentou a acurácia na seleção do segundo em 40,3 pontos percentuais para a atualização de posto 2 e em 0,4 para o controle. Em relação à entrada sem prefixo, o ganho foi de 8,6 pontos para o modelo de posto 2. A dissertação investigará se o seletor identifica a relação pedida quando os mesmos nomes aparecem nos dois contextos.
 
 \textbf{Palavras-chave:} geração aumentada por recuperação, perguntas de múltiplos saltos, seleção de evidências, reordenação com \textit{cross-encoder}, decomposição em valores singulares, adaptação de posto baixo.
 \end{resumo}
@@ -19,7 +19,7 @@ We train two selectors on identical question--candidate pairs in the same order.
 
 On MuSiQue the control with the rank-2 graft reached 0.7025 full-support recall@5, the fraction of questions for which all supporting paragraphs appear in the first five selections. The one-shot control reached 0.7075. Even the full iterative model's overall advantage over one-shot selection was uncertain ($+0.040$, 95\% CI $[-0.005,0.085]$). On four-hop questions, the full model improved recall by 0.055, and on questions with at least three hops it improved reader answer F1 by 0.076. Whether the compact update preserves these gains remains open.
 
-The dissertation will test whether the update exploits the content of earlier evidence or primarily accommodates longer inputs. We will test stability across training runs and train low-rank adapters directly. We will measure retrieval quality, reader accuracy, prompt tokens and selector computation separately.
+On 491 two-hop questions, replacing a distractor with the correct first passage increased next-passage accuracy by 40.3 percentage points for the rank-2 graft and 0.4 for the control. Against an empty prefix, the graft gained 8.6 points. The dissertation will test whether the selector follows the requested relation when the same names appear in both contexts.
 
 \textbf{Keywords:} retrieval-augmented generation, multi-hop question answering, evidence selection, cross-encoder reranking, singular value decomposition, low-rank adaptation.
 \end{abstract}

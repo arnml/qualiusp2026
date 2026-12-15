@@ -1,5 +1,7 @@
 # Experiment log: cheaper multi-hop evidence selection
 
+**2026-12-15.** [Exp18](exp18_semantic_conditioning/README.md) tested 491 unused MuSiQue questions after [adversarial review](reviews/codex_exp18_semantic.md) and registration at 66cc047. The sensitivity interaction passed (+39.9 points). Preservation within three points of the full model remains unresolved. Two setup fixes preceded scoring.
+
 **2026-12-15 audit.** [Registration history](README.md) distinguishes retrospective records from original designs. [Exp17](exp17_hotpot_audit/README.md) excluded the exp05/07 pool missed in exp16. The registered refit passed on 700 new questions with 89.5% recovery [78.8, 100]. The [exp07 correction](exp07_chain_selector/README.md) fixes two displayed baselines without changing paired contrasts. Historical claims below are dated.
 
 For the qualification, see the [research questions and evidence](../quali/EXPERIMENT_MAP.md). The chronological record below preserves earlier objectives. No new experiments were scored in this revision.

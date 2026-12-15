@@ -1,5 +1,7 @@
 # Evidence and registration audit
 
+**2026-12-15.** [Exp18](exp18_semantic_conditioning/README.md) tested 491 unused MuSiQue questions after [adversarial review](reviews/codex_exp18_semantic.md) and registration at 66cc047. The sensitivity interaction passed (+39.9 points). Preservation within three points of the full model remains unresolved. Two setup fixes preceded scoring.
+
 Start with [the qualification map](../quali/EXPERIMENT_MAP.md). The [claim ledger](HYPOTHESES.md) tracks interpretation and the [chronology](EXPERIMENTS.md) preserves earlier decisions. Experiment numbers and relative paths are stable for pinned notebooks.
 
 ## Audit of the original sixteen studies

@@ -68,7 +68,7 @@ For MiniLM-L6, the rank-2 truncations of all two-dimensional tensors and the ful
 \mathrm{rec}(g) = \frac{R(g) - R(\text{base})}{R(\text{target}) - R(\text{base})},
 \label{eq:recovery}
 \end{equation}
-where $R$ is the dataset's primary full-support recall (recall@5 on MuSiQue, recall@$(|\text{gold}|+1)$ on HotpotQA and 2WikiMultiHopQA), with all models run in the target's inference mode. For the matched comparison, the denominator is the gap between the two models under iterative inference. Recovery of 0 leaves the control score unchanged and 1 matches the full model. The ratio can exceed 1 or fall below 0 and becomes unstable for small gaps. The practical gain uses a different reference, the control under one-shot inference (RQ4). Neither comparison holds prefix length and format fixed while varying its meaning. Section~\ref{sec:followups} proposes that intervention (RQ2).
+where $R$ is the dataset's primary full-support recall (recall@5 on MuSiQue, recall@$(|\text{gold}|+1)$ on HotpotQA and 2WikiMultiHopQA), with all models run in the target's inference mode. For the matched comparison, the denominator is the gap between the two models under iterative inference. Recovery of 0 leaves the control score unchanged and 1 matches the full model. The ratio can exceed 1 or fall below 0 and becomes unstable for small gaps. The practical gain uses a different reference, the control under one-shot inference (RQ4). Neither comparison holds prefix length and format fixed while varying its meaning. Section~\ref{sec:oracle} describes a separate intervention on prefix content (RQ2).
 
 \begin{definition}[Functional rank]
 \label{def:functional_rank}
@@ -83,10 +83,19 @@ measured on the tuning set. We use $\theta=0.8$. If no tested rank reaches the t
 
 The SVD requires no calibration data. Choosing a rank does use tuning outcomes. Experiment 12 selected a rank on the tuning set and tested recovery at that rank. Experiment 16 fixed rank 2 before evaluation and used tuning questions to check the gap and controls. Its observations at rank 1 are descriptive.
 
+\section{Next-passage selection with a supplied predecessor}
+\label{sec:oracle}
+
+We selected two-hop MuSiQue training questions whose second subquestion refers to the first answer. Of 4,879 two-hop questions outside the earlier split manifests, 491 met the criteria before scoring. We excluded subquestions used to fit the matched models and allowed each subquestion identifier only once. We required an explicit bridge answer in the first passage and excluded questions that already named it. The 491 questions form a selected diagnostic sample.
+
+We refitted the matched pair from A1 with the original 1,000 training questions and seed~0 because we could not verify the archived pair. We extracted the rank-2 graft from this refit. For each question we supplied the annotated first passage directly. We removed it and a non-supporting passage from the same question from the ranking pool. The target was the second support among the same 18 candidates in every condition. We replaced the first passage in turn with the removed distractor, a distractor from another question, a version of the first passage with its words shuffled or an empty prefix. We screened distractors for answer matches and near duplicates. The nonempty prefixes had identical token counts. Distractors were at most 20\% longer before trimming. We shuffled words with their subword pieces intact and retained the separator even for the empty prefix. All inputs fit within 512 tokens.
+
+For model $m$, let $S_m$ be top-1 accuracy with the correct predecessor minus accuracy with the same-question distractor. The registered test required positive lower bounds for both $S_{\mathrm{graft}}-S_{\mathrm{ctrl}}$ and $S_{\mathrm{graft}}$, using two-sided 95\% percentile intervals from 10,000 paired question resamples. If both passed and the full model also had a positive lower bound, we would assess whether the graft lost fewer than three percentage points of sensitivity relative to the full model. This exploratory margin allows three fewer net successes per hundred questions. A separate diagnostic started with all 20 passages and selected two greedily, without supplying the first support.
+
 \section{Research protocol}
 \label{sec:protocol}
 
-\textbf{Registration and interpretation.} A protocol specifies the question, splits, metrics, decision rules, resources and expectations before evaluation \cite{nosek2018preregistration}. Experiments 1 and 2 were exploratory. Experiment 3 registered a stopping decision, experiment 4 used a staged design with amendments, and experiment 5 was descriptive. Experiments 6--16 have prospective protocols. The records reconstructed later for experiments 1, 2, 4 and 5 document procedure only. Appendix~\ref{app:index} distinguishes these studies from registered tests.
+\textbf{Registration and interpretation.} A protocol specifies the question, splits, metrics, decision rules, resources and expectations before evaluation \cite{nosek2018preregistration}. Experiments 1 and 2 were exploratory. Experiment 3 registered a stopping decision, experiment 4 used a staged design with amendments, and experiment 5 was descriptive. Experiments 6--18 have prospective protocols. The records reconstructed later for experiments 1, 2, 4 and 5 document procedure only. Appendix~\ref{app:index} distinguishes these studies from registered tests.
 
 We distinguish the primary comparison from any secondary test explicitly designated as confirmatory in advance. In experiment 12 the primary concerned utility and the secondary concerned recovery. Each had a separate decision rule. We report both, including failed tests, and use fresh questions for prospective follow-up. Later protocols also discuss minimum detectable effects \cite{card2020power}.
 

@@ -17,7 +17,9 @@ On MuSiQue, two models saw the same training pairs in the same order. Only one s
 | Full conditioning model | Iterative | 74.75% |
 | Control | One-shot | 70.75% |
 
-[Experiment 12](experiments/exp12_matched_control/README.md) estimates recovery as (70.25 − 40.75) / (74.75 − 40.75). Its registered secondary passed. The primary comparison of full iteration with one-shot selection was inconclusive (+4.0 percentage points, 95% CI −0.5 to +8.5). Whether the compact update uses the meaning of the earlier evidence remains open.
+[Experiment 12](experiments/exp12_matched_control/README.md) estimates recovery as (70.25 − 40.75) / (74.75 − 40.75). Its registered secondary passed. The primary comparison of full iteration with one-shot selection was inconclusive (+4.0 percentage points, 95% CI −0.5 to +8.5). [Experiment 18](experiments/exp18_semantic_conditioning/README.md) tested the role of the supplied passage on 491 two-hop questions.
+
+Replacing a same-question distractor with the correct predecessor improved next-passage accuracy by 40.3 percentage points for the graft and 0.4 for the control. The **39.9-point interaction** passed the registered test (95% CI 34.2–45.6). Against an empty prefix the graft gained 8.6 points with correct evidence and lost 31.8 with the distractor. Shuffling the correct passage cost only 4.1 points. The graft was less sensitive than the full model, and preservation within three points remains unresolved. Whether it follows the requested relation when entity names are held fixed is still open.
 
 [Experiment 16](experiments/exp16_rank2_replication/README.md) measured 97.1% recovery on 2Wiki and 92.1% on HotpotQA with separate updates and a dataset-specific cutoff. The HotpotQA test included 665 questions from an earlier exploratory pool. On the other 335, retrospective recovery was 88.6%.
 

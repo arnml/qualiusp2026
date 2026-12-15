@@ -39,5 +39,8 @@ The table distinguishes a fresh fit from a calculation using saved outputs. Hist
 | 15 | Regenerated the reader report from stored answers | Matched, F1 difference +0.0759 on 488 questions |
 | 16 | Recomputed recovery and reconstructed the prior validation samples from the pinned parquet | Numerical results matched. The earlier pool overlapped 202 tuning and 665 test IDs |
 | 17 | Refit all three HotpotQA models on a Colab T4 and scored the new allocation. Recomputed statistics locally from saved hits | [Registered test passed](../experiments/exp17_hotpot_audit/README.md) |
+| 18 | Refit matched pair, rebuild token hashes, score five prefix conditions and two greedy steps. Independently verify 10,311 choices against the compact bits | [Primary passed](../experiments/exp18_semantic_conditioning/README.md), preservation unresolved |
+
+The public check also verifies exp18 allocation and recomputes the registered decision and diagnostic intervals. The raw-choice check requires the three saved arrays on Drive.
 
 No external reader calls were repeated. These checks do not establish training-seed stability. The controls and seed repetitions in Chapter 6 remain proposed studies.

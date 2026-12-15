@@ -1,7 +1,7 @@
 \chapter{Preliminary Results}
 \label{chap:results}
 
-We first compare two ways of training the same selector, holding examples and their order fixed. We then examine replication, the earlier unmatched comparison and the costs and benefits of deploying iteration. Appendix~\ref{app:index} gives the chronological record. We use exact McNemar tests for paired binary outcomes and paired bootstrap intervals for recovery, token counts and F1 differences.
+We first compare two ways of training the same selector, holding examples and their order fixed. We then test sensitivity to earlier evidence and examine replication, the earlier unmatched comparison and the costs and benefits of deploying iteration. Appendix~\ref{app:index} gives the chronological record. We use exact McNemar tests for paired binary outcomes and paired bootstrap intervals for recovery, token counts and F1 differences.
 
 \section{Functional recovery with a pair-matched control}
 \label{sec:res_matched}
@@ -24,6 +24,39 @@ The selected rank met the protocol's upper limit of eight and the test interval 
   \underbrace{0.7025-0.7075}_{\text{graft versus one-shot}}=-0.0050.
 \]
 The two comparisons explain how high recovery can coexist with a small deficit against one-shot selection. On the 64 four-hop test questions the graft reached 0.500, between one-shot selection (0.391) and the full M1-iter (0.578) (descriptive).
+
+\subsection{Which predecessor helps?}
+\label{sec:res_oracle}
+
+When a question asks for the birthplace of a company's founder, the first passage may supply the missing name. Does the graft use such a clue? We held the question and the 18 candidates fixed and changed only the supplied prefix (Section~\ref{sec:oracle}). Table~\ref{tab:predecessor} reports how often the second support ranked first.
+
+\begin{table}[htbp]
+\centering
+\caption{Next-passage top-1 accuracy (\%) on 491 two-hop MuSiQue questions. The last row gives the paired difference between the first two rows in percentage points, with 95\% intervals.}
+\label{tab:predecessor}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Prefix & M1-ctrl & Rank-2 graft & M1-iter \\
+\midrule
+Correct predecessor & 38.5 & 76.6 & 83.5 \\
+Same-question distractor & 38.1 & 36.3 & 37.3 \\
+Other-question distractor & 40.5 & 40.1 & 39.7 \\
+Shuffled predecessor & 43.8 & 72.5 & 78.4 \\
+Empty & 70.7 & 68.0 & 64.6 \\
+\midrule
+Sensitivity $S_m$ & $0.4\,[-4.7,5.5]$ & $40.3\,[35.4,45.2]$ & $46.2\,[41.3,51.1]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The graft ranked the target first on 376 questions with the correct predecessor and 178 with the same-question distractor. Of the discordant pairs, 214 favoured the correct passage and 16 favoured the distractor. The corresponding counts for M1-ctrl were 86 and 84. The graft therefore increased predecessor sensitivity by \textbf{39.9 percentage points} (95\% CI $[34.2,45.6]$). Both registered lower bounds were positive.
+
+The graft was less sensitive than M1-iter. The difference was $-5.9$ points (95\% CI $[-9.4,-2.4]$). The interval excludes zero but spans the exploratory margin of $-3$ points. We therefore cannot establish preservation within that margin.
+
+\textbf{How much did the correct passage help?} Relative to an empty prefix, the graft gained 8.6 points with the correct passage ($[3.9,13.2]$) and lost 31.8 points with the same-question distractor. Thus most of the 40.3-point contrast came from interference. Shuffling the predecessor reduced accuracy by only 4.1 points ($[1.0,7.1]$). The first answer occurred in the target passage on 455 of 491 questions. Matching a name could therefore explain much of the effect. Even the advantage of intact text could reflect preservation of multiword names. Section~\ref{sec:semantic_test} proposes a test that holds the names fixed.
+
+Without a supplied predecessor, two greedy selections from all 20 passages recovered both supports on 177 questions for M1-ctrl, 363 for the graft and 392 for M1-iter. All three models used iterative inference. This secondary comparison leaves the advantage over one-shot selection open.
 
 \section{Replication across datasets}
 \label{sec:res_replication}
@@ -179,7 +212,7 @@ With A1 (trained on HotpotQA), the top ten paragraphs contained all supporting p
 \section{Summary}
 \label{sec:res_summary}
 
-Table~\ref{tab:claims} separates the findings by question. Matrix-wise truncation recovered most of the iterative gap across three datasets. Only MuSiQue provided evidence of a benefit on long chains, measured with the full iterative model. Whether the compact update preserves that benefit and uses the content of earlier passages remains open (RQ2).
+Table~\ref{tab:claims} separates the findings by question. Matrix-wise truncation recovered most of the iterative gap across three datasets. Only MuSiQue provided evidence of a benefit on long chains, measured with the full iterative model. The graft distinguished correct predecessors from distractors on two-hop questions (RQ2). Whether it follows the requested relation or preserves the long-chain benefit remains open.
 
 \begin{table}[htbp]
 \centering
@@ -191,7 +224,8 @@ Table~\ref{tab:claims} separates the findings by question. Matrix-wise truncatio
 Claim & RQ & Status & Section \\
 \midrule
 A rank-2 graft recovers the conditioning update (MuSiQue) & RQ1 & C, sec. (86.8\%) & \ref{sec:res_matched} \\
-Fixed rank 2 on 2Wiki and HotpotQA & RQ3 & C on 2Wiki. HotpotQA overlap & \ref{sec:res_replication} \\
+The graft increases predecessor sensitivity & RQ2 & C ($+39.9$ points) & \ref{sec:res_oracle} \\
+Fixed rank 2 on 2Wiki and HotpotQA & RQ3 & C on 2Wiki and the HotpotQA retest & \ref{sec:res_replication} \\
 Rank-2 recovery with unmatched data & RQ1 & C (84.7\%; confounded) & \ref{sec:res_rank} \\
 Iterative selection improves recall@5 on four-hop questions & RQ4 & C ($+0.055$; heterogeneous by source) & \ref{sec:res_long} \\
 Answer F1 improves on questions with $\ge$3 hops & RQ4 & C ($+0.076$; subgroup chosen from recall) & \ref{sec:res_f1} \\
