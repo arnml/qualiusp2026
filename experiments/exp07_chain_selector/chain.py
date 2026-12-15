@@ -343,9 +343,8 @@ def main():
     for target in (0.90, 0.95):
         row = {}
         t = best_thresh(report["dev"]["a1_curve"], target)
-        te = [c for c in report["test"]["a1_curve"] if c[0] <= t[0]]
-        tt = max(te, key=lambda c: c[0]) if te else report["test"]["a1_curve"][-1]
-        row["a1_thresh"] = {"dev": t, "test_recall": tt[1], "test_tokens": tt[2]}
+        # Fill test metrics below using the exact dev threshold and paired selections.
+        row["a1_thresh"] = {"dev": t}
         for model in ("text", "full", "a1only"):
             b = best_adaptive(report["dev"][model]["_res"], target)
             rec, tok, size = adaptive(report["test"][model]["_res"], b[3], b[4])
@@ -370,6 +369,10 @@ def main():
             keep = keep if len(keep) else np.argsort(-x["s"])[:1]
             a1.append((full(x, keep), sel_tokens(x, keep)))
             sels.setdefault(f"a1_thresh_{target:g}", {})[x["id"]] = [int(i) for i in keep[np.argsort(-x["s"][keep])]]
+        row["a1_thresh"].update(
+            test_recall=float(np.mean([hit for hit, _ in a1])),
+            test_tokens=float(np.mean([tokens for _, tokens in a1])),
+        )
         for model in ("text", "full", "a1only"):
             d = row[f"adaptive_{model}"]["dev"]
             ad = []

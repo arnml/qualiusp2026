@@ -16,22 +16,28 @@
 - At 0.95, the **pair features add ~40 tokens** beyond what A1's own confidence gives.
 - With exactly 2 paragraphs, the pair scorer does **not** pick the gold pair significantly more often than A1's top 2.
 
+## Reporting correction (2026-12-15)
+
+The archived JSON displays a nearby point on the test threshold grid for the two baseline rows. Paired comparisons applied the exact development threshold to each test question. The corrected table uses the baseline implied independently by both the text and full paired differences (0.9125 / 383.0775 tokens and 0.9475 / 437.745 tokens). The script now computes these rows from the same paired selections. The registered contrasts and historical files are unchanged.
+
+A [CPU refit](results/replay_20261215.json) with two OpenMP and MKL threads reproduced both corrected baselines. The refit gave slightly different full-policy estimates from the archive (−56.6 and −74.4 tokens). Running the old and corrected scripts under the same conditions gave identical output apart from the two baseline rows. The intervals below come from the registered run. A recall interval containing zero leaves the size of any loss uncertain.
+
 ## Pre-registered results (test, 400 questions; thresholds tuned on dev)
 
 ### 1. Primary: tokens at recall 0.90 / 0.95 vs the A1 threshold
 
 | Target | Policy | Test recall | Test tokens | Paragraphs | Δ tokens (95% CI) | Δ recall (95% CI) |
 |---|---|---|---|---|---|---|
-| 0.90 | A1 threshold | 0.915 | 384.0 | — | | |
+| 0.90 | A1 threshold | 0.9125 | 383.1 | — | | |
 | 0.90 | adaptive, text | 0.893 | 333.0 | 2.07 | −50.1 [−64.7, −36.4] | −0.020 [−0.050, +0.010] |
 | 0.90 | **adaptive, full** | 0.890 | **326.2** | 2.02 | **−56.9 [−71.3, −43.6]** | −0.023 [−0.050, +0.005] |
-| 0.95 | A1 threshold | 0.950 | 438.6 | — | | |
+| 0.95 | A1 threshold | 0.9475 | 437.7 | — | | |
 | 0.95 | adaptive, text | 0.935 | 378.0 | 2.43 | −59.8 [−80.1, −40.0] | −0.013 [−0.043, +0.015] |
 | 0.95 | **adaptive, full** | 0.940 | **366.5** | 2.34 | **−71.2 [−90.7, −53.2]** | −0.008 [−0.035, +0.018] |
 
 **Verdict: success**, for both scorers and both targets. Every token CI is below 0, and every recall CI includes 0.
 
-**Caveat:** the adaptive policies land 1–2.5 points *below* the A1 threshold's realised test recall, though not significantly. The equal-recall comparison below (item 3) removes this advantage, and the gain remains.
+**Caveat:** the adaptive policies land 0.75–2.25 points *below* the A1 threshold's realised test recall, though not significantly. The equal-recall comparison below (item 3) removes this advantage, and the gain remains.
 
 ### 2. Secondary: exactly 2 paragraphs, pair_best vs A1 top-2 (both gold kept)
 

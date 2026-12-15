@@ -90,6 +90,17 @@ def paired(x, y, report, rng):
 
 
 def early_controls():
+    # Archived threshold rows used a nearby test grid point. Recover the
+    # frozen baseline independently from both registered paired contrasts.
+    for filename in ("chain_results_prereg.json", "chain_results.json"):
+        policies = load(folder(7)/"results"/filename)["policies"]
+        for key, expected in [("recall_0.9", (.9125, 383.0775)), ("recall_0.95", (.9475, 437.745))]:
+            for variant in ("adaptive_text", "adaptive_full"):
+                row = policies[key][variant]
+                paired_diff = row["paired_vs_a1_thresh"]
+                baseline = [row["test_"+m] - paired_diff[m+"_diff_mean"] for m in ("recall", "tokens")]
+                np.testing.assert_allclose(baseline, expected, atol=1e-10, rtol=0)
+    print("exp07 frozen baselines verified against both paired policies.")
     for run in ["o1_C_B5", "s2_C_B10", "s3_C_B50"]:
         row = load(folder(4) / "runs" / run / "mcnemar_dev1000.json")
         x, y = row["editor_only"], row["wanda_only"]

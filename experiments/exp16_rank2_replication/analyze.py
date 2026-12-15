@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import os
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -56,15 +57,20 @@ def mcnemar(x, y):
 
 
 def check_exclusion():
-    """PROTOCOL: HotpotQA evaluation ids exclude every id used in exp01-exp07."""
+    """Reproduce the original manifest count and disclose the separately sampled pool."""
     used = set()
-    for f in ("exp01_hop_gate", "exp02_cross_encoder", "exp07_chain_selector"):
-        p = HERE.parent / f / "split_ids.json"
-        if p.exists():
-            for v in json.loads(p.read_text()).values():
-                used.update(v)
+    for name in ("exp02_cross_encoder", "exp03_weight_edit", "exp04_astra_edit",
+                 "exp05_failure_anatomy", "exp06_skill_size", "exp07_chain_selector"):
+        for ids in json.loads((HERE.parent / name / "split_ids.json").read_text()).values():
+            used.update(ids)
     ids = json.loads((HERE / "split_ids.json").read_text())
-    assert not used & set(ids["hp_test"] + ids["hp_tune"]), "HotpotQA evaluation overlaps earlier experiments"
+    assert len(used) == 1400 and not used.intersection(ids["hp_test"] + ids["hp_tune"])
+    pool = set(json.loads((HERE.parent / "exp17_hotpot_audit" / "pool_ids.json").read_text()))
+    overlaps = {k: len(pool.intersection(ids[k])) for k in ("hp_tune", "hp_test")}
+    if overlaps != {"hp_tune": 202, "hp_test": 665}:
+        raise ValueError(f"Historical exposure changed: {overlaps}. Check the manifests.")
+    warnings.warn(f"Exp16 historical run includes prior exp05 pool IDs: {overlaps}. "
+                  "The numerical decision does not certify independent data. See exp17.", stacklevel=2)
     return len(used)
 
 
