@@ -8,7 +8,7 @@
 - **RQ2, evidence sensitivity** — planned. No completed experiment isolates semantic use from input-format adaptation.
 - **RQ3, replication** — exp16 trains separate updates. Cross-model transfer is open.
 - **RQ4, utility** — exp12, exp13, exp15 and exp14 compare deployment choices. Exp02 and exp07–10 explain the original cost problem.
-- **Historical record** — the appendix indexes all sixteen studies. Directory names remain stable for pinned notebooks and protocols.
+- **Historical record** — the appendix indexes the original studies and follow-up audit. Directory names remain stable for pinned notebooks and protocols.
 
 ## Used in the text
 
@@ -25,7 +25,8 @@
 | [exp13](../experiments/exp13_cascade/README.md) | Fresh 4-hop confirmation; 4-hop cascade | Ch. 5.4 | C (4-hop); N (cascade) | +0.055 [+0.007, +0.102] |
 | [exp15](../experiments/exp15_answer_f1/README.md) | Answer F1 on ≥ 3-hop (order-controlled) | Ch. 5.5 | C | +0.076 F1 [+0.041, +0.112]; top 5 beats all paragraphs with 69% fewer tokens |
 | [exp14](../experiments/exp14_benefit_router/README.md) | Benefit-router cascade | Ch. 5.6 | C (primary); secondary b fragile | +0.027 recall@5 vs one-shot at 41 of 74 passes |
-| [exp16](../experiments/exp16_rank2_replication/README.md) | Rank-2 replication on 2Wiki + HotpotQA | Ch. 5.2 | C (replicates) | rank 2 → 97.1% (2Wiki), 92.1% (HotpotQA); random ≤ 22% |
+| [exp16](../experiments/exp16_rank2_replication/README.md) | Rank-2 replication on 2Wiki + HotpotQA | Ch. 5.2 | 2Wiki passed, HotpotQA numerical pass with exclusion discrepancy | rank 2 → 97.1% (2Wiki), 92.1% (HotpotQA); random ≤ 22% |
+| [exp17](../experiments/exp17_hotpot_audit/PROTOCOL.md) | Exclusion audit and new evaluation | Ch. 5.2 | retrospective subset, separate registered test | 88.6% on 335 outside-pool exp16 questions |
 
 ## Historical studies (appendix only)
 

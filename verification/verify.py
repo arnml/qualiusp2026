@@ -2,6 +2,7 @@
 from pathlib import Path
 from math import comb
 import hashlib
+import json
 import re
 import sys
 
@@ -47,6 +48,24 @@ def splits():
     print("Historical pool overlap reproduced. Exp17 disjoint from known manifests.")
 
 
+def musique():
+    m = {i: load(folder(i) / "split_ids.json") for i in range(8, 16)}
+    assert m[12]["train"] == m[9]["train"]
+    train = m[12]["train"]
+    selected = {train[i] for i in np.random.default_rng(9).permutation(len(train))[:1000]}
+    holdout = set(m[10]["holdout"])
+    assert set(train) - selected == holdout == set(m[13]["router_train"]) == set(m[14]["router_train"])
+    assert m[13] == m[15] and m[13]["dev_fresh"] == m[14]["dev_fresh"]
+    assert set(m[13]["f4_dev"]) <= set(m[13]["dev_fresh"])
+    for i in range(9, 13):
+        assert set(m[i]["dev300"]) <= set(m[8]["dev"])
+        assert set(m[i]["test"]) == set(m[8]["test"])
+    groups = [m[8]["dev"], m[8]["test"], m[8]["pool"], train, m[13]["dev_fresh"], m[13]["f4_train"],
+              m[14]["b_train"], m[14]["b_tune"], m[14]["b_eval"]]
+    assert len(set().union(*groups)) == sum(map(len, groups))
+    print("MuSiQue development reuse, train allocation and router partitions verified.")
+
+
 def hit(n, split, config):
     d = folder(n)
     size = len(load(d / "split_ids.json")[split])
@@ -68,6 +87,19 @@ def paired(x, y, report, rng):
     ci = np.percentile(bootstrap(diff, rng), [2.5, 97.5])
     np.testing.assert_allclose(ci, report["diff_ci95"], atol=5.1e-5)
     print(f"Paired recall difference {diff.mean():+.4f}, exact McNemar p={p:.6f}")
+
+
+def early_controls():
+    for run in ["o1_C_B5", "s2_C_B10", "s3_C_B50"]:
+        row = load(folder(4) / "runs" / run / "mcnemar_dev1000.json")
+        x, y = row["editor_only"], row["wanda_only"]
+        p = min(1., 2 * sum(comb(x+y, i) for i in range(min(x,y)+1)) / 2**(x+y))
+        np.testing.assert_allclose(p, row["mcnemar_exact_p"])
+    path = folder(6) / "results/grafts_dev1000.jsonl"
+    cost = {r["config"]: r["tok90"] for r in map(json.loads, path.read_bytes().splitlines())}
+    fraction = (cost["A0"] - cost["lowrank_r4"]) / (cost["A0"] - cost["A1"])
+    assert round(fraction, 3) == .804
+    print(f"Exp04 matched-compute tests and exp06 token recovery ({fraction:.2%}) verified.")
 
 
 def recovery():
@@ -119,5 +151,7 @@ def sources():
 
 if __name__ == "__main__":
     splits()
+    musique()
+    early_controls()
     recovery()
     sources()

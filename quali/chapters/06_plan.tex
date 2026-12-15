@@ -1,19 +1,14 @@
 \chapter{Research Plan}
 \label{chap:plan}
 
-This chapter turns the preliminary results into the plan for the dissertation. Section~\ref{sec:plan_contrib} states the expected contribution and the system that will be evaluated, Section~\ref{sec:followups} the follow-up experiments, Section~\ref{sec:threats} the threats to validity, Section~\ref{sec:plan_rq} how each research question will be closed, and Sections~\ref{sec:plan_outline}--\ref{sec:plan_schedule} the dissertation outline and the schedule.
+The dissertation will test whether a compact update preserves the ability to use earlier evidence. The distinction matters for the interpretation of a negative result. If the graft restores iterative recall but fails to distinguish useful evidence from distractors, the defensible conclusion will concern adaptation to conditioned inputs. A claim about chain-following requires evidence of sensitivity to content.
 
-\section{Expected contribution}
+\section{Expected contribution and scope}
 \label{sec:plan_contrib}
 
-The main contribution will be a test of how compactly a cross-encoder learns to process earlier evidence and whether the compact update preserves sensitivity to that evidence. Even if the second test fails, the recovery result will quantify adaptation to iterative inputs. The proposed application (Figure~\ref{fig:pipeline}) has four parts.
-\begin{enumerate}
-  \item a small one-shot selector, fine-tuned for multi-hop evidence, with adaptive stopping;
-  \item a \emph{chain adapter}: a rank-2 update of about 180,000 parameters (under 1\% of the model) that lets the one-shot selector run iteratively, so that a single base model serves both selection modes. Its benefit is expected where iteration helps: the extracted rank-2 graft restored iterative selection but did not outperform one-shot selection over all questions;
-  \item a router that decides, per question, whether to activate the adapter;
-  \item an evaluation that reports tokens, passes, full-support recall and answer quality against fixed top-$k$, Adaptive-$k$ and always-iterative baselines.
-\end{enumerate}
-The adapter reduces the number of stored parameters and allows one base model to serve both selection modes; it does not reduce forward passes, because an activated adapter still requires iterative inference. Savings in passes come from the router: with the benefit router, the cascade used 55\% of the passes of always-iterative selection (Section~\ref{sec:res_cascade}).
+The core studies address four questions. Does the update preserve sensitivity to earlier evidence? Are its effects stable across training runs? Can it be learned directly? Does it improve selection on long chains? These questions have interpretable outcomes even if no deployment advantage emerges. A separate confirmation stage will assess a limited family of claims on reserved data.
+
+Figure~\ref{fig:pipeline} illustrates a possible application. A one-shot selector ranks the candidates. A router can activate a chain adapter when iteration is expected to help, and a stopping rule determines how many paragraphs reach the reader. The adapter reduces storage by sharing a base model. Any reduction in selector passes depends on the routing decision. The existing router used 55\% of the passes of always-iterative selection with full models (Section~\ref{sec:res_cascade}). Its performance with an adapter remains unknown.
 
 \begin{figure}[htbp]
 \centering
@@ -25,46 +20,27 @@ The adapter reduces the number of stored parameters and allows one base model to
 \section{Follow-up experiments}
 \label{sec:followups}
 
-Each follow-up experiment will be pre-registered with the protocol of Section~\ref{sec:protocol} before any evaluation data are scored. Table~\ref{tab:followups} summarizes the adapter, geometry and deployment studies. The priority tests of evidence use and component removal follow the table. Thresholds are provisional and will be fixed in each protocol together with a power calculation; software versions will be fixed as well.
+We will preregister each study before scoring evaluation questions. The designs below identify the comparisons and their interpretation. The final protocols will specify sample sizes, power calculations, training seeds, software versions, decision rules and budgets. Proposed margins remain provisional.
+
+\subsection{Core studies}
+\label{sec:core}
+
+Table~\ref{tab:followups} summarizes the tests of compactness and direct learning. The next-hop test addresses the strongest alternative explanation for high recovery.
 
 \begin{table}[htbp]
 \centering
-\caption{Follow-up experiments. ``Base'' is the one-shot model run iteratively; recovery is Equation~\ref{eq:recovery}.}
+\caption{Core comparisons. All recovery estimates use iterative inference for both endpoints.}
 \label{tab:followups}
-\scriptsize
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
 \toprule
-Study & Question & Design & Decision rule & Expected outcome \\
+Study & Comparison & Interpretation \\
 \midrule
-W1. Direct training &
-Can direct LoRA training match extraction? &
-Train LoRA adapters \cite{hu2022lora} of rank 1, 2 and 4 on M1-ctrl with M1-iter's conditioned pairs (same order and schedule, three seeds); compare with the extracted rank-2 graft and with full fine-tuning on the three datasets. Principal angles between the learned and extracted subspaces (descriptive). &
-Primary: the rank-2 LoRA, run iteratively, is non-inferior to the extracted rank-2 graft (margin 0.02 recall, one-sided 95\% bound). Secondary: recovery $\ge 0.8$ on each dataset. &
-Non-inferior; the learned directions may differ from the SVD directions \cite{biderman2024loralearnsless,shuttleworth2025illusion}. \\
+Direct training (W1) & Train LoRA adapters \cite{hu2022lora} of ranks 1, 2 and 4 on the matched control using the conditioned pairs. Compare three seeds per dataset with the extracted graft and full model. & Test rank 2 against the graft using a one-sided 95\% lower bound and a proposed non-inferiority margin of 0.02 recall. Comparable performance can arise from different subspaces \cite{biderman2024loralearnsless,shuttleworth2025illusion}. \\
 \addlinespace
-W2. Better router &
-Can a better predictor of benefit close part of the gap to the oracle router (0.94 recall@5 with 27 passes)? &
-Same splits as the benefit-router experiment, plus long-chain data. Candidate predictors: score-distribution features, a classifier on the one-shot model's internal representation, and features from one iterative step. Cost counts all passes, including those of the predictor. &
-Primary: the new cascade exceeds the current benefit cascade by $\ge 0.01$ recall@5 at no more passes (McNemar). Secondary: AUC $\ge 0.70$. &
-A small gain; the per-question benefit is noisy. \\
+Stability (W4) & Repeat extraction across seeds. Compare retained energy, stable rank and principal angles with repeated Gaussian and seed-noise controls \cite{altaf2026noisebaseline}. & Report recovery per seed. Compare the first principal angle with the lower fifth percentile of the noise distribution. Test whether the vector-only update recovers less than 20\%. \\
 \addlinespace
-W3. Answer quality &
-Do the chain adapter and the router preserve the answer-F1 gain, with a second reader? &
-Repeat the answer-quality experiment with M1-ctrl plus the adapter and with the cascade, using \texttt{gpt-5.4-mini} and one open-weight reader. Runs after W1 and W2. &
-Primary: F1 on questions with $\ge 3$ hops, cascade vs one-shot selection, confidence interval above 0. &
-The gain is retained, possibly smaller. \\
-\addlinespace
-W4. Geometry and location &
-How concentrated, stable and localized is the update? &
-For each layer, dataset and seed: energy $E_r$, stable rank and principal angles between the rank-2 subspaces (Section~\ref{sec:bg_svd}). Baselines: seed-to-seed differences and Gaussian matrices of equal norm \cite{altaf2026noisebaseline}. A rank-0 graft (one-dimensional changes only), attention-only and feed-forward-only grafts, and single-layer grafts of the conditioning change. &
-Directions are shared if the first principal angle across seeds (and datasets) is smaller than the 5th percentile of the seed-noise baseline. The rank-0 graft recovers $<0.2$. &
-Shared across seeds, partly shared across datasets. \\
-\addlinespace
-W5. Transfer &
-Does a change extracted on one dataset or model work on another? &
-All replication models start from A1, so $\Delta_2$ from dataset $A$ can be grafted onto the one-shot model of dataset $B$ (six ordered pairs), then onto A1 and A0. Random and seed-noise controls on the target. &
-Transfer if recovery $\ge 0.5$ with lower bound $>0.25$ and above both controls, per pair. &
-Transfer across datasets; weaker onto A0. \\
+Long chains & Compare the graft with one-shot selection and full iteration on reserved four-hop questions. & A gain over one-shot selection establishes practical utility in this stratum. The gap to full iteration measures the cost of truncation. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -72,7 +48,7 @@ Transfer across datasets; weaker onto A0. \\
 \subsection{Does the update use the evidence?}
 \label{sec:semantic_test}
 
-The first priority (RQ2) is a controlled next-hop experiment on unused MuSiQue questions with an annotated dependency between two passages. For example, if an earlier passage identifies a company's founder, does the selector then rank the passage giving that person's birthplace higher? We will fix the question, the next supporting passage and a common candidate pool excluding all prefixes. We will supply the annotated predecessor directly so that earlier ranking errors cannot determine which context a model receives.
+The first test of behavioural specificity (RQ2) is a controlled next-hop experiment on unused MuSiQue questions with an annotated dependency between two passages. For example, if an earlier passage identifies a company's founder, does the selector then rank the passage giving that person's birthplace higher? We will fix the question, the next supporting passage and a common candidate pool excluding all prefixes. We will supply the annotated predecessor directly so that earlier ranking errors cannot determine which context a model receives.
 
 For each question we will compare the correct predecessor with a length-matched passage from another question, a same-question distractor, unrelated text matched in token count and an empty prefix. We will use the same separators and candidate token budget across conditions, exclude accidental support and report truncation. The primary comparison uses a length-matched same-question distractor, which retains topical overlap. Eligibility, matching tolerances and tie handling will be fixed before scoring.
 
@@ -80,25 +56,32 @@ Let $S_m$ be the difference in next-passage top-1 accuracy between the correct a
 
 \subsection{Which components matter?}
 
-In parallel, W4 will repeat the paired training contrast across seeds with repeated random and seed-noise draws. In addition to retaining only the leading components, we will subtract them from the full matrix updates, keeping the same bias and normalization changes. We will compare the loss in recall with that from removing equal-norm random components. A larger loss would support dependence on the leading components in these checkpoints. Strong performance from the remainder would indicate alternative ways of recovering the behaviour.
+In addition to retaining only the leading components, we will subtract them from the full matrix updates, keeping the same bias and normalization changes. We will compare the loss in recall with that from removing equal-norm random components. A larger loss would support dependence on the leading components in these checkpoints. Strong performance from the remainder would indicate alternative ways of recovering the behaviour.
 
-Before optimizing routing, we will compare the extracted graft directly with one-shot and full iterative selection on unused four-hop questions. The primary endpoint will be the paired difference in full-support recall@5 against one-shot selection. We will report the gap to the full model with an interval and assess power before allocating scarce four-hop examples. W1 tests direct learning and W5 tests reuse. If data or compute are limited, further router optimization and the second reader will be deferred.
+We will compare the extracted graft directly with one-shot and full iterative selection on unused four-hop questions. The primary endpoint will be the paired difference in full-support recall@5 against one-shot selection. We will report the gap to the full model with an interval and assess power before allocating scarce four-hop examples. Attention-only, feed-forward-only and single-layer comparisons will help locate any effect that survives the controls.
+
 \subsection{Independent confirmation}
 
-Before any follow-up analysis, we will reserve disjoint subsets of unused MuSiQue training questions and unused development questions from 2WikiMultiHopQA and HotpotQA. We will check identifiers against earlier splits and publish the allocation before scoring. The proposed family comprises rank-2 recovery, next-hop sensitivity and four-hop gain. We will specify one test per claim and apply Holm correction across the family. The limited number of unused four-hop questions may leave that comparison underpowered. We will report its interval even if the decision is inconclusive.
+Before the remaining dissertation studies, we will reserve disjoint subsets of unused MuSiQue training questions and unused development questions from 2WikiMultiHopQA and HotpotQA. We will check identifiers against earlier splits and publish the allocation before scoring. The proposed family comprises rank-2 recovery, next-hop sensitivity and four-hop gain. We will specify one test per claim and apply Holm correction across the family. The limited number of unused four-hop questions may leave that comparison underpowered. We will report its interval even if the decision is inconclusive.
+
+\subsection{Optional extensions}
+
+If resources permit, W5 will test whether an update transfers between datasets or compatible rerankers without further training. For each ordered pair we will compare target recovery with both controls. The proposed transfer criterion requires recovery of at least 0.50 with a lower confidence bound above 0.25 and performance above both controls.
+
+W2 would test whether the first iterative step improves the estimate of when iteration helps. We would count that step in the cost and seek an improvement of at least 0.01 in recall@5 at no additional passes over the existing cascade. W3 would compare the adapter and cascade with one-shot selection using a second, open-weight reader. The proposed endpoint is the paired answer-F1 difference on questions with at least three hops under identical passage ordering. These extensions assess reuse and deployment. The primary interpretation of the conditioning update does not depend on completing them.
 
 \section{Threats to validity}
 \label{sec:threats}
 
 \begin{itemize}
-  \item \textbf{Effect size and multiplicity.} The confirmed gain on long chains is modest ($+0.055$ recall@5 on four-hop questions) and heterogeneous between data sources. About twelve pre-registered primary tests have been run, one per experiment, and no correction is applied across them. The four-hop result ($p=0.035$) would fail a Bonferroni correction across twelve tests. We will reserve independent data for confirmation and report the new family of tests separately.
-  \item \textbf{One architecture.} All selectors are MiniLM-L6. The rank-2 result holds on three datasets, but a benefit of iteration was found only on MuSiQue; on the mostly two-hop 2WikiMultiHopQA and HotpotQA there was none. W5 tests transfer across rerankers of the same architecture; other architectures are outside the planned scope.
+  \item \textbf{Effect size and multiplicity.} The estimated gain on long chains is modest ($+0.055$ recall@5 on four-hop questions) and heterogeneous between data sources. About twelve pre-registered primary tests have been run, one per experiment, and no correction is applied across them. The four-hop result ($p=0.035$) would fail a Bonferroni correction across twelve tests. We will reserve independent data for confirmation and report the new family of tests separately.
+  \item \textbf{One architecture.} All selectors are MiniLM-L6. Recovery was high across three datasets within this family. Only MuSiQue showed a significant long-chain benefit. Optional transfer tests would remain within this architecture.
   \item \textbf{One seed per analysed change, single control draws.} The grafting analyses use the seed-0 models, and the random and seed-noise controls are single draws on the tuning sets. W4 adds the remaining seeds and repeated draws.
-  \item \textbf{One-dimensional changes.} Each graft adds the bias and normalization changes in full (about 30,000 parameters). The random and seed-noise controls keep them too, but interactions may mask their contribution; W4 adds a direct test (rank-0 graft).
+  \item \textbf{One-dimensional changes.} Each graft adds the bias and normalization changes in full (about 30,000 parameters). The random control retains these changes. The seed-noise control uses its own vector changes. W4 tests the conditioning vectors alone.
   \item \textbf{Truncation.} Iterative queries can exceed the 512-token limit (28\% of iterative queries on 2WikiMultiHopQA, 6\% on HotpotQA); in the benefit-router experiment the gain over one-shot selection was negative on such questions.
-  \item \textbf{Evaluation data.} MuSiQue test labels are not public. Evaluation uses disjoint subsets of the development split, which is now exhausted, and later experiments use unused training questions, whose distribution differs (mostly two-hop). The 1,017 unused development questions were used by three experiments (recall, answer F1 and a descriptive cascade check); each later use was declared in advance.
+  \item \textbf{Evaluation data.} MuSiQue test labels are not public. The original evaluation sets were reused across studies. Later experiments also sampled reserved training questions, whose distribution differs (mostly two-hop). Three experiments shared the final 1,017 development questions (recall, answer F1 and a descriptive cascade check); each later use was declared in advance.
   \item \textbf{Construct validity.} Full-support recall depends on the annotated supporting paragraphs; iterative selection could find valid evidence that is not annotated.
-  \item \textbf{One reader.} Answer quality was measured with one closed API model; W3 adds a second, open-weight reader.
+  \item \textbf{One reader.} Answer quality was measured with one closed API model. The optional W3 study would assess reader dependence.
   \item \textbf{Sequential design.} Later experiments were designed after earlier results (for example, the benefit router after the hop-count router). Pre-registration controls each test, and the locked-set confirmation addresses the sequence as a whole.
 \end{itemize}
 
@@ -118,8 +101,8 @@ RQ & Evidence so far & Follow-up \\
 \midrule
 RQ1 & The matched rank-2 graft recovers 86.8\% on MuSiQue (Section~\ref{sec:res_matched}). & W1, W4, locked set \\
 RQ2 & The role of prefix content remains unresolved. & Next-hop test, locked set \\
-RQ3 & Recovery replicates with separate updates on two more datasets (Section~\ref{sec:res_replication}). & W4, W5 \\
-RQ4 & Full iteration helps on long chains. The overall matched result is inconclusive (Sections~\ref{sec:res_matched}, \ref{sec:res_long}--\ref{sec:res_cascade}). & Four-hop graft test, locked set, W2--W3 \\
+RQ3 & Separate updates show high recovery, subject to the HotpotQA audit (Section~\ref{sec:res_replication}). & W4, optional W5 \\
+RQ4 & Full iteration helps on long chains. The overall matched result is inconclusive (Sections~\ref{sec:res_matched}, \ref{sec:res_long}--\ref{sec:res_cascade}). & Four-hop graft test, locked set, optional W2--W3 \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -155,7 +138,7 @@ Reserve confirmation data and test evidence sensitivity & 1--2 \\
 W4 geometry and removal, W1 direct training & 1--3 \\
 Four-hop graft test and optional W2 routing & 3--4 \\
 Optional W3 evaluation with a second reader & 4--5 \\
-W5 transfer across datasets and rerankers & 4--7 \\
+Optional W5 transfer across datasets and rerankers & 4--7 \\
 Locked-set confirmation of the main claims & 7--8 \\
 Paper submission & 8 \\
 Dissertation writing & 7--11 \\

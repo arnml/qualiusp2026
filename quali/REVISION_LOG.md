@@ -113,6 +113,10 @@ Every repeated number matches the results files. The following were fixed:
 - Proposed counterfactual context tests, complementary component removal and direct comparison of the graft on long chains. These are plans. No protocol was registered and no new data were scored.
 - Updated the one-sided page headers and title-page paragraph formatting in the qualification class and separated independent confirmation from the follow-up table.
 
+## 2026-12-15 — Registration and evaluation audit
+
+Preserved the title. Defined conditioning, chain-following, grafts and direct adapters separately. Aligned Chapter 6 with the [scope](../research/ROADMAP.md). Reviewed the registration history, corrected MuSiQue sampling and disclosed the exp05/16 overlap. Exp17 separates retrospective checks from the test on new IDs. See [verification](../verification/README.md).
+
 ## Open items for the author
 
 - Optional: give the schedule in calendar months once the exam date is set (the in-text reminder was removed on 2026-11-16).

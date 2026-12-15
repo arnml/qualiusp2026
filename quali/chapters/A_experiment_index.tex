@@ -1,7 +1,7 @@
 \chapter{Experiment Index}
 \label{app:index}
 
-Table~\ref{tab:index} lists every experiment carried out so far, in the order in which it was run. Each experiment answers one question. From experiment 3 onward, its protocol was registered in the project repository before the evaluation data were scored; every report is kept with the code (directory \texttt{experiments/expNN} of \url{https://github.com/arnml/qualiusp2026}). The status column follows Table~\ref{tab:claims}: \emph{confirmed} means that a pre-registered test with a fixed decision rule succeeded (the primary test unless marked secondary), \emph{null} that it failed, \emph{exploratory} that the result was not a registered test or the experiment was not pre-registered, and \emph{context} that the experiment motivated later work but is not used as evidence. Experiments marked ``---'' in the last column are not used in the main text.
+Table~\ref{tab:index} lists the studies by identifier. Experiments 1, 2 and 5 were exploratory. Experiment 4 followed a staged design. The later protocol summaries for these four studies are retrospective. Experiment 3 and experiments 6 onward have prospective protocols. A confirmed result met a declared decision rule, a null result did not, and context denotes work used only for motivation. Section~\ref{sec:audit} explains the exception to the planned exclusions in experiment 16. Code, reports and the audit are available at \url{https://github.com/arnml/qualiusp2026}.
 
 \begin{table}[htbp]
 \centering
@@ -23,11 +23,12 @@ No. & Question & Answer (status) & Section \\
 9 & Do in-domain and iterative fine-tuning improve MuSiQue selection? & Recall@5 0.682 and 0.750; the comparison is confounded by training data (confirmed, confounded) & \ref{sec:res_bottleneck} \\
 10 & Does adaptive stopping reduce the cost of the iterative ranker? & At recall 0.95 yes, at 0.90 no; iterative scores are not a better stopping signal (confirmed at 0.95; null at 0.90 and for the secondary test) & \ref{sec:res_adaptive} \\
 11 & Is the weight change behind iteration low-rank? & A rank-2 graft recovers 84.7\% of its effect (confirmed) & \ref{sec:res_rank} \\
-12 & With identical training data, does iteration beat one-shot ranking, and is the conditioning change rank 2? & No significant overall gain ($+0.040$, null); a rank-2 graft recovers 86.8\% (confirmed, secondary test) & \ref{sec:res_matched} \\
+12 & With identical training data, does iteration beat one-shot ranking, and what does rank 2 recover? & No significant overall gain ($+0.040$, null); a rank-2 graft recovers 86.8\% (confirmed, secondary test) & \ref{sec:res_matched} \\
 13 & Does iteration help four-hop chains, and does a hop-count router make a useful cascade? & Four-hop gain $+0.055$ (confirmed); the hop-count cascade did not pass its tests (null) & \ref{sec:res_long}, \ref{sec:res_cascade} \\
 14 & Does a router trained on iteration benefit make a useful cascade? & $+0.027$ over one-shot selection with 55\% of the passes of always-iterative selection; models re-trained with the same recipe (confirmed) & \ref{sec:res_cascade} \\
 15 & Does the evidence gain improve the reader's answers? & Answer F1 $+0.076$ on questions with three or more hops (confirmed) & \ref{sec:res_f1} \\
-16 & Does the rank-2 result hold on other datasets? & Yes: 97.1\% on 2WikiMultiHopQA and 92.1\% on HotpotQA (confirmed) & \ref{sec:res_replication} \\
+16 & Does the rank-2 result replicate? & 97.1\% on 2WikiMultiHopQA and 92.1\% on HotpotQA (prior exposure on HotpotQA) & \ref{sec:res_replication} \\
+17 & Does recovery persist outside the earlier pool? & 88.6\% on 335 retained test questions (retrospective). A separate test uses new identifiers. & \ref{sec:audit} \\
 \bottomrule
 \end{tabularx}
 \end{table}

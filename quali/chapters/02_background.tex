@@ -22,6 +22,12 @@ A \emph{bi-encoder} embeds the question and each paragraph separately and compar
 
 \textbf{One-shot and iterative selection.} One-shot selection scores every paragraph against the question once and sorts the paragraphs by score. Iterative selection picks one paragraph at a time and re-scores the remaining ones with a query that contains the question and the paragraphs already picked. This query is called a \emph{conditioned query}, and a selector trained on such queries is said to be \emph{conditioned} on the selected paragraphs. Iterative selection can follow a chain from one piece of evidence to the next, at the cost of more forward passes \cite{xiong2021mdr,zhang2024beamretrieval}.
 
+\subsection{What constitutes chain-following?}
+
+\emph{Evidence conditioning} describes the input. A model sees the question and earlier passages when it scores the next candidate. \emph{Chain-following} describes a behaviour. The model uses information in an earlier passage to identify the next supporting passage. A selector that learns to ignore a long prefix could perform well on conditioned inputs without following a chain.
+
+We call the weight difference between the matched fine-tunes the \emph{conditioning update}. A \emph{graft} adds a truncated version of this update to the control after training. A \emph{chain adapter} is the proposed module trained directly for iterative selection. We measure \emph{functional recovery} against the control run iteratively and \emph{utility} against the same control run one-shot. Chapter~\ref{chap:method} defines the rank criterion. Chapter~\ref{chap:plan} proposes a test that varies the meaning of the prefix.
+
 \section{Fine-tuning updates and the singular value decomposition}
 \label{sec:bg_svd}
 

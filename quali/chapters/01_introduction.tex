@@ -20,11 +20,11 @@ Iterative retrieval uses earlier passages to score later candidates \cite{xiong2
 \begin{description}
   \item[RQ1] How much of the recall gap between two selectors trained with and without previous evidence can a low-rank weight update recover under identical iterative inference?
   \item[RQ2] Does the update preserve sensitivity to the content of previous evidence when predicting the next supporting passage?
-  \item[RQ3] How stable is recovery across datasets, training seeds and rerankers? Can an update transfer without retraining?
+  \item[RQ3] How stable is recovery across datasets and training seeds?
   \item[RQ4] When does iteration improve evidence selection and reader answers over one-shot ranking, and at what cost in prompt tokens and selector passes?
 \end{description}
 
-Our primary hypothesis (RQ1) is that retaining at most two singular components per weight matrix, together with the full bias and normalization changes, recovers at least 80\% of the recall gap in this cross-encoder. RQ2 tests the interpretation of this result as chain-following. RQ3 distinguishes replication with separate updates from reuse of the same update. RQ4 evaluates the proposed application in Figure~\ref{fig:hypothesis}.
+Our primary hypothesis (RQ1) is that retaining at most two singular components per weight matrix, together with the full bias and normalization changes, recovers at least 80\% of the recall gap in this cross-encoder. RQ2 tests the interpretation of this result as chain-following. RQ3 concerns replication with separate updates. Reusing one update across models is a possible extension. RQ4 evaluates the proposed application in Figure~\ref{fig:hypothesis}.
 
 \begin{figure}[htbp]
 \centering
@@ -36,7 +36,7 @@ Our primary hypothesis (RQ1) is that retaining at most two singular components p
 \section{Contributions}
 
 \begin{enumerate}
-  \item \textbf{Functional recovery (RQ1, RQ3).} A pair-matched control identifies a training contrast in a 22.7M-parameter selector. Its rank-2 truncated SVD restores 86.8\% of its effect on MuSiQue, 97.1\% on 2WikiMultiHopQA and 92.1\% on HotpotQA, well above norm-matched random controls on the three datasets and seed-noise controls on the two replication datasets (Sections~\ref{sec:res_matched}--\ref{sec:res_replication}).
+  \item \textbf{Functional recovery (RQ1, RQ3).} In a 22.7M-parameter selector, truncating the matched conditioning update to rank 2 per matrix restores 86.8\% of its effect on MuSiQue, 97.1\% on 2WikiMultiHopQA and 92.1\% on HotpotQA, with a prior-exposure qualification for HotpotQA (Sections~\ref{sec:res_matched}--\ref{sec:res_replication}).
   \item \textbf{Utility of full iterative selection (RQ4).} With training data matched, iterative selection does not significantly outperform one-shot selection over all questions, but it improves full-support recall on four-hop questions ($+0.055$) and answer F1 on questions with three or more hops ($+0.076$). A router trained on the per-question benefit of iteration, unlike one trained on the number of hops, improves on one-shot selection ($+0.027$) with 55\% of the forward passes of always-iterative selection (Sections~\ref{sec:res_long}--\ref{sec:res_cascade}).
   \item \textbf{Cost of evidence selection (RQ4).} A 22.7M-parameter selector reduces prompt tokens by 68--77\% on HotpotQA without a significant change in answer F1 (Section~\ref{sec:res_selector}); on MuSiQue, the quality of the ranking rather than the stopping rule limits the savings (exploratory; Sections~\ref{sec:res_adaptive}--\ref{sec:res_bottleneck}).
 \end{enumerate}
