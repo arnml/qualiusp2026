@@ -147,6 +147,21 @@ def recovery():
     print(f"exp17 {result['verdict']}, test recovery {result['test']['recovery']:.2%}")
 
 
+def conditioning():
+    d = folder(18)
+    manifest = load(d/"manifest.json")
+    rows = manifest["rows"]
+    old = {q for i in range(8,16) for ids in load(folder(i)/"split_ids.json").values() for q in ids}
+    ids = {r[0] for r in rows}
+    assert len(ids) == len(rows) == manifest["counts"]["selected"] == 491
+    assert not ids & old
+    assert [r[0] for r in rows] == sorted(ids, key=lambda q: hashlib.sha256(("exp18:"+q).encode()).hexdigest())
+    for q, first, target, neg, n, donor, j, digest in rows:
+        assert len({first,target,neg}) == 3 and {first,target,neg,j} <= set(range(20))
+        assert 32 <= n <= 192 and donor in ids - {q} and re.fullmatch("[0-9a-f]{64}",digest)
+    print("Exp18 IDs, donor membership, allocation order and candidate indices verified.")
+
+
 def sources():
     q = ROOT / "quali"
     bib = (ROOT/"bibli.bib").read_text(encoding="utf8")
@@ -168,6 +183,7 @@ def sources():
 if __name__ == "__main__":
     splits()
     musique()
+    conditioning()
     early_controls()
     recovery()
     sources()
