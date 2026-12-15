@@ -1,0 +1,12 @@
+## Pre-run adversarial review
+
+**Null explanation.** A positive interaction could arise because the correct prefix names an entity that appears in the second support, while the distractor introduces a competing entity. That would show sensitivity to lexical cues or interference, not use of the annotated two-hop dependency. Oracle conditioning also removes the predecessor-selection problem, so this test cannot establish end-to-end chain-following.
+
+**Essential fixes before scoring:**
+
+- **Interpretation:** Make correct versus empty and correct versus shuffled explicit diagnostic contrasts. If the gain comes mainly from the distractor lowering accuracy, or shuffled text works as well as the predecessor, describe the result as interference or entity matching. Avoid calling a positive primary interaction evidence of compositional reasoning on its own.
+- **Leakage:** Audit aliases of the first answer, not just its literal form, in the question, distractors and remaining candidates. Check that a selected unrelated passage cannot be a support, near duplicate or answer-bearing passage for the target question. Publish the audit rules and counts with the manifest.
+- **Operationalization:** Define exactly how “whole WordPiece groups” are shuffled, including whether punctuation, titles and answer spans stay together. Specify the prefix format and token budget for every condition. State how the second greedy selection is conditioned on the first for each model, and how recall@2 handles duplicate selections.
+- **Statistics:** Report the per-question paired differences and confidence intervals, including correct versus empty and shuffled. The two required positive bounds form a gated claim; label the preservation test conditional and exploratory. With binary top-1 outcomes and 512 questions, inspect the bootstrap distribution and report the underlying discordant counts. Fix the treatment of an exact zero bound in advance.
+
+The protocol’s “shortest” same-question negative may systematically differ in relevance and structure from the predecessor despite length matching. Report those differences where measurable. The prose also describes “a length-matched passage from another question” and “unrelated text matched in token count” as though they were separate conditions; reconcile this with the five-condition protocol, and add the shuffled condition to the chapter text.
