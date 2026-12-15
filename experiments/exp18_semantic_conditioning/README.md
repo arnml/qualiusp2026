@@ -1,6 +1,6 @@
 # Experiment 18 — Which predecessor helps?
 
-[Protocol](PROTOCOL.md) · [Read-only adversarial review](../reviews/codex_exp18_semantic.md) · [Allocation](manifest.json) · [Pinned Colab notebook](https://colab.research.google.com/github/arnml/qualiusp2026/blob/088c6bf164b138e83244d3c8abbb1e4ee23ab017/experiments/exp18_semantic_conditioning/exp18_colab.ipynb)
+[Protocol](PROTOCOL.md) · [Read-only adversarial review](../reviews/codex_exp18_semantic.md) · [Allocation](manifest.json) · [Pinned Colab notebook](https://colab.research.google.com/github/arnml/qualiusp2026/blob/162efd684a87daeca2d83ed69683012db48ec40f/experiments/exp18_semantic_conditioning/exp18_colab.ipynb)
 
 The study asks whether adding the rank-2 conditioning update makes a cross-encoder more sensitive to the predecessor supplied at the second hop. Both the interaction with the control and the graft's own improvement must have positive lower bounds. A helpful prefix could supply a name without requiring the selector to understand a relation.
 
@@ -21,7 +21,17 @@ Every nonempty prefix matched the correct predecessor in length (mean 90.1 WordP
 
 Normalized first-answer variants occurred in the target on 455 questions and in at least one other remaining candidate on 145. Mean word-set Jaccard overlap with the target was 0.116 for the predecessor and 0.088 for the untrimmed same-question negative. These checks cannot detect every alias. The sample favors explicit bridges and passages that admit length matching. The shuffled prefix retains all tokens but can separate words within names.
 
+## Execution record
+
+The initial notebook (088c6bf) stopped at the tokenizer file checksum. The Drive serialization differed from the local file. The first amendment (b28462a) checked the vocabulary and retained every registered input digest. The second attempt (94bceff) stopped at a missing directory before fitting. The second amendment (5b1e661) created the parent directories and reported progress. Both changes are recorded in the protocol. The amended cell was copied from the committed notebook (162efd6) and checked against its source before execution on the same T4.
+
 ## Reproduction
+
+Run these commands here with uv. The second command exports all 18 binary outcomes and the paired differences for each question in manifest order. The hexadecimal vectors in hits.json concatenate the six conditions in the order correct, same-question, other-question, shuffled, empty, greedy. Bits are packed most significant first with zero padding at the end of each model vector.
+
+    uv run --frozen python analyze.py
+    uv run --frozen python paired.py > paired.csv
+    uv run --frozen python test_analysis.py
 
 The notebook verifies the model and source hashes. It rebuilds every token sequence from the [pinned training file](https://huggingface.co/datasets/bdsaglam/musique/resolve/22873a405dd809893b22ada0b499299fb612d2df/musique_ans_v1.0_train.jsonl) and matches its digest against the manifest before scoring. It needs A1 on Drive and a free T4. Keep the historical Drive folder intact.
 
