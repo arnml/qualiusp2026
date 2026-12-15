@@ -1,8 +1,8 @@
-# Session handoff (for context compaction): read this first
+# Session handoff (for context compaction): historical snapshot
 
-For the qualification, see the [research questions and evidence](quali/EXPERIMENT_MAP.md). The chronological record below preserves earlier objectives. No new experiments were scored in this revision.
+For the qualification, see the [research questions and evidence](../../quali/EXPERIMENT_MAP.md). The chronological record below preserves earlier objectives. No new experiments were scored in this revision.
 
-Last updated: 2026-11-12. Repo: `C:\code\qualiusp2026` (GitHub `arnml/qualiusp2026`, public, branch `main`).
+Archived 2026-12-15. Current work is tracked in the [roadmap](../../research/ROADMAP.md). Repo: `C:\code\qualiusp2026` (GitHub `arnml/qualiusp2026`, public, branch `main`).
 User: Arnold Moya (master's qualification, USP; PhD path later). Previous paper: BRACIS 2026, Noise-Gate (code: `C:\code\cart-code`).
 
 ## Goal of the thesis work

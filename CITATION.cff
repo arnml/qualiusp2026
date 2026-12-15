@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite this research repository and identify the commit used."
+title: "Chain-Following as a Low-Rank Skill in Multi-Hop Retrieval"
+type: software
+authors:
+  - family-names: "Moya Lavado"
+    given-names: "Arnold Alvaro"
+repository-code: "https://github.com/arnml/qualiusp2026"

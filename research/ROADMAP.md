@@ -1,0 +1,15 @@
+# Dissertation scope
+
+[Chapter 6](../quali/chapters/06_plan.tex) is the scientific plan. The [claim ledger](../experiments/HYPOTHESES.md) tracks completed tests. A plan becomes a registration only when a reviewed protocol and fixed splits have been committed before evaluation.
+
+## Core
+
+1. Audit exposure and reserve disjoint questions before follow-up work. Include training pools, descriptive samples and the exp17 allocation.
+2. Test next-passage sensitivity with matched distractors, holding the candidate set and token budget fixed.
+3. Repeat the matched contrast across seeds and controls. Measure the vector-only update and remove leading components.
+4. Compare direct low-rank training against extraction. Test the graft on long chains against both one-shot and full iteration.
+5. Confirm a limited family of claims on reserved data with multiplicity control. Report uncertainty even if the available four-hop sample is small.
+
+## Extensions
+
+Cross-checkpoint transfer, a stronger benefit router and another reader depend on data and compute. Activation mediation remains a separate research direction. A negative sensitivity result narrows the interpretation to adaptation to conditioned inputs.

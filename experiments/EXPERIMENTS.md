@@ -1,11 +1,13 @@
 # Experiment log: cheaper multi-hop evidence selection
 
+**2026-12-15 audit.** [Registration history](README.md) distinguishes retrospective records from original designs. [Exp17](exp17_hotpot_audit/PROTOCOL.md) excludes the exp05/07 pool missed in exp16. Historical claims below are dated.
+
 For the qualification, see the [research questions and evidence](../quali/EXPERIMENT_MAP.md). The chronological record below preserves earlier objectives. No new experiments were scored in this revision.
 
 **Goal:** give the LLM only the evidence it needs for multi-hop QA. Use a selector that is small and cheap (few parameters and FLOPs) instead of sending all retrieved paragraphs.
 
 **Starting point:** BRACIS 2026 Noise-Gate \cite{lavado2027noisegate}: 26.7% fewer tokens at equal F1 on HotpotQA.
-**Plan and literature:** [`../research_direction.md`](../research_direction.md)
+**Plan and literature:** [`../archive/planning/research_direction.md`](../archive/planning/research_direction.md)
 
 ## Fixed protocol (all experiments)
 
