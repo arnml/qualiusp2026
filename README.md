@@ -1,6 +1,4 @@
-# Chain-Following as a Low-Rank Skill
-
-**Cheap evidence selection for multi-hop retrieval-augmented generation**
+# Chain-Following as a Low-Rank Skill in Multi-Hop Retrieval
 
 Master's research at the Escola Politécnica, Universidade de São Paulo (PPGEE, Computer Engineering, PCS).
 Author: Arnold Moya Lavado. Advisor: Prof. Dr. Anna Helena Reali Costa.
@@ -11,11 +9,15 @@ This repository holds the qualification text, every experiment (code, pre-regist
 
 A retrieval-augmented generation (RAG) system pays for every paragraph it sends to the LLM. This work studies a small selector, a 22.7M-parameter MiniLM cross-encoder, that decides which retrieved paragraphs the LLM reads in multi-hop question answering. The main question is *what such a selector must learn to use the evidence it has already selected, and how that learning is represented in its weights*.
 
+Start with the [qualification reading guide](quali/EXPERIMENT_MAP.md) for the studies behind each claim. The [chronological log](experiments/EXPERIMENTS.md) retains earlier approaches and null results.
+
 ## Main results so far
+
+The rank-2 graft reached 0.7025 recall@5 on MuSiQue, versus 0.4075 for the control run iteratively and 0.7475 for the full iterative model. The control run one-shot reached 0.7075. Recovery measures the first gap under iterative inference. Testing sensitivity to the content of earlier evidence is planned.
 
 | Result | Value | Status |
 |---|---|---|
-| The weight change that lets the selector use already-selected evidence, truncated to rank 2 (SVD), restores its effect on MuSiQue | 86.8% [77.7, 95.8]; random change of equal norm: 7% | confirmed (exp12, secondary test) |
+| Rank-2 truncation per matrix with full bias and normalization changes, MuSiQue | 86.8% [77.7, 95.8]; random control on tuning data: 7% | confirmed (exp12, secondary test) |
 | The same holds on two more datasets | 2WikiMultiHopQA 97.1%, HotpotQA 92.1%; controls ≤ 22% | confirmed (exp16) |
 | Iterative selection improves recall@5 on four-hop questions | +0.055 [0.007, 0.102] | confirmed (exp13) |
 | The better evidence improves answer F1 on questions with three or more hops | +0.076 [0.041, 0.112] | confirmed (exp15) |

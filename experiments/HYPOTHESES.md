@@ -1,6 +1,6 @@
 # Claim ledger (started 2026-11-15)
 
-**Rule:** only pre-registered primary tests are **confirmatory**. Everything else is **exploratory** and must be re-tested in a new pre-registered experiment before it is claimed.
+**Rule:** A **confirmatory** test must be designated in advance with a fixed decision rule. This is the primary unless the protocol explicitly designates a confirmatory secondary, as in [exp12](exp12_matched_control/PROTOCOL.md) for H9. The H6 primary failed independently of that secondary outcome. Everything else is **exploratory** and must be re-tested in a new pre-registered experiment before it is claimed.
 
 **Status:**
 - **C** = confirmed by a pre-registered primary test

@@ -63,7 +63,14 @@ E_r(\Delta)=\frac{\sum_{i\le r}\sigma_i^2}{\sum_{i\le p}\sigma_i^2}=1-\frac{\|\D
 \end{equation}
 and the \emph{stable rank} is $\|\Delta\|_F^2/\|\Delta\|_2^2\le\rank(\Delta)$ \cite{rudelson2007sampling}. Both depend only on the matrix. The claims of this work are instead \emph{functional}: they ask how much of a model's behaviour a truncation preserves when it replaces the full change (Definition~\ref{def:functional_rank} in Chapter~\ref{chap:method}). A change can be functionally rank 2 while much of its energy lies in other directions, and spectral measures of fine-tuning updates need a noise baseline before they are interpreted \cite{altaf2026noisebaseline}.
 
-\textbf{Task vectors.} The difference between fine-tuned and base weights is also called a \emph{task vector}. Task vectors can be added, negated or merged to combine or remove the behaviours of fine-tuned models \cite{ilharco2023taskarithmetic,yadav2023ties}. Adding a truncated change $\Delta_r$ back to a base model is called a \emph{graft} in this work (Section~\ref{sec:method_graft}).
+\textbf{Task vectors.} The difference between fine-tuned and base weights is also called a \emph{task vector}. Task vectors can be added, negated or merged to combine or remove the behaviours of fine-tuned models \cite{ilharco2023taskarithmetic,yadav2023ties}. For two models fine-tuned from a common initialization $\theta_0$, the difference of their task vectors is
+\[
+  (\theta_{\mathrm{iter}}-\theta_0)-(\theta_{\mathrm{ctrl}}-\theta_0)
+  =\theta_{\mathrm{iter}}-\theta_{\mathrm{ctrl}}.
+\]
+The initialization cancels algebraically. Matching the training pairs and their order gives this difference an experimental interpretation. It still includes any response to the length and format of the extra context. Following the matrix-wise view of task singular vectors \cite{gargiulo2025tsv}, we truncate each matrix separately. The rank bound applies to each update matrix. It places no two-dimensional bound on the joint hidden states of the network.
+
+Adding a truncated change $\Delta_r$ back to a base model is called a \emph{graft} in this work (Section~\ref{sec:method_graft}).
 
 \section{Metrics}
 \label{sec:bg_metrics}

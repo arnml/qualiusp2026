@@ -1,5 +1,7 @@
 # Experiment log: cheaper multi-hop evidence selection
 
+For the qualification, see the [research questions and evidence](../quali/EXPERIMENT_MAP.md). The chronological record below preserves earlier objectives. No new experiments were scored in this revision.
+
 **Goal:** give the LLM only the evidence it needs for multi-hop QA. Use a selector that is small and cheap (few parameters and FLOPs) instead of sending all retrieved paragraphs.
 
 **Starting point:** BRACIS 2026 Noise-Gate \cite{lavado2027noisegate}: 26.7% fewer tokens at equal F1 on HotpotQA.

@@ -1,72 +1,27 @@
 \chapter{Preliminary Results}
 \label{chap:results}
 
-This chapter answers the research questions in turn: the token savings of a small selector (RQ1, Sections~\ref{sec:res_selector}--\ref{sec:res_adaptive}), what limits them on MuSiQue (RQ2, Section~\ref{sec:res_bottleneck}), the structure of the weight change behind iterative selection (RQ4, Sections~\ref{sec:res_rank}--\ref{sec:res_replication}), and whether and where iterative selection improves the evidence when training data are matched (RQ3, Sections~\ref{sec:res_matched} and \ref{sec:res_long}--\ref{sec:res_cascade}). Each section states the pre-registered question, the result and its status. Test estimates are on held-out questions; tuning-set analyses are marked as such. Binary per-question outcomes (recall) are tested with exact McNemar tests; differences in tokens, F1 and recovery are summarized by 95\% paired bootstrap confidence intervals.
+We first compare two ways of training the same selector, holding examples and their order fixed. We then examine replication, the earlier unmatched comparison and the costs and benefits of deploying iteration. Appendix~\ref{app:index} gives the chronological record. We use exact McNemar tests for paired binary outcomes and paired bootstrap intervals for recovery, token counts and F1 differences.
 
-\section{Token reduction with a fine-tuned selector (HotpotQA)}
-\label{sec:res_selector}
-
-A1, the fine-tuned 22.7M-parameter cross-encoder, was compared with sending all ten paragraphs ($k=10$) on the 400 HotpotQA test questions. Selection rules were tuned on the development set, and the reader was \texttt{gpt-5.4-mini} with the prompt of \citeonline{lavado2027noisegate}. All A1 rules used 68--77\% fewer prompt tokens, with F1 differences whose 95\% confidence intervals included zero (Table~\ref{tab:hotpot}). No non-inferiority margin was registered for this comparison, so it does not establish equivalence. Giving the reader only the gold paragraphs raised F1 by 0.040 over $k=10$ (CI $[0.017, 0.064]$), which is consistent with irrelevant context reducing answer quality.
-
-\begin{table}[htbp]
-\centering
-\caption{HotpotQA test set (400 questions): answer quality and mean prompt tokens per question. Threshold rules send the paragraphs whose score exceeds a threshold tuned on the development set to reach the stated recall. Gold paragraphs: only the annotated supporting paragraphs (an upper bound). $\Delta$F1 is paired against $k=10$.}
-\label{tab:hotpot}
-\small
-\begin{tabular}{lrrrl}
-\toprule
-Context & F1 & EM & Tokens & $\Delta$F1 [95\% CI] \\
-\midrule
-All 10 paragraphs ($k=10$) & 0.782 & 0.620 & 1,448 & --- \\
-A1, threshold for recall 0.95 & 0.796 & 0.630 & 467 ($-68\%$) & $+0.014$ $[-0.013, +0.043]$ \\
-A1, threshold for recall 0.90 & 0.778 & 0.623 & 397 ($-73\%$) & $-0.004$ $[-0.033, +0.026]$ \\
-A1, top-2 & 0.780 & 0.628 & 330 ($-77\%$) & $-0.001$ $[-0.033, +0.030]$ \\
-Gold paragraphs & 0.822 & 0.670 & 329 & $+0.040$ $[+0.017, +0.064]$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Adaptive stopping}
-\label{sec:res_adaptive}
-
-On HotpotQA, a learned stopping rule that chooses between two and four paragraphs per question changed prompt tokens by $-57$ and $-71$ per question relative to A1's threshold rule at recall targets 0.90 and 0.95 (CIs $[-71, -44]$ and $[-91, -53]$), with recall differences that were not significant.
-
-On MuSiQue, adaptive stopping applied to the iterative selector used fewer tokens than the pre-registered fixed-$k$ policy (sending the same number $k$ of paragraphs for every question) at recall 0.95 ($-244$ tokens, CI $[-296, -192]$), but not at 0.90 ($-43$, CI $[-95, +9]$). The pre-registered secondary hypothesis, that the iterative selector's scores are a better stopping signal than one-shot scores, was not supported. Descriptively, adaptive stopping on the one-shot selector fine-tuned on MuSiQue (M1) reached recall 0.95 with 1,554 tokens and 20 passes per question, against 2,535 tokens for sending all paragraphs.
-
-Adaptive-$k$ \cite{taguchi2025adaptivek}, applied to the same cross-encoder scores with its default buffer of five paragraphs, used the same number of tokens as the learned rule but reached a lower recall (0.815 vs 0.868; exploratory, test set). Without the buffer it stopped after 3.7 paragraphs on average, with recall 0.50. This is consistent with its behaviour on cosine-similarity scores in \citeonline{lavado2027noisegate}.
-
-\section{Ranking quality limits cost on MuSiQue}
-\label{sec:res_bottleneck}
-
-With A1 (trained on HotpotQA), the top ten paragraphs contained all supporting paragraphs for only 68\% of MuSiQue questions, so no stopping rule limited to $k\le10$ could reach the planned recall targets, and the pre-registered comparison was declared not testable. Later experiments suggest that ranking quality is the main limiting factor on this dataset. Fine-tuning A1 on 1,000 MuSiQue questions (M1) raised recall@5 from 0.355 to 0.682 and reduced the tokens needed for recall 0.90 from 1,957 to 1,533. The iterative model M1-iter, trained on more pairs than M1, reached 0.750 (McNemar $p=0.0067$ against M1), with the largest gain on four-hop questions (0.58 vs 0.36). Because the two models were trained on different numbers of examples, this comparison is confounded; Section~\ref{sec:res_matched} removes the confound.
-
-\section{First evidence on structure: the iteration change is low-rank}
-\label{sec:res_rank}
-
-The weight change $\Delta = \text{M1-iter} - \text{M1}$ was grafted onto M1 at ranks 1 to 16 (Equation~\ref{eq:recovery}), and the grafted model was run iteratively. Because M1 and M1-iter are the models of Section~\ref{sec:res_bottleneck}, this $\Delta$ still includes the effect of the additional training data. On the tuning set (\texttt{dev300}), M1 run iteratively reached recall@5 of 0.45, against 0.74 for M1-iter. Recovery was 74\% at rank 1, 95\% at rank 2 and 97\% at ranks 4 and 8, so $r^*_{0.8}=2$; ranks 2 to 8 differ by about two questions, which indicates a plateau from rank 2 rather than a strict ordering. A random rank-4 change of the same norm (one draw, tuning set) recovered 9\%. On the test set, the rank-2 graft recovered 84.7\% of the gain (CI $[73.6\%, 96.2\%]$) and remained below the full model (14 vs 31 discordant questions, $p=0.016$).
-
-\textbf{Where the change is located.} The rank-2 graft changes every two-dimensional weight matrix of the model: the four attention matrices and the two feed-forward matrices of each of the six layers, and the embedding matrices (Figure~\ref{fig:architecture}). To locate the effect, the full change of a single layer was added at a time (tuning set). Layers 3 and 4 contributed most (43\% and 40\%), layers 0--2 about 30\% each and layer 5 8\%. These single-layer recoveries add up to about 180\%, so the layers' contributions overlap and the effect is spread across the network rather than confined to one layer. This profile is flatter than for the change learned on HotpotQA ($\text{A1}-\text{A0}$), where the middle layers dominated and a rank-4 graft recovered 80\% of the token saving at recall 0.90. Attention and feed-forward matrices were not grafted separately, so their relative contributions are not yet known (follow-up W4). The layer analysis refers to the iteration change; the layer profile of the conditioning change has not yet been measured.
-
-\begin{figure}[htbp]
-\centering
-\resizebox{\textwidth}{!}{\input{figures/architecture}}
-\caption{The MiniLM-L6 cross-encoder (hidden size 384) and the parameters changed by a rank-2 graft. In every layer, the four self-attention matrices and the two feed-forward matrices receive the rank-2 truncation of their change; the embedding matrices (not drawn) are treated in the same way, and biases and layer-normalization parameters receive their full change. Percentages: recovery when only the full change of that layer is added (iteration change $\text{M1-iter}-\text{M1}$, MuSiQue tuning set); shaded layers contribute most.}
-\label{fig:architecture}
-\end{figure}
-
-\section{Pair-matched control}
+\section{Functional recovery with a pair-matched control}
 \label{sec:res_matched}
 
-Figure~\ref{fig:matched} illustrates the design. With identical training pairs, M1-iter run iteratively exceeded M1-ctrl run one-shot by 0.040 recall@5 on the test set (0.7475 vs 0.7075, CI $[-0.005, 0.085]$, $p=0.11$), so the pre-registered primary hypothesis was not supported. The test had a minimum detectable effect of about 0.07 and therefore cannot exclude a smaller gain; the three seed estimates were all positive ($+0.040$, $+0.028$, $+0.033$; re-trainings evaluated on the same questions, not independent replications). Training on more pairs alone accounted for about 0.025 of the original gain (M1-ctrl vs M1, $p=0.013$, descriptive).
+Figure~\ref{fig:matched} illustrates the design. With identical training pairs, M1-iter run iteratively exceeded M1-ctrl run one-shot by 0.040 recall@5 on the test set (0.7475 vs 0.7075, CI $[-0.005, 0.085]$, $p=0.11$), so the pre-registered primary hypothesis was not supported. The test had a minimum detectable effect of about 0.07 and therefore cannot exclude a smaller gain; the three seed estimates were all positive ($+0.040$, $+0.028$, $+0.033$; re-trainings evaluated on the same questions, not independent replications). Training on more pairs alone accounted for about 0.025 of the earlier unmatched gain (Section~\ref{sec:res_rank}) (M1-ctrl vs M1, $p=0.013$, descriptive).
 
 \begin{figure}[htbp]
 \centering
 \input{figures/matched_control}
-\caption{Pair-matched control. Both models start from A1 and see the same paragraphs, labels and order; only the query differs. Each is evaluated in the inference mode it was trained for. Their weight difference $\Delta$ is the conditioning change analysed by grafting in Sections~\ref{sec:res_matched}--\ref{sec:res_replication}.}
+\caption{Pair-matched control. Both models start from A1 and see the same paragraphs, labels and order; only the query differs. The utility comparison uses each model in its training mode. Recovery uses iterative inference for both. Their weight difference $\Delta$ is the conditioning change analysed by grafting in Sections~\ref{sec:res_matched}--\ref{sec:res_replication}.}
 \label{fig:matched}
 \end{figure}
 
-The pre-registered secondary test asked whether the \emph{conditioning change}, $\Delta = \text{M1-iter} - \text{M1-ctrl}$, is low-rank. Run iteratively without this change, M1-ctrl reaches only 0.4075 recall@5, against 0.7475 for M1-iter. Recovery is the fraction of this gap that a graft closes. On the tuning set, rank 1 recovered 72.8\% and rank 2 85.1\%, so $r^*_{0.8}=2$. On the test set, the rank-2 graft recovered 86.8\% of the gap (CI $[77.7\%, 95.8\%]$), against 7\% for a random rank-2 change of the same norm (one draw, tuning set). The change is therefore necessary for iterative use, and its rank-2 truncation is sufficient for most of it. Conversely, conditioning slightly reduces one-shot quality: M1-iter run one-shot reached 0.685, against 0.7075 for M1-ctrl (descriptive). The graft restores iterative selection but does not outperform one-shot selection over all questions (0.7025 vs 0.7075); on the 64 four-hop test questions it reached 0.500, between one-shot selection (0.391) and the full M1-iter (0.578) (descriptive).
+The pre-registered secondary test asked whether the \emph{conditioning change}, $\Delta = \text{M1-iter} - \text{M1-ctrl}$, is low-rank. Run iteratively without this change, M1-ctrl reaches only 0.4075 recall@5, against 0.7475 for M1-iter. Recovery is the fraction of this gap that a graft closes. On the tuning set, rank 1 recovered 72.8\% and rank 2 85.1\%, so $r^*_{0.8}=2$. On the test set, the rank-2 graft recovered 86.8\% of the gap (CI $[77.7\%, 95.8\%]$), against 7\% for a random rank-2 change of the same norm (one draw, tuning set). The selected rank met the protocol's upper limit of eight and the test interval exceeded its lower-bound criterion of 50\%. The interval includes values below 80\%, the tuning threshold. This establishes sufficiency for substantial recovery. The necessity of the retained components has yet to be tested. Conversely, conditioning slightly reduces one-shot quality: M1-iter run one-shot reached 0.685, against 0.7075 for M1-ctrl (descriptive).
+\[
+  \underbrace{\frac{0.7025-0.4075}{0.7475-0.4075}}_{\text{iterative recovery}}
+  \approx 0.868,\qquad
+  \underbrace{0.7025-0.7075}_{\text{graft versus one-shot}}=-0.0050.
+\]
+The two comparisons explain how high recovery can coexist with a small deficit against one-shot selection. On the 64 four-hop test questions the graft reached 0.500, between one-shot selection (0.391) and the full M1-iter (0.578) (descriptive).
 
 \section{Replication on 2WikiMultiHopQA and HotpotQA}
 \label{sec:res_replication}
@@ -92,6 +47,20 @@ HotpotQA & 0.839 & 0.940 & 84.4\% & 92.1\% $[81.6, 102.8]$ & 22\% & $-3$\% \\
 \end{table}
 
 Both datasets passed (Table~\ref{tab:replication}), so the pre-registered rank-2 criterion holds on three multi-hop datasets. On the test sets, recovery remained high at recall@5 (97\% on 2WikiMultiHopQA, 98\% on HotpotQA) and at ranks 4 and 8 (98--99\%). In terms of Definition~\ref{def:functional_rank}, the conditioning change is functionally rank 2 on all three datasets. On 2WikiMultiHopQA and HotpotQA, rank 1 already exceeds the 80\% threshold on the tuning set ($r^*_{0.8}=1$; test 91\% and 84\%, descriptive), which a registered test has not yet confirmed. On HotpotQA the gap between base and full model is small (0.10), which widens the confidence interval and makes the random control less stable. The replication concerns the structure of the change, not its benefit: on these mostly two-hop datasets the iterative model did not outperform the one-shot model ($-0.011$ and $-0.004$, not significant; descriptive).
+
+\section{Earlier comparison with unmatched training data}
+\label{sec:res_rank}
+
+The weight change $\Delta = \text{M1-iter} - \text{M1}$ was grafted onto M1 at ranks 1 to 16 (Equation~\ref{eq:recovery}), and the grafted model was run iteratively. Because M1 and M1-iter are the models of Section~\ref{sec:res_bottleneck}, this $\Delta$ still includes the effect of the additional training data. On the tuning set (\texttt{dev300}), M1 run iteratively reached recall@5 of 0.45, against 0.74 for M1-iter. Recovery was 74\% at rank 1, 95\% at rank 2 and 97\% at ranks 4 and 8, so $r^*_{0.8}=2$; ranks 2 to 8 differ by about two questions, which indicates a plateau from rank 2 rather than a strict ordering. A random rank-4 change of the same norm (one draw, tuning set) recovered 9\%. On the test set, the rank-2 graft recovered 84.7\% of the gain (CI $[73.6\%, 96.2\%]$) and remained below the full model (14 vs 31 discordant questions, $p=0.016$).
+
+\textbf{Where the change is located.} The rank-2 graft changes every two-dimensional weight matrix of the model: the four attention matrices and the two feed-forward matrices of each of the six layers, and the embedding matrices (Figure~\ref{fig:architecture}). To locate the effect, the full change of a single layer was added at a time (tuning set). Layers 3 and 4 contributed most (43\% and 40\%), layers 0--2 about 30\% each and layer 5 8\%. These single-layer recoveries add up to about 180\%, so the layers' contributions overlap and the effect is spread across the network rather than confined to one layer. This profile is flatter than for the change learned on HotpotQA ($\text{A1}-\text{A0}$), where the middle layers dominated and a rank-4 graft recovered 80\% of the token saving at recall 0.90. Attention and feed-forward matrices were not grafted separately, so their relative contributions are not yet known (follow-up W4). The layer analysis refers to the iteration change; the layer profile of the conditioning change has not yet been measured.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/architecture}}
+\caption{The MiniLM-L6 cross-encoder (hidden size 384) and the parameters changed by a rank-2 graft. In every layer, the four self-attention matrices and the two feed-forward matrices receive the rank-2 truncation of their change; the embedding matrices (not drawn) are treated in the same way, and biases and layer-normalization parameters receive their full change. Percentages: recovery when only the full change of that layer is added (iteration change $\text{M1-iter}-\text{M1}$, MuSiQue tuning set); shaded layers contribute most.}
+\label{fig:architecture}
+\end{figure}
 
 \section{Long evidence chains}
 \label{sec:res_long}
@@ -155,10 +124,47 @@ Oracle router & 10\% & 0.940 & 27.0 & $+0.095$ \\
 
 The router predicted the benefit of iteration with low accuracy (AUC 0.60), whereas the oracle router reached 0.94 recall@5 with 27 passes; a better predictor of benefit could therefore improve recall and reduce passes substantially. Two results qualify the comparison with always-iterative selection. First, the exploratory non-inferiority test against it (margin 0.01) depended on the software environment: the router fit was not bit-reproducible, and a re-run of the analysis gave a primary difference of $+0.023$ ($p<0.001$) but moved the non-inferiority bound from $-0.0065$ to $-0.0105$. The point estimate ($+0.005$) is within 0.01 of always-iterative selection, but non-inferiority at the 0.01 margin is not robust. Second, the comparison of the two routers shows that the number of hops is not the variable that determines whether iteration helps a given question: on average the benefit concentrates on long chains, but per question it is better predicted from the one-shot scores.
 
+\section{Token reduction with a fine-tuned selector (HotpotQA)}
+\label{sec:res_selector}
+
+A1, the fine-tuned 22.7M-parameter cross-encoder, was compared with sending all ten paragraphs ($k=10$) on the 400 HotpotQA test questions. Selection rules were tuned on the development set, and the reader was \texttt{gpt-5.4-mini} with the prompt of \citeonline{lavado2027noisegate}. All A1 rules used 68--77\% fewer prompt tokens, with F1 differences whose 95\% confidence intervals included zero (Table~\ref{tab:hotpot}). No non-inferiority margin was registered for this comparison, so it does not establish equivalence. Giving the reader only the gold paragraphs raised F1 by 0.040 over $k=10$ (CI $[0.017, 0.064]$), which is consistent with irrelevant context reducing answer quality.
+
+\begin{table}[htbp]
+\centering
+\caption{HotpotQA test set (400 questions): answer quality and mean prompt tokens per question. Threshold rules send the paragraphs whose score exceeds a threshold tuned on the development set to reach the stated recall. Gold paragraphs: only the annotated supporting paragraphs (an upper bound). $\Delta$F1 is paired against $k=10$.}
+\label{tab:hotpot}
+\small
+\begin{tabular}{lrrrl}
+\toprule
+Context & F1 & EM & Tokens & $\Delta$F1 [95\% CI] \\
+\midrule
+All 10 paragraphs ($k=10$) & 0.782 & 0.620 & 1,448 & --- \\
+A1, threshold for recall 0.95 & 0.796 & 0.630 & 467 ($-68\%$) & $+0.014$ $[-0.013, +0.043]$ \\
+A1, threshold for recall 0.90 & 0.778 & 0.623 & 397 ($-73\%$) & $-0.004$ $[-0.033, +0.026]$ \\
+A1, top-2 & 0.780 & 0.628 & 330 ($-77\%$) & $-0.001$ $[-0.033, +0.030]$ \\
+Gold paragraphs & 0.822 & 0.670 & 329 & $+0.040$ $[+0.017, +0.064]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Adaptive stopping}
+\label{sec:res_adaptive}
+
+On HotpotQA, a learned stopping rule that chooses between two and four paragraphs per question changed prompt tokens by $-57$ and $-71$ per question relative to A1's threshold rule at recall targets 0.90 and 0.95 (CIs $[-71, -44]$ and $[-91, -53]$), with recall differences that were not significant.
+
+On MuSiQue, adaptive stopping applied to the iterative selector used fewer tokens than the pre-registered fixed-$k$ policy (sending the same number $k$ of paragraphs for every question) at recall 0.95 ($-244$ tokens, CI $[-296, -192]$), but not at 0.90 ($-43$, CI $[-95, +9]$). The pre-registered secondary hypothesis, that the iterative selector's scores are a better stopping signal than one-shot scores, was not supported. Descriptively, adaptive stopping on the one-shot selector fine-tuned on MuSiQue (M1) reached recall 0.95 with 1,554 tokens and 20 passes per question, against 2,535 tokens for sending all paragraphs.
+
+Adaptive-$k$ \cite{taguchi2025adaptivek}, applied to the same cross-encoder scores with its default buffer of five paragraphs, used the same number of tokens as the learned rule but reached a lower recall (0.815 vs 0.868; exploratory, test set). Without the buffer it stopped after 3.7 paragraphs on average, with recall 0.50. This is consistent with its behaviour on cosine-similarity scores in \citeonline{lavado2027noisegate}.
+
+\section{Limits of stopping on MuSiQue}
+\label{sec:res_bottleneck}
+
+With A1 (trained on HotpotQA), the top ten paragraphs contained all supporting paragraphs for only 68\% of MuSiQue questions, so no stopping rule limited to $k\le10$ could reach the planned recall targets, and the pre-registered comparison was declared not testable. Later experiments suggest that ranking quality is the main limiting factor on this dataset. Fine-tuning A1 on 1,000 MuSiQue questions (M1) raised recall@5 from 0.355 to 0.682 and reduced the tokens needed for recall 0.90 from 1,957 to 1,533. The iterative model M1-iter, trained on more pairs than M1, reached 0.750 (McNemar $p=0.0067$ against M1), with the largest gain on four-hop questions (0.58 vs 0.36). Because the two models were trained on different numbers of examples, this comparison is confounded; Section~\ref{sec:res_matched} removes the confound.
+
 \section{Summary}
 \label{sec:res_summary}
 
-Table~\ref{tab:claims} lists the claims and their status. The main result is that the weight change that lets a small selector use already-selected evidence is recovered by a rank-2 graft on three multi-hop datasets; on two of them rank 1 already reaches the threshold on the tuning set. Conditioning-trained iterative selection improved the pre-registered four-hop outcome and the reader's answer F1 on questions with three or more hops, and exploratory analyses show no gain on two-hop questions. A router trained on the benefit of iteration improved on one-shot selection ($+0.027$) with 55\% of the passes of always-iterative selection, while a hop-count router did not. For cost, at a fixed recall target of 0.95 on MuSiQue, the in-domain one-shot selector with adaptive stopping needed the fewest tokens (1,554 tokens, with 20 passes).
+Table~\ref{tab:claims} separates the findings by question. Matrix-wise truncation recovered most of the iterative gap across three datasets. Only MuSiQue provided evidence of a benefit on long chains, measured with the full iterative model. Whether the compact update preserves that benefit and uses the content of earlier passages remains open (RQ2).
 
 \begin{table}[htbp]
 \centering
@@ -169,19 +175,19 @@ Table~\ref{tab:claims} lists the claims and their status. The main result is tha
 \toprule
 Claim & RQ & Status & Section \\
 \midrule
-A rank-2 graft recovers the conditioning change (MuSiQue) & RQ4 & C, sec. (86.8\%) & \ref{sec:res_matched} \\
-The rank-2 result replicates on 2WikiMultiHopQA and HotpotQA & RQ4 & C (97.1\%, 92.1\%) & \ref{sec:res_replication} \\
-The iteration change ($\text{M1-iter}-\text{M1}$) is rank 2 & RQ4 & C (84.7\%; confounded) & \ref{sec:res_rank} \\
-Iterative selection improves recall@5 on four-hop questions & RQ3 & C ($+0.055$; heterogeneous by source) & \ref{sec:res_long} \\
-Answer F1 improves on questions with $\ge$3 hops & RQ3 & C ($+0.076$; subgroup chosen from recall) & \ref{sec:res_f1} \\
-A benefit router improves on one-shot selection in a cascade & RQ3 & C ($+0.027$, 41 of 74 passes) & \ref{sec:res_cascade} \\
-Iterative selection outperforms one-shot at matched training data & RQ3 & N ($+0.040$, $p=0.11$) & \ref{sec:res_matched} \\
-A hop-count router gives a useful cascade & RQ3 & N & \ref{sec:res_cascade} \\
-Recall gain on three-hop questions, none on two-hop & RQ3 & E & \ref{sec:res_long} \\
-Answer F1 on two-hop questions is non-inferior & RQ3 & E & \ref{sec:res_f1} \\
-Ranking quality, not stopping, limits cost on MuSiQue & RQ2 & E (planned test not testable) & \ref{sec:res_bottleneck} \\
-Small selector: 68--77\% fewer tokens, F1 differences not significant (HotpotQA) & RQ1 & E (not pre-registered) & \ref{sec:res_selector} \\
-Adaptive stopping saves tokens at a recall target & RQ1 & C (HotpotQA; MuSiQue at 0.95 only) & \ref{sec:res_adaptive} \\
+A rank-2 graft recovers the conditioning change (MuSiQue) & RQ1 & C, sec. (86.8\%) & \ref{sec:res_matched} \\
+The rank-2 result replicates on 2WikiMultiHopQA and HotpotQA & RQ3 & C (97.1\%, 92.1\%) & \ref{sec:res_replication} \\
+Rank-2 recovery with unmatched data & RQ1 & C (84.7\%; confounded) & \ref{sec:res_rank} \\
+Iterative selection improves recall@5 on four-hop questions & RQ4 & C ($+0.055$; heterogeneous by source) & \ref{sec:res_long} \\
+Answer F1 improves on questions with $\ge$3 hops & RQ4 & C ($+0.076$; subgroup chosen from recall) & \ref{sec:res_f1} \\
+A benefit router improves on one-shot selection in a cascade & RQ4 & C ($+0.027$, 41 of 74 passes) & \ref{sec:res_cascade} \\
+Iterative selection outperforms one-shot at matched training data & RQ4 & N ($+0.040$, $p=0.11$) & \ref{sec:res_matched} \\
+A hop-count router gives a useful cascade & RQ4 & N & \ref{sec:res_cascade} \\
+Recall gain on three-hop questions, none on two-hop & RQ4 & E & \ref{sec:res_long} \\
+Answer F1 on two-hop questions is non-inferior & RQ4 & E & \ref{sec:res_f1} \\
+Ranking quality, not stopping, limits cost on MuSiQue & RQ4 & E (planned test not testable) & \ref{sec:res_bottleneck} \\
+Small selector: 68--77\% fewer tokens, F1 differences not significant (HotpotQA) & RQ4 & E (not pre-registered) & \ref{sec:res_selector} \\
+Adaptive stopping saves tokens at a recall target & RQ4 & C (HotpotQA; MuSiQue at 0.95 only) & \ref{sec:res_adaptive} \\
 \bottomrule
 \end{tabularx}
 \end{table}
