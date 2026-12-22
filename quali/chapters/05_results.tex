@@ -143,7 +143,7 @@ The direction is nearly always right for some verbs and nearly always wrong for 
 
 \textbf{Utility.} Iterative Sel-Evidence and one-shot Sel-Question did not differ reliably on these questions ($+1.6$ points of recall@5, 95\% CI $[-2.9,6.2]$; $-2.6$ for the graft, $[-7.2,1.9]$).
 
-\subsection{Recall recovery without the full use of evidence}
+\subsection{Repair and benefit}
 \label{sec:res_dissociation}
 
 Does the graft keep what the full model gains from correct evidence? A review of this text raised the question, and saved outcomes answer it. The analysis is exploratory. For each model we take the accuracy at the final support with the correct earlier passages and subtract the accuracy of the same model with no prefix (Table~\ref{tab:dissociation}).
@@ -169,9 +169,11 @@ Three hops, names only & $6.8\,[0.2,13.6]$ & $8.8\,[1.7,16.0]$ & $2.1\,[-1.6,6.1
 \end{tabular}
 \end{table}
 
-The graft recovers 87\% of the recall gap, but its gain from correct passages is smaller by 8 to 10 points in both experiments. The three seeds of experiment 19 agree. Part of the difference comes from a higher accuracy with no prefix. With the correct passages alone, the graft is still behind by 6.7 points ($[4.6,9.1]$) in experiment 19 and 6.9 ($[4.5,9.6]$) in experiment 18. When only the bridge names are given, the two models gain about the same.
+The gain of the graft from correct passages is smaller by 8 to 10 points in both experiments. The three seeds of experiment 19 agree. Part of the difference comes from a higher accuracy with no prefix. With the correct passages alone, the graft is still behind by 6.7 points ($[4.6,9.1]$) in experiment 19 and 6.9 ($[4.5,9.6]$) in experiment 18. When only the bridge names are given, the two models gain about the same.
 
-Our reading is that two components suffice to accept the longer input and to link names, while finding the useful clue in a full passage needs more of the update. It also explains why high recovery did not turn into a gain over one-shot selection. Recovery of an aggregate score is therefore not enough to show that a compact update preserves a behaviour. Section~\ref{sec:core} plans a registered test across ranks.
+\textbf{This is not a special loss of evidence use.} Sel-Question is hurt by the correct passages: they lower its accuracy by 34.2 points in experiment 19. Measured from that starting point, the graft recovers 84.0\% of the accuracy with correct passages (95\% CI $[78.5,88.9]$) and 86.9\% of the recall ($[80.4,93.1]$). The two shares do not differ reliably (difference 2.8 points, $[-3.7,9.5]$). The graft loses a similar part of both.
+
+The point is what the recovered share contains. In experiment 19 the full update raises accuracy with correct passages from 35.7\% to 77.8\%. The control reaches 69.8\% with no prefix, so 34.2 of those 42.1 points repair harm and only 7.9 are a benefit of the evidence. A graft that misses 16\% of the change misses 6.7 points, most of the benefit. The same arithmetic explains why high recovery did not become a gain over one-shot selection. Recovery should therefore be reported together with the level that the control reaches without the unfamiliar input. Section~\ref{sec:core} asks at what rank the benefit returns.
 
 \section{Replication across datasets}
 \label{sec:res_replication}
@@ -327,7 +329,7 @@ With Sel-HotpotQA (trained on HotpotQA), the top ten paragraphs contained all su
 \section{Summary}
 \label{sec:res_summary}
 
-Table~\ref{tab:claims} separates the findings by question. Matrix-wise truncation recovered most of the iterative gap across three datasets. Only MuSiQue provided evidence of a benefit on long chains, measured with the full iterative model. The graft distinguished correct predecessors from distractors on two-hop questions (RQ2). Training with evidence adds more than adaptation to the format, although about half of the iterative gap requires no useful evidence. The graft restores recall but keeps only part of the gain from correct passages. Names carry much of the rest, and use of the requested relation is not shown. Whether the graft preserves the long-chain benefit remains open.
+Table~\ref{tab:claims} separates the findings by question. Matrix-wise truncation recovered most of the iterative gap across three datasets. Only MuSiQue provided evidence of a benefit on long chains, measured with the full iterative model. The graft distinguished correct predecessors from distractors on two-hop questions (RQ2). Training with evidence adds more than adaptation to the format, although about half of the iterative gap requires no useful evidence. Most of what the graft recovers is repair of the harm done to the control, and it keeps only part of the benefit of correct passages. Names carry much of the rest, and use of the requested relation is not shown. Whether the graft preserves the long-chain benefit remains open.
 
 \begin{table}[htbp]
 \centering

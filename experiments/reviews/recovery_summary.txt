@@ -35,3 +35,9 @@ Experiment 18, correct predecessor minus no prefix
     full: +18.9 [14.3, 23.8]
     graft - full: -10.4 [-13.6, -7.1]
     graft - full, correct predecessor only: -6.9 [-9.6, -4.5]
+Recovery on a common scale, exp19
+    recall@5, iterative: 86.9% [80.4, 93.1]
+    accuracy, correct passages: 84.0% [78.5, 88.9]
+    gain over own no prefix: 81.2% [75.4, 86.7]
+    recall minus accuracy: [-3.7, 9.5]
+Experiment 18, gain over own no prefix: 79.7% [73.9, 85.5]

@@ -117,3 +117,25 @@ print("Experiment 18, correct predecessor minus no prefix")
 gain = {m: v[0] - v[4] for m, v in x.items()}
 for name, v in (*gain.items(), ("graft - full", gain["graft"] - gain["full"]), ("graft - full, correct predecessor only", x["graft"][0] - x["full"][0])):
     print(f"    {name}: {100 * v.mean():+.1f} [{100 * np.percentile(v[D].mean(1), 2.5):.1f}, {100 * np.percentile(v[D].mean(1), 97.5):.1f}]")
+
+
+# Common scale: share of the change from the control to the full model, each measure in its own units
+def share(k_c, k_g, k_f, take):
+    c_, g_, f_ = (take(v) for v in (k_c, k_g, k_f))
+    return (g_ - c_) / (f_ - c_)
+
+
+B19 = lambda v: np.bincount(np.array(list(zip(*test))[1]), v)[draw].sum(1) / n  # noqa: E731
+rows = {"recall@5, iterative": [get(m, "iterative", top5) for m in ("question_only", "rank2", "evidence")],
+        "accuracy, correct passages": [c[m] for m in ("question_only", "rank2", "evidence")],
+        "gain over own no prefix": [c[m] - e[m] for m in ("question_only", "rank2", "evidence")]}
+print("Recovery on a common scale, exp19")
+boots = {}
+for k, v in rows.items():
+    boots[k] = share(*v, B19)
+    print(f"    {k}: {100 * share(*v, np.mean):.1f}% [{100 * np.percentile(boots[k], 2.5):.1f}, {100 * np.percentile(boots[k], 97.5):.1f}]")
+z = boots["recall@5, iterative"] - boots["accuracy, correct passages"]
+print(f"    recall minus accuracy: [{100 * np.percentile(z, 2.5):.1f}, {100 * np.percentile(z, 97.5):.1f}]")
+v = [gain[m] for m in ("control", "graft", "full")]
+b = share(*v, lambda x: x[D].mean(1))
+print(f"Experiment 18, gain over own no prefix: {100 * share(*v, np.mean):.1f}% [{100 * np.percentile(b, 2.5):.1f}, {100 * np.percentile(b, 97.5):.1f}]")
