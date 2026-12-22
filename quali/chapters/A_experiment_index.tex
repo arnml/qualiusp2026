@@ -8,6 +8,8 @@ Table~\ref{tab:index} lists the studies by identifier. Experiments 1, 2 and 5 we
 \caption{Experiments carried out or registered so far: question, answer and where they are discussed.}
 \label{tab:index}
 \footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.94}
 \begin{tabularx}{\textwidth}{@{}r>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}Xl@{}}
 \toprule
 No. & Question & Answer (status) & Section \\
@@ -31,7 +33,7 @@ No. & Question & Answer (status) & Section \\
 17 & Does recovery persist outside the earlier pool? & Confirmed on 700 previously unused questions (89.5\%). Retrospective subset of 335 yielded 88.6\%. & \ref{sec:audit} \\
 18 & Does the graft distinguish the correct predecessor from a distractor? & Confirmed ($+39.9$ points vs.\ control). Preservation within three points of the full model remains unresolved. & \ref{sec:res_oracle} \\
 19 & Does iterative training add more than tolerance to the format, and does the selector use relations or names? & Content matters beyond format (confirmed, $+19.3$ points). Role accuracy passed its threshold (57.6\%, chance 50\%) but does not exceed the format control. & \ref{sec:res_controls} \\
-20 & Can contrasting examples teach the relation, and does it help on natural passages? & No results yet (registered) & \ref{sec:semantic_test} \\
+20 & Can contrasting examples teach the relation? & No results yet (registered) & \ref{sec:semantic_test} \\
 \bottomrule
 \end{tabularx}
 \end{table}
