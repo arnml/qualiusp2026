@@ -56,6 +56,10 @@ The earlier checkpoints could not be verified on the mounted Drive. The register
 
 The [independent check](check_rankings.py) read the three saved 7 × 491 ranking arrays on Drive. It verified candidate membership, distinct greedy choices and all compact bits. The local archive matched the Colab SHA-256 b6e70c7682426d75b08128bdb325398bfba7ad28d3eb2793123535d496877238 using LF endings. The original arrays and model files stay on Drive in the exp18_5b1e661 directory.
 
+## Name-matching rule, added after the results
+
+[name_rule.py](name_rule.py) picks the candidate that contains the name linking the two hops. This analysis is exploratory. The [output](results/name_rule.json) gives 77.2% for the rule and 76.6% for the graft (difference −0.6 points, 95% CI −5.1 to +3.9). Most items can therefore be solved without the relation. In the 171 items where the rule usually fails, the interval of the graft's gain over an empty prefix includes zero in both strata.
+
 ## Reproduction
 
 Run these commands here with uv. The second command exports all 18 binary outcomes and the paired differences for each question in manifest order. The hexadecimal vectors in hits.json concatenate the six conditions in the order correct, same-question, other-question, shuffled, empty, greedy. Bits are packed most significant first with zero padding at the end of each model vector.

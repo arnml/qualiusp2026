@@ -213,13 +213,13 @@ Sel-HotpotQA, the fine-tuned 22.7M-parameter cross-encoder, was compared with se
 \caption{HotpotQA test set (400 questions): answer quality and mean prompt tokens per question. Threshold rules send the paragraphs whose score exceeds a threshold tuned on the development set to reach the stated recall. Gold paragraphs: only the annotated supporting paragraphs (an upper bound). $\Delta$F1 is paired against $k=10$.}
 \label{tab:hotpot}
 \small
-\begin{tabular}{lrrrl}
+\begin{tabular}{@{}lrrrl@{}}
 \toprule
 Context & F1 & EM & Tokens & $\Delta$F1 [95\% CI] \\
 \midrule
 All 10 paragraphs ($k=10$) & 0.782 & 0.620 & 1,448 & --- \\
-Sel-HotpotQA, threshold for recall 0.95 & 0.796 & 0.630 & 467 ($-68\%$) & $+0.014$ $[-0.013, +0.043]$ \\
-Sel-HotpotQA, threshold for recall 0.90 & 0.778 & 0.623 & 397 ($-73\%$) & $-0.004$ $[-0.033, +0.026]$ \\
+Sel-HotpotQA, recall 0.95 & 0.796 & 0.630 & 467 ($-68\%$) & $+0.014$ $[-0.013, +0.043]$ \\
+Sel-HotpotQA, recall 0.90 & 0.778 & 0.623 & 397 ($-73\%$) & $-0.004$ $[-0.033, +0.026]$ \\
 Sel-HotpotQA, top-2 & 0.780 & 0.628 & 330 ($-77\%$) & $-0.001$ $[-0.033, +0.030]$ \\
 Gold paragraphs & 0.822 & 0.670 & 329 & $+0.040$ $[+0.017, +0.064]$ \\
 \bottomrule
