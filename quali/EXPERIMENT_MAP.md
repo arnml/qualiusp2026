@@ -41,6 +41,10 @@
 | [exp04](../experiments/exp04_astra_edit/README.md) | LLM weight editing (Astra, Opus): compression ties Wanda, no repair | off the main line | a chapter on LLM-driven model editing |
 | [exp05](../experiments/exp05_failure_anatomy/README.md) | Failure anatomy (unnamed bridge paragraphs) | motivation only; could be cited in Ch. 1 | error-analysis section |
 
+## Exploratory summary
+
+[recovery_summary.py](../experiments/reviews/recovery_summary.py) computes the intervals against one-shot selection and the table of Section 5.1 on evidence use, from saved outcomes of experiments 12 and 16 to 19.
+
 ## Proposed work
 
 See [Chapter 6](chapters/06_plan.tex) for priorities and decision rules. Reserve independent data first. Experiment 20 ([protocol](../experiments/exp20_role_contrast/PROTOCOL.md)) is registered and has no results. Replication of sensitivity, component removal, seed robustness and four-hop graft performance precede optional routing improvements. The others are not registered protocols.

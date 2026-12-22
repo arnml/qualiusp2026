@@ -23,7 +23,7 @@ The selected rank met the protocol's upper limit of eight and the test interval 
   \approx 0.868,\qquad
   \underbrace{0.7025-0.7075}_{\text{graft versus one-shot}}=-0.0050.
 \]
-The two comparisons explain how high recovery can coexist with a small deficit against one-shot selection. On the 64 four-hop test questions the graft reached 0.500, between one-shot selection (0.391) and the full Sel-Evidence (0.578) (descriptive).
+In absolute terms, the graft repaired 29.5 of 34.0 points (95\% CI $[24.5,34.8]$ and $[28.7,39.2]$). Its difference from one-shot selection was $-0.5$ points ($[-5.2,4.5]$). The two comparisons explain how high recovery can coexist with no gain over one-shot selection. On the 64 four-hop test questions the graft reached 0.500, between one-shot selection (0.391) and the full Sel-Evidence (0.578) (descriptive).
 
 \subsection{What recovery does not show}
 \label{sec:res_ignore}
@@ -46,7 +46,7 @@ HotpotQA follow-up set (700) & 94.2\% & 89.5\% \\
 \end{tabular}
 \end{table}
 
-Most of the gap thus reflects how badly the control handles an input it never saw in training. High recovery establishes that a compact update repairs this. It cannot tell use of evidence from tolerance to the format. Other results bear on that question: the gain of the full model over one-shot selection on long chains (Section~\ref{sec:res_long}) and the interventions on the earlier passage described next.
+Most of the gap thus reflects how badly the control handles an input it never saw in training. High recovery establishes that a compact update repairs this. It cannot tell use of evidence from tolerance to the format. Against one-shot selection, the graft scored $-0.5$ points on MuSiQue (95\% CI $[-5.2,4.5]$), $-2.7$ on 2WikiMultiHopQA ($[-4.8,-0.6]$) and $-0.6$ on HotpotQA ($[-2.4,1.3]$). Other results bear on that question: the gain of the full model over one-shot selection on long chains (Section~\ref{sec:res_long}) and the interventions on the earlier passage described next.
 
 \subsection{Which predecessor helps?}
 \label{sec:res_oracle}
@@ -121,7 +121,7 @@ All four role versions right & 3.1 & 8.3 & 6.4 & 7.8 \\
 
 This difference has two parts. Correct passages helped Sel-Evidence ($+9.9$ points over no prefix, 95\% CI $[4.9,15.1]$) and hurt Sel-Mismatched ($-10.2$, $[-15.3,-5.3]$). A stricter comparison is with Sel-Question given no prefix, the input it was trained on. Sel-Evidence still gained 7.9 points ($[2.8,13.3]$). For the graft that gain was 1.2 points ($[-4.5,6.9]$), so we cannot say that the compact update turns correct passages into better selection here.
 
-\textbf{Format explains about half of the iterative gap.} Sel-Mismatched, which never saw useful evidence, recovered 54.7\% of the recall@5 gap between Sel-Question and Sel-Evidence (95\% CI $[43.7,65.9]$). The graft recovered 86.9\% ($[80.5,93.2]$), with 87.1\%, 88.5\% and 85.1\% for the three seeds. This repeats the result of Section~\ref{sec:res_matched} on other questions and seeds. The bias and normalization changes alone recovered 3.4\%.
+\textbf{About half of the iterative gap requires no useful evidence.} Sel-Mismatched, which never saw useful evidence, recovered 54.7\% of the recall@5 gap between Sel-Question and Sel-Evidence (95\% CI $[43.7,65.9]$). The graft recovered 86.9\% ($[80.5,93.2]$), with 87.1\%, 88.5\% and 85.1\% for the three seeds. This repeats the result of Section~\ref{sec:res_matched} on other questions and seeds. The bias and normalization changes alone recovered 3.4\%. Sel-Mismatched may have learned to accept the longer input, to discount passages that do not help, or both. The control does not separate the two, and we call both adaptation to the format.
 
 \textbf{Names carry much of the content.} Given only the names that link the steps, the graft was more accurate than with the full passages (75.9\% against 71.0\%, difference 4.9 points, $[1.6,8.3]$). Sel-Evidence did better with the full passages, by 4.9 points ($[1.5,8.5]$).
 
@@ -142,6 +142,36 @@ The protocol compared accuracy with chance and gave the controls no decision rul
 The direction is nearly always right for some verbs and nearly always wrong for others, such as \emph{painted} and \emph{led}. A bias attached to single verbs could thus produce part of the signal. Our working explanation is that iterative training teaches the selector to follow names because names nearly always suffice. Section~\ref{sec:semantic_test} describes the experiment that tests whether contrasting examples change this.
 
 \textbf{Utility.} Iterative Sel-Evidence and one-shot Sel-Question did not differ reliably on these questions ($+1.6$ points of recall@5, 95\% CI $[-2.9,6.2]$; $-2.6$ for the graft, $[-7.2,1.9]$).
+
+\subsection{Recall recovery without the full use of evidence}
+\label{sec:res_dissociation}
+
+Does the graft keep what the full model gains from correct evidence? A review of this text raised the question, and saved outcomes answer it. The analysis is exploratory. For each model we take the accuracy at the final support with the correct earlier passages and subtract the accuracy of the same model with no prefix (Table~\ref{tab:dissociation}).
+
+\begin{table}[htbp]
+\centering
+\caption{Gain from the supplied evidence over no prefix, in percentage points of top-1 accuracy, with 95\% intervals (exploratory). Experiments 18 and 19 share no question. Experiment 19 averages three seeds.}
+\label{tab:dissociation}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Evidence supplied & Sel-Evidence & Rank-2 graft & Difference \\
+\midrule
+Passages, experiment 18 (491) & $18.9\,[14.3,23.8]$ & $8.6\,[3.9,13.2]$ & $-10.4\,[-13.6,-7.1]$ \\
+Passages, experiment 19 (526) & $9.9\,[5.0,15.1]$ & $1.6\,[-3.8,7.2]$ & $-8.3\,[-11.1,-5.7]$ \\
+\quad two hops (300) & $8.6\,[2.1,15.3]$ & $0.1\,[-6.8,7.1]$ & $-8.4\,[-11.8,-5.5]$ \\
+\quad three hops (226) & $11.8\,[3.8,19.7]$ & $3.7\,[-5.2,12.3]$ & $-8.1\,[-12.8,-3.8]$ \\
+\addlinespace
+Two hops, names only & $3.8\,[-2.6,10.3]$ & $4.8\,[-1.4,11.1]$ & $1.0\,[-1.4,3.5]$ \\
+Three hops, names only & $6.8\,[0.2,13.6]$ & $8.8\,[1.7,16.0]$ & $2.1\,[-1.6,6.1]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The graft recovers 87\% of the recall gap, but its gain from correct passages is smaller by 8 to 10 points in both experiments. The three seeds of experiment 19 agree. Part of the difference comes from a higher accuracy with no prefix. With the correct passages alone, the graft is still behind by 6.7 points ($[4.6,9.1]$) in experiment 19 and 6.9 ($[4.5,9.6]$) in experiment 18. When only the bridge names are given, the two models gain about the same.
+
+Our reading is that two components suffice to accept the longer input and to link names, while finding the useful clue in a full passage needs more of the update. It also explains why high recovery did not turn into a gain over one-shot selection. Recovery of an aggregate score is therefore not enough to show that a compact update preserves a behaviour. Section~\ref{sec:core} plans a registered test across ranks.
 
 \section{Replication across datasets}
 \label{sec:res_replication}
@@ -200,7 +230,7 @@ The weight change $\Delta = \text{Sel-Evidence} - \text{Sel-Question-8k}$ was gr
 
 An exploratory reading of the matched control suggested that the gain of iterative selection was concentrated on four-hop questions. This was tested on 566 unused four-hop questions (166 development and 400 training questions). Sel-Evidence (iterative) exceeded Sel-Question (one-shot) by 0.055 recall@5 (0.500 vs 0.445, CI $[0.007, 0.102]$, $p=0.035$), and the pre-registered hypothesis was supported.
 
-The effect was positive in both sources but heterogeneous: $+0.139$ on the development questions ($p=0.006$) and $+0.020$ on the training questions (not significant). The three training seeds gave $+0.055$, $+0.044$ and $+0.016$. All are positive, but the registered decision used the first, which is also the largest. On all 1,017 reserved development questions (exploratory), the gain was close to zero on two-hop questions, $+0.078$ on three-hop questions ($p=0.010$) and $+0.139$ on four-hop questions ($p=0.006$). The absence of a two-hop gain depends on the cutoff. At recall@$(|\text{gold}|+1)$ the two-hop difference is $+0.066$ (95\% CI $[0.026,0.106]$, exploratory). Iteration moves the second support higher in the list, which a budget of five passages hides.
+This test stands alone. With a Bonferroni correction across all the registered tests of this work it would not pass (Section~\ref{sec:threats}). The effect was positive in both sources but heterogeneous: $+0.139$ on the development questions ($p=0.006$) and $+0.020$ on the training questions (not significant). The three training seeds gave $+0.055$, $+0.044$ and $+0.016$. All are positive, but the registered decision used the first, which is also the largest. On all 1,017 reserved development questions (exploratory), iterative selection gained 0.052 recall@5 ($p=0.0009$). The gain was close to zero on two-hop questions, $+0.078$ on three-hop questions ($p=0.010$) and $+0.139$ on four-hop questions ($p=0.006$). The absence of a two-hop gain depends on the cutoff. At recall@$(|\text{gold}|+1)$ the two-hop difference is $+0.066$ (95\% CI $[0.026,0.106]$, exploratory). Iteration moves the second support higher in the list, which a budget of five passages hides.
 
 \section{Answer quality}
 \label{sec:res_f1}
@@ -297,7 +327,7 @@ With Sel-HotpotQA (trained on HotpotQA), the top ten paragraphs contained all su
 \section{Summary}
 \label{sec:res_summary}
 
-Table~\ref{tab:claims} separates the findings by question. Matrix-wise truncation recovered most of the iterative gap across three datasets. Only MuSiQue provided evidence of a benefit on long chains, measured with the full iterative model. The graft distinguished correct predecessors from distractors on two-hop questions (RQ2). Training with evidence adds more than tolerance to the format, which explains about half of the iterative gap. Names carry much of the rest, and use of the requested relation is not shown. Whether the graft preserves the long-chain benefit remains open.
+Table~\ref{tab:claims} separates the findings by question. Matrix-wise truncation recovered most of the iterative gap across three datasets. Only MuSiQue provided evidence of a benefit on long chains, measured with the full iterative model. The graft distinguished correct predecessors from distractors on two-hop questions (RQ2). Training with evidence adds more than adaptation to the format, although about half of the iterative gap requires no useful evidence. The graft restores recall but keeps only part of the gain from correct passages. Names carry much of the rest, and use of the requested relation is not shown. Whether the graft preserves the long-chain benefit remains open.
 
 \begin{table}[htbp]
 \centering
@@ -312,6 +342,7 @@ A rank-2 graft recovers the conditioning update (MuSiQue) & RQ1 & C, sec. (86.8\
 The graft increases predecessor sensitivity & RQ2 & C ($+39.9$ points) & \ref{sec:res_oracle} \\
 Evidence content matters beyond the input format & RQ2 & C ($+19.3$ points) & \ref{sec:res_controls} \\
 Role accuracy above 50\% on constructed items & RQ2 & C (57.6\%), but no better than the format control & \ref{sec:res_controls} \\
+The graft keeps less of the gain from correct passages than the full model & RQ1, RQ2 & E ($-10.4$ and $-8.3$ points) & \ref{sec:res_dissociation} \\
 Fixed rank 2 on 2Wiki and HotpotQA & RQ3 & C on 2Wiki and the HotpotQA retest & \ref{sec:res_replication} \\
 Rank-2 recovery with unmatched data & RQ1 & C (84.7\%; confounded) & \ref{sec:res_rank} \\
 Iterative selection improves recall@5 on four-hop questions & RQ4 & C ($+0.055$; heterogeneous by source) & \ref{sec:res_long} \\
