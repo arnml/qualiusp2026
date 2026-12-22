@@ -1,0 +1,16 @@
+Margins in logits, mean over seeds, 95% t interval over 24 relations
+hotpot_start   role shift right way  0.633 [ 0.457, 0.809] | role effect  0.202 [-0.066, 0.470] | first-mention -2.679 [-2.825,-2.533] | |item bias| 0.731 | single-name effect 3.876
+question_only  role shift right way  0.737 [ 0.589, 0.885] | role effect  0.246 [ 0.068, 0.424] | first-mention -1.004 [-1.096,-0.912] | |item bias| 0.499 | single-name effect 3.796
+mismatched     role shift right way  0.792 [ 0.671, 0.914] | role effect  0.227 [ 0.091, 0.363] | first-mention  0.718 [ 0.591, 0.846] | |item bias| 0.558 | single-name effect 4.836
+evidence       role shift right way  0.786 [ 0.657, 0.916] | role effect  0.137 [ 0.043, 0.232] | first-mention -0.179 [-0.248,-0.111] | |item bias| 0.406 | single-name effect 6.365
+rank2          role shift right way  0.801 [ 0.672, 0.931] | role effect  0.172 [ 0.058, 0.285] | first-mention -0.249 [-0.319,-0.180] | |item bias| 0.453 | single-name effect 5.992
+vectors_only   role shift right way  0.738 [ 0.590, 0.887] | role effect  0.245 [ 0.068, 0.422] | first-mention -0.986 [-1.077,-0.895] | |item bias| 0.495 | single-name effect 3.810
+evidence - mismatched right way -0.006 [-0.073, 0.061] effect -0.089 [-0.143,-0.036]
+evidence - question_only right way  0.049 [-0.019, 0.118] effect -0.108 [-0.200,-0.017]
+rank2 - mismatched right way  0.009 [-0.060, 0.078] effect -0.055 [-0.098,-0.013]
+evidence - hotpot_start right way  0.153 [ 0.034, 0.272] effect -0.064 [-0.254, 0.126]
+by family evidence {'founded': np.float64(1.0), 'wrote': np.float64(0.95), 'directed': np.float64(1.0), 'designed': np.float64(0.98), 'recorded': np.float64(0.98), 'painted': np.float64(0.01), 'coached': np.float64(1.0), 'discovered': np.float64(0.83), 'climbed': np.float64(1.0), 'sailed': np.float64(0.98), 'edited': np.float64(0.88), 'composed': np.float64(0.37), 'led': np.float64(0.0), 'built': np.float64(1.0), 'rode': np.float64(0.88), 'programmed': np.float64(0.73), 'opened': np.float64(0.93), 'won': np.float64(1.0), 'owned': np.float64(0.34), 'produced': np.float64(1.0), 'guarded': np.float64(0.88), 'judged': np.float64(0.78), 'cooked': np.float64(0.82), 'piloted': np.float64(0.54)}
+mismatched [1.   0.98 1.   1.   0.98 0.19 0.9  0.83 1.   0.98 0.41 0.84 0.   0.99
+ 0.78 0.56 0.87 1.   0.47 1.   0.99 0.84 0.94 0.45]
+start [1.   0.95 1.   0.4  1.   0.   1.   1.   1.   0.12 0.78 0.02 0.   0.7
+ 0.95 0.4  0.92 1.   0.22 0.85 1.   0.   0.88 0.  ]

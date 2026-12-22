@@ -24,6 +24,13 @@
 - The rank-2 update does better with the bridge names alone than with the full passages (4.9 points [1.6, 8.3]). The evidence model does the opposite (4.9 [1.5, 8.5]).
 - Iterative evidence-conditioned selection against one-shot question-only selection: +1.6 points of recall@5 [−2.9, 6.2]. Rank 2: −2.6 [−7.2, 1.9].
 
+## Why do the controls score the same? (exploratory)
+
+- [role_signal.py](role_signal.py) averages out mention order. Exchanging the roles moves the score the right way in 79% of items for the evidence model, 79% for the mismatched model and 74% for the question-only model. The signal was present before training with evidence and is small.
+- Training with evidence strengthened name matching and not the role. Naming one person moves the score by 3.8 logits in the question-only model and 6.4 in the evidence model. Exchanging roles moves it by 0.25 and 0.14 (difference −0.11 [−0.20, −0.02]).
+- The training data rarely need the role. The earlier passage names the next support and a competing candidate, by title, in 31 of 1,338 steps (2.3%), and in 2.8% over all MuSiQue training steps ([name_competitors.py](name_competitors.py)).
+- The direction is consistent within a relation: near 100% for most and near 0% for *painted* and *led*. A bias attached to single verbs could therefore produce part of the signal.
+
 **Priors.** We expected P1 to pass (80%) with 5 to 15 points, and got more. We expected P2 to fail or stay below 60% (75%): the estimate is below 60% but the interval is not. We expected a format share of at least 70% and got 55%.
 
 ## Checks and deviations
