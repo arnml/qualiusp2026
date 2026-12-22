@@ -2,6 +2,8 @@
 
 **2026-12-22.** [Exp19](exp19_evidence_controls/PROTOCOL.md) was registered at 9d1e9ee after [adversarial review](reviews/codex_exp19_controls.md). [Results](exp19_evidence_controls/README.md): evidence content matters beyond format (P1, +19.3 points). Role accuracy passed its threshold (P2, 57.6%), but the format control does as well, so use of the relation is not claimed.
 
+[Exp20](exp20_role_contrast/PROTOCOL.md) is registered and not yet run: can contrasting examples teach the relation, and does it help on natural passages?
+
 **2026-12-15.** [Exp18](exp18_semantic_conditioning/README.md) tested 491 unused MuSiQue questions after [adversarial review](reviews/codex_exp18_semantic.md) and registration at 66cc047. The sensitivity interaction passed (+39.9 points). Preservation within three points of the full model remains unresolved. Two setup fixes preceded scoring.
 
 Start with [the qualification map](../quali/EXPERIMENT_MAP.md). The [claim ledger](HYPOTHESES.md) tracks interpretation and the [chronology](EXPERIMENTS.md) preserves earlier decisions. Experiment numbers and relative paths are stable for pinned notebooks.
