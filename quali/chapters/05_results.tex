@@ -133,6 +133,14 @@ This difference has two parts. Correct passages helped Sel-Evidence ($+9.9$ poin
 \end{itemize}
 The protocol compared accuracy with chance and gave the controls no decision rule. That was a weakness of the design, and future tests will require a gain over the control.
 
+\textbf{Why the controls do as well.} We examined the saved scores after seeing this result, so what follows is exploratory. We averaged the two sentence orders and measured, in logits, how much the score margin moves when the roles are exchanged and when a single person is named.
+\begin{itemize}
+  \item \emph{A weak role signal was there before.} Exchanging the roles moves the margin in the right direction for 74\% of the items in Sel-Question, 79\% in Sel-Mismatched and 79\% in Sel-Evidence. The shift is small (0.25, 0.23 and 0.14 logits) and rarely outweighs the preferences for one person or one sentence order.
+  \item \emph{Training with evidence strengthened names.} Naming one person moves the margin by 3.8 logits in Sel-Question and 6.4 in Sel-Evidence. The role shift did not grow. It is 0.11 logits smaller in Sel-Evidence (95\% CI $[0.02,0.20]$).
+  \item \emph{The training data seldom require the role.} The earlier passages name, by title, both the next support and a competing candidate in 31 of the 1,338 training steps after the first (2.3\%), and in 2.8\% of those steps over the whole MuSiQue training set. The count misses aliases.
+\end{itemize}
+The direction is nearly always right for some verbs and nearly always wrong for others, such as \emph{painted} and \emph{led}. A bias attached to single verbs could thus produce part of the signal. Our working explanation is that iterative training teaches the selector to follow names because names nearly always suffice. Section~\ref{sec:semantic_test} describes the experiment that tests whether contrasting examples change this.
+
 \textbf{Utility.} Iterative Sel-Evidence and one-shot Sel-Question did not differ reliably on these questions ($+1.6$ points of recall@5, 95\% CI $[-2.9,6.2]$; $-2.6$ for the graft, $[-7.2,1.9]$).
 
 \section{Replication across datasets}

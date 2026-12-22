@@ -43,4 +43,4 @@
 
 ## Proposed work
 
-See [Chapter 6](chapters/06_plan.tex) for priorities and decision rules. Reserve independent data first. Role reversal, replication of sensitivity, component removal, seed robustness and four-hop graft performance precede optional routing improvements. These proposals are not registered protocols.
+See [Chapter 6](chapters/06_plan.tex) for priorities and decision rules. Reserve independent data first. Experiment 20 ([protocol](../experiments/exp20_role_contrast/PROTOCOL.md)) is registered and has no results. Replication of sensitivity, component removal, seed robustness and four-hop graft performance precede optional routing improvements. The others are not registered protocols.
