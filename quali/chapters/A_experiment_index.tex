@@ -23,16 +23,16 @@ No. & Question & Answer (status) & Section \\
 7 & Does a learned stopping rule save tokens on HotpotQA? & Yes: 57 and 71 fewer tokens per question at recall 0.90 and 0.95 (confirmed) & \ref{sec:res_adaptive} \\
 8 & Does the HotpotQA selector transfer to MuSiQue? & Only partly: the top ten contain all supporting paragraphs for 68\% of questions; the planned test was not testable (exploratory) & \ref{sec:res_bottleneck} \\
 9 & Do in-domain and iterative fine-tuning improve MuSiQue selection? & Recall@5 0.682 and 0.750; the comparison is confounded by training data (confirmed, confounded) & \ref{sec:res_bottleneck} \\
-10 & Does adaptive stopping reduce the cost of the iterative ranker? & At recall 0.95 yes, at 0.90 no; iterative scores are not a better stopping signal (confirmed at 0.95; null at 0.90 and for the secondary test) & \ref{sec:res_adaptive} \\
+10 & Does adaptive stopping reduce the cost of the iterative ranker? & At recall 0.95 yes, at 0.90 no; iterative scores are not a better stopping signal (confirmed at 0.95; null otherwise) & \ref{sec:res_adaptive} \\
 11 & Is the weight change behind iteration low-rank? & A rank-2 graft recovers 84.7\% of its effect (confirmed) & \ref{sec:res_rank} \\
 12 & With identical training data, does iteration beat one-shot ranking, and what does rank 2 recover? & No significant overall gain ($+0.040$, null); a rank-2 graft recovers 86.8\% (confirmed, secondary test) & \ref{sec:res_matched} \\
-13 & Does iteration help four-hop chains, and does a hop-count router make a useful cascade? & Four-hop gain $+0.055$ (confirmed); the hop-count cascade did not pass its tests (null) & \ref{sec:res_long}, \ref{sec:res_cascade} \\
+13 & Does iteration help four-hop chains, and does a hop-count router help? & Four-hop gain $+0.055$ (confirmed); the hop-count cascade did not pass its tests (null) & \ref{sec:res_long}, \ref{sec:res_cascade} \\
 14 & Does a router trained on iteration benefit make a useful cascade? & $+0.027$ over one-shot selection with 55\% of the passes of always-iterative selection; models re-trained with the same recipe (confirmed) & \ref{sec:res_cascade} \\
 15 & Does the evidence gain improve the reader's answers? & Answer F1 $+0.076$ on questions with three or more hops (confirmed) & \ref{sec:res_f1} \\
 16 & Does the rank-2 result replicate? & 97.1\% on 2WikiMultiHopQA and 92.1\% on HotpotQA (prior exposure on HotpotQA) & \ref{sec:res_replication} \\
 17 & Does recovery persist outside the earlier pool? & Confirmed on 700 previously unused questions (89.5\%). Retrospective subset of 335 yielded 88.6\%. & \ref{sec:audit} \\
 18 & Does the graft distinguish the correct predecessor from a distractor? & Confirmed ($+39.9$ points vs.\ control). Preservation within three points of the full model remains unresolved. & \ref{sec:res_oracle} \\
-19 & Does iterative training add more than tolerance to the format, and does the selector use relations or names? & Content matters beyond format (confirmed, $+19.3$ points). Role accuracy passed its threshold (57.6\%, chance 50\%) but does not exceed the format control. & \ref{sec:res_controls} \\
+19 & Does iterative training teach format, names or relations? & Content matters beyond format (confirmed, $+19.3$ points). Role accuracy (57.6\%) passed its threshold but does not exceed the format control. & \ref{sec:res_controls} \\
 20 & Can contrasting examples teach the relation? & No results yet (registered) & \ref{sec:semantic_test} \\
 21 & At what rank does a graft give a benefit of evidence? & No results yet (registered) & \ref{sec:core} \\
 \bottomrule
