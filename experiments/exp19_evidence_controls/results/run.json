@@ -1,0 +1,21 @@
+{
+ "pin": "9d1e9eeb123ac6670d427586c7cf4f04789f92fd",
+ "versions": [
+  "3.13.18",
+  "2.14.1+cu130",
+  "5.24.1",
+  "2.4.6"
+ ],
+ "gpu": "Tesla T4",
+ "hashes": {
+  "question_only_s0": "afe1a77f37c9c2544e06803e670697f89c50795a7d1858b9bfce41d1d6803072",
+  "evidence_s0": "10255933309d20ce9526e9eeca69e2ca2102c2c0da3254fa49927cdb32155c98",
+  "mismatched_s0": "71757153ee599860d82774e604cfeb7f4bae0caa41a6948595fd1053aa55906e",
+  "question_only_s1": "c8c2c19c418ac0460216d7b4429776907ba489f2d1128488d418ea4115c1498b",
+  "evidence_s1": "7e3a4502212e0b71cfe60b73532749ec6b6ed9c2943dda0d080b9af8507e473e",
+  "mismatched_s1": "4210fe041921a8476e009ff07a6fb519b85deec0a3d9abe8716a5c9fe6098990",
+  "question_only_s2": "3582f664f58b22702e1a49ce1db8d74047f00a641c85fd721a0b1ded26c7d4ae",
+  "evidence_s2": "b0bc723deee7d13504d09a5b70d7da6334b1aeb052ae15ae40425e7f53e54fe7",
+  "mismatched_s2": "7026f25d67b439d93ae5ee847df422e949fdae9f4bf340ad7630b4e7779f6f70"
+ }
+}

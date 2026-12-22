@@ -45,7 +45,7 @@ All selectors are the same 22.7M-parameter MiniLM cross-encoder; only the weight
 
 \begin{table}[htbp]
 \centering
-\caption{Selectors. All share the MiniLM-L6 architecture (22.7M parameters). The replication on 2WikiMultiHopQA and HotpotQA trains the analogues of Sel-Evidence and Sel-Question on each dataset. The repository uses the earlier codes A0, A1, M1, M1-iter and M1-ctrl, in the order of the rows.}
+\caption{Selectors. All share the MiniLM-L6 architecture (22.7M parameters). The replication on 2WikiMultiHopQA and HotpotQA trains the analogues of Sel-Evidence and Sel-Question on each dataset. The repository uses the earlier codes A0, A1, M1, M1-iter and M1-ctrl for the first five rows.}
 \label{tab:models}
 \small
 \begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}X}
@@ -57,6 +57,7 @@ Sel-HotpotQA & Sel-MSMARCO fine-tuned on about 90,000 HotpotQA training question
 Sel-Question-8k & Sel-HotpotQA fine-tuned on 1,000 MuSiQue questions; query = question only (8,338 pairs) \\
 Sel-Evidence & Sel-HotpotQA fine-tuned on the same questions with one example per reasoning step: query = question + the supporting paragraphs of the previous steps; positives = the supporting paragraphs not yet in the query (18,101 pairs) \\
 Sel-Question & Pair-matched control: exactly Sel-Evidence's pairs, in the same order, with the query reduced to the question (18,101 pairs) \\
+Sel-Mismatched & Format control: exactly Sel-Evidence's pairs, but each question receives the earlier passages of a different question (18,101 pairs) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -98,11 +99,12 @@ Exp. & Questions & Selection & Precision \\
 16 & 1,000 each & Random questions of each dataset & Interval of about $\pm0.09$ in recovery, for a gap of 0.3 \\
 17 & 700 & Hash order over the unused validation questions & Not stated in advance \\
 18 & 491 & All eligible two-hop questions & MDE about 7.6 points \\
+19 & 526 & Unused training questions: 300 with two hops in hash order, 226 with three & MDE about 6 points, more with linked questions \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\textbf{Three sources of variation.} The choice of questions is covered by the bootstrap (Section~\ref{sec:bg_tests}). The choice of training run is covered only by repeated seeds: three for utility and one for every graft reported here. The choice of dataset is covered by replication. A narrow interval for one source says nothing about the others.
+\textbf{Three sources of variation.} The choice of questions is covered by the bootstrap (Section~\ref{sec:bg_tests}). The choice of training run is covered only by repeated seeds: three for utility and for the graft in experiment 19, and one for every other graft reported here. The choice of dataset is covered by replication. A narrow interval for one source says nothing about the others.
 
 \section{Weight-change analysis by grafting}
 \label{sec:method_graft}
@@ -142,10 +144,21 @@ We refitted the matched pair from Sel-HotpotQA with the original 1,000 training 
 
 For model $m$, let $S_m$ be top-1 accuracy with the correct predecessor minus accuracy with the same-question distractor. The registered test required positive lower bounds for both $S_{\mathrm{graft}}-S_{\mathrm{ctrl}}$ and $S_{\mathrm{graft}}$, using two-sided 95\% percentile intervals from 10,000 paired question resamples. If both passed and the full model also had a positive lower bound, we would assess whether the graft lost fewer than three percentage points of sensitivity relative to the full model. This exploratory margin allows three fewer net successes per hundred questions. A separate diagnostic started with all 20 passages and selected two greedily, without supplying the first support.
 
+\section{Controls for format, name and relation}
+\label{sec:method_controls}
+
+Experiment 19 tests the three explanations of Chapter~\ref{chap:intro}. All selectors were trained again with three seeds in one software environment.
+
+\textbf{A control for format.} Sel-Mismatched is trained like Sel-Evidence, with the same passages, labels and order, but each question receives the earlier passages of a different question. These passages are a permutation of the correct ones, so length, wording and format keep the same distribution. Only the link between question and evidence is broken: at the second step the name that joins the two hops occurs in 99.5\% of the correct passages and in 0.3\% of the mismatched ones. The first primary test supplies the correct earlier passages and compares top-1 accuracy at the final support between Sel-Evidence and Sel-Mismatched. It uses 526 unused two- and three-hop questions. Questions that share a subquestion stay together in the bootstrap (249 groups). The comparison covers topic, names and relation together.
+
+\textbf{A control for names.} We built 960 items from 24 relations. Each has two invented people and two fixed biographies. For the question ``In which city was the person who founded X born?'', one passage says that Ana founded X and Bruno audited it, and its counterpart exchanges the roles. Each version also appears with the sentences in the other order. All four versions contain the same words. A selector that only matches words, or always prefers the first or the last name, is right exactly half of the time. The second primary test asks whether the accuracy of Sel-Evidence exceeds 50\%, with the relation as the unit of analysis. A separate version names a single person and checks that the selector can use the format at all.
+
+Both tests use 97.5\% intervals, a Bonferroni correction for two tests.
+
 \section{Research protocol}
 \label{sec:protocol}
 
-\textbf{Registration and interpretation.} A protocol specifies the question, splits, metrics, decision rules, resources and expectations before evaluation \cite{nosek2018preregistration}. Experiments 1 and 2 were exploratory. Experiment 3 registered a stopping decision, experiment 4 used a staged design with amendments, and experiment 5 was descriptive. Experiments 6--18 have prospective protocols. The records reconstructed later for experiments 1, 2, 4 and 5 document procedure only. Appendix~\ref{app:index} distinguishes these studies from registered tests.
+\textbf{Registration and interpretation.} A protocol specifies the question, splits, metrics, decision rules, resources and expectations before evaluation \cite{nosek2018preregistration}. Experiments 1 and 2 were exploratory. Experiment 3 registered a stopping decision, experiment 4 used a staged design with amendments, and experiment 5 was descriptive. Experiments 6--19 have prospective protocols. The records reconstructed later for experiments 1, 2, 4 and 5 document procedure only. Appendix~\ref{app:index} distinguishes these studies from registered tests.
 
 We distinguish the primary comparison from any secondary test explicitly designated as confirmatory in advance. In experiment 12 the primary concerned utility and the secondary concerned recovery. Each had a separate decision rule. We report both, including failed tests, and use previously unused questions for prospective follow-up. Later protocols also discuss minimum detectable effects \cite{card2020power}.
 

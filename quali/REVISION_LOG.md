@@ -129,7 +129,8 @@ Preserved the title. Defined conditioning, chain-following, grafts and direct ad
 
 ## Open items for the author
 
-- The title still says “Chain-Following as a Low-Rank Skill”, which the text treats as unproven. Decide after experiment 19, with the advisor.
+- The title still says “Chain-Following as a Low-Rank Skill”, which the text treats as unproven. Decide with the advisor. Experiment 19 did not show use of the relation, so a more neutral title is advisable.
+- Experiment 19 added to Chapters 4 and 5, the abstract, the introduction and the rejection table. Chapter 6 now plans training on reversed roles.
 
 - Optional: give the schedule in calendar months once the exam date is set (the in-text reminder was removed on 2026-11-16).
 - Review the Portuguese resumo.

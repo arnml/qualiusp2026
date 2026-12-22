@@ -1,0 +1,336 @@
+{
+ "levels": {
+  "hotpot_start": {
+   "accuracy": {
+    "mean": 50.7,
+    "ci95": [
+     49.6,
+     51.8
+    ]
+   },
+   "both_directions": {
+    "mean": 49.1,
+    "ci95": [
+     48.0,
+     50.2
+    ]
+   },
+   "all_four": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "order_bias": {
+    "mean": 96.9,
+    "ci95": [
+     94.7,
+     99.0
+    ]
+   }
+  },
+  "question_only": {
+   "accuracy": {
+    "mean": 55.3,
+    "ci95": [
+     50.6,
+     60.1
+    ]
+   },
+   "both_directions": {
+    "mean": 45.3,
+    "ci95": [
+     40.6,
+     50.1
+    ]
+   },
+   "all_four": {
+    "mean": 3.1,
+    "ci95": [
+     -1.0,
+     7.2
+    ]
+   },
+   "order_bias": {
+    "mean": 75.9,
+    "ci95": [
+     69.1,
+     82.7
+    ]
+   }
+  },
+  "mismatched": {
+   "accuracy": {
+    "mean": 58.9,
+    "ci95": [
+     53.8,
+     63.9
+    ]
+   },
+   "both_directions": {
+    "mean": 42.0,
+    "ci95": [
+     36.1,
+     48.0
+    ]
+   },
+   "all_four": {
+    "mean": 8.3,
+    "ci95": [
+     1.6,
+     15.0
+    ]
+   },
+   "order_bias": {
+    "mean": -49.3,
+    "ci95": [
+     -58.9,
+     -39.8
+    ]
+   }
+  },
+  "evidence": {
+   "accuracy": {
+    "mean": 57.6,
+    "ci95": [
+     52.0,
+     63.1
+    ]
+   },
+   "both_directions": {
+    "mean": 32.5,
+    "ci95": [
+     26.2,
+     38.9
+    ]
+   },
+   "all_four": {
+    "mean": 6.4,
+    "ci95": [
+     0.9,
+     11.9
+    ]
+   },
+   "order_bias": {
+    "mean": 28.5,
+    "ci95": [
+     21.3,
+     35.6
+    ]
+   }
+  },
+  "rank2": {
+   "accuracy": {
+    "mean": 58.9,
+    "ci95": [
+     53.1,
+     64.7
+    ]
+   },
+   "both_directions": {
+    "mean": 32.7,
+    "ci95": [
+     25.6,
+     39.7
+    ]
+   },
+   "all_four": {
+    "mean": 7.8,
+    "ci95": [
+     1.4,
+     14.3
+    ]
+   },
+   "order_bias": {
+    "mean": 30.3,
+    "ci95": [
+     22.5,
+     38.2
+    ]
+   }
+  },
+  "vectors_only": {
+   "accuracy": {
+    "mean": 55.5,
+    "ci95": [
+     50.7,
+     60.3
+    ]
+   },
+   "both_directions": {
+    "mean": 45.3,
+    "ci95": [
+     40.6,
+     50.1
+    ]
+   },
+   "all_four": {
+    "mean": 3.2,
+    "ci95": [
+     -1.0,
+     7.3
+    ]
+   },
+   "order_bias": {
+    "mean": 75.4,
+    "ci95": [
+     68.6,
+     82.3
+    ]
+   }
+  }
+ },
+ "differences": {
+  "evidence_minus_question_only": {
+   "accuracy": {
+    "mean": 2.3,
+    "ci95": [
+     0.5,
+     4.0
+    ]
+   },
+   "both_directions": {
+    "mean": -12.8,
+    "ci95": [
+     -15.8,
+     -9.8
+    ]
+   },
+   "all_four": {
+    "mean": 3.3,
+    "ci95": [
+     1.1,
+     5.4
+    ]
+   },
+   "order_bias": {
+    "mean": -47.4,
+    "ci95": [
+     -52.9,
+     -42.0
+    ]
+   }
+  },
+  "evidence_minus_mismatched": {
+   "accuracy": {
+    "mean": -1.3,
+    "ci95": [
+     -3.2,
+     0.7
+    ]
+   },
+   "both_directions": {
+    "mean": -9.5,
+    "ci95": [
+     -13.4,
+     -5.6
+    ]
+   },
+   "all_four": {
+    "mean": -1.9,
+    "ci95": [
+     -6.1,
+     2.2
+    ]
+   },
+   "order_bias": {
+    "mean": 77.8,
+    "ci95": [
+     69.6,
+     86.0
+    ]
+   }
+  },
+  "rank2_minus_question_only": {
+   "accuracy": {
+    "mean": 3.6,
+    "ci95": [
+     1.9,
+     5.3
+    ]
+   },
+   "both_directions": {
+    "mean": -12.7,
+    "ci95": [
+     -16.2,
+     -9.2
+    ]
+   },
+   "all_four": {
+    "mean": 4.7,
+    "ci95": [
+     1.7,
+     7.7
+    ]
+   },
+   "order_bias": {
+    "mean": -45.6,
+    "ci95": [
+     -51.7,
+     -39.5
+    ]
+   }
+  },
+  "rank2_minus_mismatched": {
+   "accuracy": {
+    "mean": 0.1,
+    "ci95": [
+     -2.2,
+     2.3
+    ]
+   },
+   "both_directions": {
+    "mean": -9.4,
+    "ci95": [
+     -13.7,
+     -5.0
+    ]
+   },
+   "all_four": {
+    "mean": -0.5,
+    "ci95": [
+     -5.4,
+     4.5
+    ]
+   },
+   "order_bias": {
+    "mean": 79.7,
+    "ci95": [
+     71.4,
+     87.9
+    ]
+   }
+  },
+  "mismatched_minus_question_only": {
+   "accuracy": {
+    "mean": 3.6,
+    "ci95": [
+     1.3,
+     5.8
+    ]
+   },
+   "both_directions": {
+    "mean": -3.3,
+    "ci95": [
+     -7.8,
+     1.2
+    ]
+   },
+   "all_four": {
+    "mean": 5.2,
+    "ci95": [
+     -0.3,
+     10.6
+    ]
+   },
+   "order_bias": {
+    "mean": -125.2,
+    "ci95": [
+     -136.6,
+     -113.9
+    ]
+   }
+  }
+ }
+}

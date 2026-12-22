@@ -1,14 +1,14 @@
 \chapter{Research Plan}
 \label{chap:plan}
 
-The rank-2 graft recovered much of the iterative recall gap and distinguished the correct predecessor from a distractor. It was less sensitive than the full model, and shuffling the predecessor left much of its accuracy intact (Section~\ref{sec:res_oracle}). The central question is which information the compact update uses.
+The rank-2 graft recovered much of the iterative recall gap and distinguished the correct predecessor from a distractor (Section~\ref{sec:res_oracle}). Experiment 19 showed that training with evidence adds more than tolerance to the format, and gave no evidence that it teaches the requested relation (Section~\ref{sec:res_controls}). The central question is now whether a compact update can learn that relation.
 
 \section{Expected contribution and scope}
 \label{sec:plan_contrib}
 
-The core studies address four questions. Does the selector use the format, the names or the requested relation in the earlier evidence? Are its effects stable across training runs? Can it be learned directly? Does it improve selection on long chains? These questions have interpretable outcomes even if no deployment advantage emerges. A separate confirmation stage will assess a limited family of claims on reserved data.
+The core studies address four questions. Can the selector learn to use the requested relation, and not only the names, in the earlier evidence? Are its effects stable across training runs? Can it be learned directly? Does it improve selection on long chains? These questions have interpretable outcomes even if no deployment advantage emerges. A separate confirmation stage will assess a limited family of claims on reserved data.
 
-Figure~\ref{fig:pipeline} illustrates a possible application. A one-shot selector ranks the candidates. A router can activate a evidence adapter when iteration is expected to help, and a stopping rule determines how many paragraphs reach the reader. The adapter reduces storage by sharing a base model. Any reduction in selector passes depends on the routing decision. The existing router used 55\% of the passes of always-iterative selection with full models (Section~\ref{sec:res_cascade}). Its performance with an adapter remains unknown. Table~\ref{tab:components} lists what each component assumes. The system has not been tested as a whole.
+Figure~\ref{fig:pipeline} illustrates a possible application. A one-shot selector ranks the candidates. A router can activate an evidence adapter when iteration is expected to help, and a stopping rule determines how many paragraphs reach the reader. The adapter reduces storage by sharing a base model. Any reduction in selector passes depends on the routing decision. The existing router used 55\% of the passes of always-iterative selection with full models (Section~\ref{sec:res_cascade}). Its performance with an adapter remains unknown. Table~\ref{tab:components} lists what each component assumes. The system has not been tested as a whole.
 
 \begin{figure}[htbp]
 \centering
@@ -67,39 +67,35 @@ Long chains & Compare the graft with one-shot selection and full iteration on re
 \end{tabularx}
 \end{table}
 
-\subsection{Format, name or relation?}
+\subsection{Teaching the relation}
 \label{sec:semantic_test}
 
-Experiment 19 separates the three explanations of Chapter~\ref{chap:intro}. Its protocol, data and analysis code are registered in the repository.
-
-\textbf{A control for format.} We add a third selector, \emph{Sel-Mismatched}. It is trained like Sel-Evidence, with the same passages, labels and order, but each question receives the earlier passages of a different question. The mismatched passages are a permutation of the correct ones, so length, wording and format keep the same distribution. Only the link between question and evidence is broken: at the second step the name that joins the two hops occurs in 99.5\% of the correct passages and in 0.3\% of the mismatched ones. The first primary test compares Sel-Evidence with Sel-Mismatched on 526 unused two- and three-hop questions, averaged over three training seeds. The share of the iterative gap that Sel-Mismatched recovers estimates the part due to format. This comparison cannot separate names from relations, which is the purpose of the second control.
-
-\textbf{A control for names.} We construct 960 items from 24 relations. Each has two invented people and two fixed biographies. For the question ``In which city was the person who founded X born?'', one passage says that Ana founded X and Bruno audited it, and its counterpart exchanges the roles. Each version also appears with the sentences in the other order. All four prefixes contain the same words. A selector that only matches words, or prefers the first or the last name, is right exactly half of the time. A separate version names a single person and checks that the selector can use the format at all. Constructed text gives control at the price of realism, so a positive result would cover simple explicit relations.
+Experiment 19 found that Sel-Evidence uses the content of earlier passages. It found no sign that training with evidence taught the use of the requested relation (Section~\ref{sec:res_controls}). One possible cause is the training data, which may seldom contain two candidates that share a name with the evidence and differ only in role. We will count such cases first. We will then add training pairs in which two entities exchange roles, and compare two updates of equal size: one trained with reversed pairs and one trained with the same number of ordinary pairs. The test will use relations and sentence patterns absent from training, and it will require a gain over the ordinary update, not only over chance. If the gain appears, we will ask whether rank 2 still suffices.
 
 \subsection{What would make us change the conclusion}
 \label{sec:reject}
 
-Table~\ref{tab:reject} fixes the consequences before the outcomes are known.
+Table~\ref{tab:reject} lists the consequences. Those for content and relation were registered before experiment 19 was scored, and the last column gives its outcome.
 
 \begin{table}[htbp]
 \centering
 \caption{Claims, results that would reject them and consequences. Results between the two thresholds of a test are reported as inconclusive.}
 \label{tab:reject}
 \small
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.2cm}@{}}
 \toprule
-Claim & Rejected if & Consequence \\
+Claim & Rejected if & Consequence & Outcome so far \\
 \midrule
-Compactness: rank 2 recovers at least 80\% of the gap & The upper limit of the interval is below 80\% on the reserved set & Report the smallest rank that suffices, if any \\
+Compactness: rank 2 recovers at least 80\% of the gap & The upper limit of the interval is below 80\% on the reserved set & Report the smallest rank that suffices, if any & Not yet tested on the reserved set \\
 \addlinespace
-Content: evidence matters beyond format & Sel-Evidence exceeds Sel-Mismatched by less than 5 points (upper limit of the 97.5\% interval) & Recovery is described as adaptation to the input format \\
+Content: evidence matters beyond format & Sel-Evidence exceeds Sel-Mismatched by less than 5 points (upper limit of the 97.5\% interval) & Recovery is described as adaptation to the input format & Not rejected: $+19.3$ points $[14.4,24.4]$ \\
 \addlinespace
-Relation: the choice follows the role & Accuracy on reversed roles is below 60\% (upper limit of the 97.5\% interval; chance is 50\%) & ``Chain-following'' is withdrawn in favour of name-linked evidence selection \\
+Relation: the choice follows the role & Accuracy on reversed roles is below 60\% (upper limit of the 97.5\% interval; chance is 50\%) & ``Chain-following'' is withdrawn in favour of name-linked evidence selection & Not rejected (57.6\% $[51.2,64.0]$), but the controls score the same. We do not claim it \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\textbf{If only names matter.} The dissertation would still contribute four results. (i) What iterative training adds to this selector can be held in a rank-2 update per matrix, shown on three datasets. (ii) The matched controls separate the effects of extra training data, input format and evidence, which a comparison of recall mixes. (iii) The rejected relation test would locate the shortcut in a specific training contrast and suggest a cause: the training data may seldom contain two candidates that share the bridge name and differ only in role. (iv) The full iterative model improves recall on four-hop questions and answers on questions with three or more hops, whatever the mechanism. The claim to a relational skill would be dropped. A natural next step would be to train on reversed pairs and ask whether the same small update can then carry the relation.
+\textbf{What the dissertation contributes without a relational skill.} The results so far do not support a claim to a relational skill, and the contribution does not depend on one. (i) What iterative training adds to this selector can be held in a rank-2 update per matrix, shown on three datasets and, on MuSiQue, for three training seeds. (ii) The matched controls separate the effects of extra training data, input format and evidence content, which a comparison of recall mixes. (iii) The role test shows how a result above chance can mislead when the controls are not tested too. (iv) The full iterative model improves recall on four-hop questions and answers on questions with three or more hops, whatever the mechanism.
 
 \subsection{Which components matter?}
 
@@ -121,10 +117,11 @@ A routing study would test whether the first iterative step improves the estimat
 \label{sec:threats}
 
 \begin{itemize}
-  \item \textbf{Effect size and multiplicity.} The estimated gain on long chains is modest ($+0.055$ recall@5 on four-hop questions) and heterogeneous between data sources. About twelve pre-registered primary tests have been run, one per experiment, and no correction is applied across them. The four-hop result ($p=0.035$) would fail a Bonferroni correction across twelve tests. We will reserve independent data for confirmation and report the new family of tests separately.
+  \item \textbf{Effect size and multiplicity.} The estimated gain on long chains is modest ($+0.055$ recall@5 on four-hop questions) and heterogeneous between data sources. About fourteen pre-registered primary tests have been run, one per experiment and two in experiment 19, and no correction is applied across them. The four-hop result ($p=0.035$) would fail a Bonferroni correction across them. We will reserve independent data for confirmation and report that family of tests separately.
   \item \textbf{One architecture.} All selectors are MiniLM-L6. Recovery was high across three datasets within this family. Only MuSiQue showed a significant long-chain benefit. Optional transfer tests would remain within this architecture.
-  \item \textbf{One seed per analysed change, single control draws.} The grafting analyses use the seed-0 models, and the random and seed-noise controls are single draws on the tuning sets. The stability study adds the remaining seeds and repeated draws.
-  \item \textbf{One-dimensional changes.} Each graft adds the bias and normalization changes in full (about 30,000 parameters). The random control retains these changes. The seed-noise control uses its own vector changes. Experiment 19 tests the vector changes alone.
+  \item \textbf{One seed per analysed change, single control draws.} The grafting analyses use the seed-0 models, except in experiment 19, where the graft recovered 85--89\% of the gap for each of three seeds. The random and seed-noise controls are single draws on the tuning sets. The stability study adds seeds for the other datasets and repeated draws.
+  \item \textbf{One-dimensional changes.} Each graft adds the bias and normalization changes in full (about 30,000 parameters). The random control retains these changes. The seed-noise control uses its own vector changes. In experiment 19 the vector changes alone recovered 3.4\% of the gap.
+  \item \textbf{Constructed role items.} The role test uses short invented sentences, unlike the training passages. Low accuracy there does not show that the selector ignores relations in natural text.
   \item \textbf{Truncation.} Iterative queries can exceed the 512-token limit (28\% of iterative queries on 2WikiMultiHopQA, 6\% on HotpotQA); in the benefit-router experiment the gain over one-shot selection was negative on such questions.
   \item \textbf{Evaluation data.} MuSiQue test labels are not public. The original evaluation sets were reused across studies. Later experiments also sampled reserved training questions, whose distribution differs (mostly two-hop). Three experiments shared the final 1,017 development questions (recall, answer F1 and a descriptive cascade check); each later use was declared in advance.
   \item \textbf{Construct validity.} Full-support recall depends on the annotated supporting paragraphs; iterative selection could find valid evidence that is not annotated.
@@ -149,7 +146,7 @@ Table~\ref{tab:rq} maps the research questions of Chapter~\ref{chap:intro} to th
 RQ & Evidence so far & Follow-up \\
 \midrule
 RQ1 & The matched rank-2 graft recovers 86.8\% on MuSiQue (Section~\ref{sec:res_matched}). & Direct training, stability, reserved set \\
-RQ2 & The graft increases sensitivity to earlier evidence but falls short of the full model (Section~\ref{sec:res_oracle}). & Experiment 19, reserved set \\
+RQ2 & The graft increases sensitivity to earlier evidence but falls short of the full model (Section~\ref{sec:res_oracle}). Content matters beyond format; use of the relation is not shown (Section~\ref{sec:res_controls}). & Training on reversed roles, reserved set \\
 RQ3 & Separate updates show high recovery, including 89.5\% on the HotpotQA follow-up set (Section~\ref{sec:audit}). & Stability, optional transfer \\
 RQ4 & Full iteration helps on long chains. The overall matched result is inconclusive (Sections~\ref{sec:res_matched}, \ref{sec:res_long}--\ref{sec:res_cascade}). & Four-hop graft test, reserved set, optional routing and second reader \\
 \bottomrule
@@ -183,7 +180,7 @@ Table~\ref{tab:schedule} lists the planned activities by month after the qualifi
 \toprule
 Activity & Months \\
 \midrule
-Reserve confirmation data and run experiment 19 & 1--2 \\
+Reserve confirmation data and train on reversed roles & 1--3 \\
 Stability, component removal and direct training & 1--3 \\
 Four-hop graft test and optional routing study & 3--4 \\
 Optional evaluation with a second reader & 4--5 \\

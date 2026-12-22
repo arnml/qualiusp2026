@@ -30,7 +30,7 @@ No. & Question & Answer (status) & Section \\
 16 & Does the rank-2 result replicate? & 97.1\% on 2WikiMultiHopQA and 92.1\% on HotpotQA (prior exposure on HotpotQA) & \ref{sec:res_replication} \\
 17 & Does recovery persist outside the earlier pool? & Confirmed on 700 previously unused questions (89.5\%). Retrospective subset of 335 yielded 88.6\%. & \ref{sec:audit} \\
 18 & Does the graft distinguish the correct predecessor from a distractor? & Confirmed ($+39.9$ points vs.\ control). Preservation within three points of the full model remains unresolved. & \ref{sec:res_oracle} \\
-19 & Does iterative training add more than tolerance to the format, and does the selector use relations or names? & Registered; not yet scored & \ref{sec:semantic_test} \\
+19 & Does iterative training add more than tolerance to the format, and does the selector use relations or names? & Content matters beyond format (confirmed, $+19.3$ points). Role accuracy passed its threshold (57.6\%, chance 50\%) but does not exceed the format control. & \ref{sec:res_controls} \\
 \bottomrule
 \end{tabularx}
 \end{table}

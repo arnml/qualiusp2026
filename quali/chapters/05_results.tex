@@ -46,7 +46,7 @@ HotpotQA follow-up set (700) & 94.2\% & 89.5\% \\
 \end{tabular}
 \end{table}
 
-Most of the gap thus reflects how badly the control handles an input it never saw in training. High recovery establishes that a compact update repairs this. It cannot tell use of evidence from tolerance to the format. Two other results bear on that question: the gain of the full model over one-shot selection on long chains (Section~\ref{sec:res_long}) and the intervention on the earlier passage described next.
+Most of the gap thus reflects how badly the control handles an input it never saw in training. High recovery establishes that a compact update repairs this. It cannot tell use of evidence from tolerance to the format. Other results bear on that question: the gain of the full model over one-shot selection on long chains (Section~\ref{sec:res_long}) and the interventions on the earlier passage described next.
 
 \subsection{Which predecessor helps?}
 \label{sec:res_oracle}
@@ -77,9 +77,9 @@ The graft ranked the target first on 376 questions with the correct predecessor 
 
 The graft was less sensitive than Sel-Evidence. The difference was $-5.9$ points (95\% CI $[-9.4,-2.4]$). The interval excludes zero but spans the exploratory margin of $-3$ points. We therefore cannot establish preservation within that margin.
 
-\textbf{How much did the correct passage help?} Relative to an empty prefix, the graft gained 8.6 points with the correct passage ($[3.9,13.2]$) and lost 31.8 points with the same-question distractor. Thus most of the 40.3-point contrast came from interference. Shuffling the predecessor reduced accuracy by only 4.1 points ($[1.0,7.1]$). The first answer occurred in the target passage on 455 of 491 questions. Matching a name could therefore explain much of the effect. Even the advantage of intact text could reflect preservation of multiword names. Section~\ref{sec:semantic_test} describes a test that holds the names fixed.
+\textbf{How much did the correct passage help?} Relative to an empty prefix, the graft gained 8.6 points with the correct passage ($[3.9,13.2]$) and lost 31.8 points with the same-question distractor. Thus most of the 40.3-point contrast came from interference. Shuffling the predecessor reduced accuracy by only 4.1 points ($[1.0,7.1]$). The first answer occurred in the target passage on 455 of 491 questions. Matching a name could therefore explain much of the effect. Even the advantage of intact text could reflect preservation of multiword names. Section~\ref{sec:res_controls} reports a test that holds the names fixed.
 
-\textbf{Format, name or relation?} An exploratory analysis of the saved outcomes compares the three explanations.
+\textbf{A first comparison of the explanations.} An exploratory analysis of the saved outcomes compares the three explanations.
 \begin{itemize}
   \item \emph{Format alone does not explain the result.} Tolerance to any prefix would raise accuracy with the distractor too, but there the graft (36.3\%) is no better than the control (38.1\%). With the correct passage the graft also exceeds the control given no prefix, the input that control was trained on, by 5.9 points ($[1.0,10.8]$).
   \item \emph{The name may explain it.} A rule that is given the first answer, prefers candidates whose title or text contains it and breaks ties by word overlap with the question reaches 77.2\%, against 76.6\% for the graft.
@@ -88,6 +88,51 @@ The graft was less sensitive than Sel-Evidence. The difference was $-5.9$ points
 The graft uses the content of the earlier passage. These data do not show that it uses more than the name.
 
 Without a supplied predecessor, two greedy selections from all 20 passages recovered both supports on 177 questions for Sel-Question, 363 for the graft and 392 for Sel-Evidence. All three models used iterative inference. This secondary comparison leaves the advantage over one-shot selection open.
+
+\subsection{Format, name or relation?}
+\label{sec:res_controls}
+
+Experiment 19 separated the three explanations with the controls of Section~\ref{sec:method_controls}. Table~\ref{tab:controls} gives the levels, averaged over three training seeds.
+
+\begin{table}[htbp]
+\centering
+\caption{Controls for format, name and relation (\%, mean of three seeds). Top-1 accuracy at the final support and recall@5 on 526 MuSiQue questions; role accuracy on 960 constructed items, where chance is 50\% for one version and 6.25\% for all four.}
+\label{tab:controls}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & Sel-Question & Sel-Mismatched & Sel-Evidence & Rank-2 graft \\
+\midrule
+Final support, correct passages & 35.7 & 58.5 & 77.8 & 71.0 \\
+Final support, bridge names only & 71.7 & 69.6 & 72.9 & 75.9 \\
+Final support, no prefix & 69.8 & 68.7 & 67.8 & 69.4 \\
+\addlinespace
+Recall@5, iterative & 51.8 & 69.3 & 83.7 & 79.5 \\
+Recall@5, one-shot & 82.1 & 79.5 & 79.0 & 79.5 \\
+\addlinespace
+Role accuracy & 55.3 & 58.9 & 57.6 & 58.9 \\
+All four role versions right & 3.1 & 8.3 & 6.4 & 7.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Content matters beyond format.} With the correct earlier passages, Sel-Evidence exceeded Sel-Mismatched by \textbf{19.3 points} (97.5\% CI $[14.4,24.4]$), and all three seeds agreed ($+21.1$, $+15.4$, $+21.3$). The first registered test passed. The graft exceeded Sel-Mismatched by 12.5 points ($[8.1,17.1]$).
+
+This difference has two parts. Correct passages helped Sel-Evidence ($+9.9$ points over no prefix, 95\% CI $[4.9,15.1]$) and hurt Sel-Mismatched ($-10.2$, $[-15.3,-5.3]$). A stricter comparison is with Sel-Question given no prefix, the input it was trained on. Sel-Evidence still gained 7.9 points ($[2.8,13.3]$). For the graft that gain was 1.2 points ($[-4.5,6.9]$), so we cannot say that the compact update turns correct passages into better selection here.
+
+\textbf{Format explains about half of the iterative gap.} Sel-Mismatched, which never saw useful evidence, recovered 54.7\% of the recall@5 gap between Sel-Question and Sel-Evidence (95\% CI $[43.7,65.9]$). The graft recovered 86.9\% ($[80.5,93.2]$), with 87.1\%, 88.5\% and 85.1\% for the three seeds. This repeats the result of Section~\ref{sec:res_matched} on other questions and seeds. The bias and normalization changes alone recovered 3.4\%.
+
+\textbf{Names carry much of the content.} Given only the names that link the steps, the graft was more accurate than with the full passages (75.9\% against 71.0\%, difference 4.9 points, $[1.6,8.3]$). Sel-Evidence did better with the full passages, by 4.9 points ($[1.5,8.5]$).
+
+\textbf{Use of the relation is not shown.} Every selector in Table~\ref{tab:controls} chose correctly whenever a single person was named. With two people, Sel-Evidence reached 57.6\% (97.5\% CI $[51.2,64.0]$). The registered threshold, a lower limit above 50\%, was met. We do not read this as learned use of the relation, for three reasons.
+\begin{itemize}
+  \item \emph{The controls do as well.} Sel-Mismatched, trained without useful evidence, reached 58.9\%. The difference from Sel-Evidence is $-1.3$ points (95\% CI $[-3.2,0.7]$). Over Sel-Question, Sel-Evidence gained 2.3 points ($[0.5,4.0]$), and so did Sel-Mismatched (3.6, $[1.3,5.8]$). These comparisons are exploratory.
+  \item \emph{The answer changes with sentence order.} Sel-Evidence was right in 43.4\% of the versions that mention the requested person first and in 71.8\% of the others.
+  \item \emph{Few items are solved.} All four versions were right for 6.4\% of the items, against 6.25\% expected from guessing.
+\end{itemize}
+The protocol compared accuracy with chance and gave the controls no decision rule. That was a weakness of the design, and future tests will require a gain over the control.
+
+\textbf{Utility.} Iterative Sel-Evidence and one-shot Sel-Question did not differ reliably on these questions ($+1.6$ points of recall@5, 95\% CI $[-2.9,6.2]$; $-2.6$ for the graft, $[-7.2,1.9]$).
 
 \section{Replication across datasets}
 \label{sec:res_replication}
@@ -243,7 +288,7 @@ With Sel-HotpotQA (trained on HotpotQA), the top ten paragraphs contained all su
 \section{Summary}
 \label{sec:res_summary}
 
-Table~\ref{tab:claims} separates the findings by question. Matrix-wise truncation recovered most of the iterative gap across three datasets. Only MuSiQue provided evidence of a benefit on long chains, measured with the full iterative model. The graft distinguished correct predecessors from distractors on two-hop questions (RQ2). Matching names could account for this. Whether the graft follows the requested relation or preserves the long-chain benefit remains open.
+Table~\ref{tab:claims} separates the findings by question. Matrix-wise truncation recovered most of the iterative gap across three datasets. Only MuSiQue provided evidence of a benefit on long chains, measured with the full iterative model. The graft distinguished correct predecessors from distractors on two-hop questions (RQ2). Training with evidence adds more than tolerance to the format, which explains about half of the iterative gap. Names carry much of the rest, and use of the requested relation is not shown. Whether the graft preserves the long-chain benefit remains open.
 
 \begin{table}[htbp]
 \centering
@@ -256,6 +301,8 @@ Claim & RQ & Status & Section \\
 \midrule
 A rank-2 graft recovers the conditioning update (MuSiQue) & RQ1 & C, sec. (86.8\%) & \ref{sec:res_matched} \\
 The graft increases predecessor sensitivity & RQ2 & C ($+39.9$ points) & \ref{sec:res_oracle} \\
+Evidence content matters beyond the input format & RQ2 & C ($+19.3$ points) & \ref{sec:res_controls} \\
+Role accuracy above 50\% on constructed items & RQ2 & C (57.6\%), but no better than the format control & \ref{sec:res_controls} \\
 Fixed rank 2 on 2Wiki and HotpotQA & RQ3 & C on 2Wiki and the HotpotQA retest & \ref{sec:res_replication} \\
 Rank-2 recovery with unmatched data & RQ1 & C (84.7\%; confounded) & \ref{sec:res_rank} \\
 Iterative selection improves recall@5 on four-hop questions & RQ4 & C ($+0.055$; heterogeneous by source) & \ref{sec:res_long} \\
