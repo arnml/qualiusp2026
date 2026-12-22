@@ -8,40 +8,60 @@ This chapter describes the data, models and procedures used to answer RQ1--RQ4. 
 
 \textbf{HotpotQA} \cite{yang2018hotpotqa} (distractor setting) is used with the same 400 test questions as \citeonline{lavado2027noisegate} and 1,000 disjoint development questions, fixed by identifier. Each question has ten candidate paragraphs, two of them supporting.
 
-\textbf{MuSiQue-Ans} \cite{trivedi2022musique} has no public test labels. The first study used 1,000 development questions for tuning and 400 for testing. Later studies reused the 400 questions and a 300-question subset of the tuning set. The remaining 1,017 development questions (529 two-hop, 322 three-hop and 166 four-hop) first entered the long-chain experiment. We call this set \texttt{dev\_fresh} to identify its role at that point. The reader study and a descriptive routing check subsequently reused it.
+\textbf{MuSiQue-Ans} \cite{trivedi2022musique} has no public test labels. The first study used 1,000 development questions for tuning and 400 for testing. Later studies reused the 400 questions and a 300-question subset of the tuning set. The remaining 1,017 development questions (529 two-hop, 322 three-hop and 166 four-hop) first entered the long-chain experiment. We call this set the \emph{reserved development set} to identify its role at that point. The reader study and a descriptive routing check subsequently reused it.
 
 The ranker used 1,000 of 2,000 reserved training questions. The other 1,000 supplied the fitting data for the stopping and hop-count models. Later evaluation also drew on separate training questions, including 400 four-hop cases and 2,000 for the benefit router. We distinguish the development and training sources because their question distributions differ.
 
-\textbf{2WikiMultiHopQA} \cite{ho2020twowiki} and HotpotQA each contribute 1,000 training, 300 tuning and 1,000 evaluation questions to the original replication. Each question has ten candidates. HotpotQA has two supporting passages and 2WikiMultiHopQA has two to four. The HotpotQA split excluded the earlier 1,400 development and test identifiers. The exclusion check missed a separate 4,000-question pool used for failure analysis and for fitting a pair scorer with A1 frozen. The replication models started from A1 and did not use that scorer. A1 itself had already been fine-tuned on HotpotQA training data.
+\textbf{2WikiMultiHopQA} \cite{ho2020twowiki} and HotpotQA each contribute 1,000 training, 300 tuning and 1,000 evaluation questions to the original replication. Each question has ten candidates. HotpotQA has two supporting passages and 2WikiMultiHopQA has two to four. The HotpotQA split excluded the earlier 1,400 development and test identifiers. The exclusion check missed a separate 4,000-question pool used for failure analysis and for fitting a pair scorer with Sel-HotpotQA frozen. The replication models started from Sel-HotpotQA and did not use that scorer. Sel-HotpotQA itself had already been fine-tuned on HotpotQA training data.
 
-For a pre-registered follow-up, we excluded the union of the earlier HotpotQA splits, the exploratory pool and both replication evaluation splits. Of the 1,572 remaining validation questions, a fixed hash ordering assigned 150 to tuning and 700 to testing, leaving 722 unused. The protocol allowed a refit if we could not verify the original checkpoints. We therefore trained all three models again from the verified A1 checkpoint, using the original procedure and seeds.
+For a pre-registered follow-up, we excluded the union of the earlier HotpotQA splits, the exploratory pool and both replication evaluation splits. Of the 1,572 remaining validation questions, a fixed hash ordering assigned 150 to tuning and 700 to testing, leaving 722 unused. The protocol allowed a refit if we could not verify the original checkpoints. We therefore trained all three models again from the verified Sel-HotpotQA checkpoint, using the original procedure and seeds.
 
 The repository retains split manifests and the sampling code. The retrospective audit reconstructed the exploratory pool from the pinned validation file and verified its order against the cached identifiers. The overlap and its consequences are reported in Section~\ref{sec:res_replication}.
+
+\textbf{Why these datasets, and what they leave out.} The study needs questions whose supporting passages are annotated, so that selection can be scored without a reader. Table~\ref{tab:coverage} gives the role of each dataset. They complement each other, but they are not independent domains, because all three draw on Wikipedia. No dataset here covers retrieval from an open corpus, other languages, chains longer than four hops or evidence that nobody annotated. Conclusions are limited accordingly.
+
+\begin{table}[htbp]
+\centering
+\caption{Coverage of the datasets.}
+\label{tab:coverage}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Dataset & Candidates and supports & Why it is used & Main limitation \\
+\midrule
+MuSiQue & 20 candidates, 2--4 supports & Main dataset. Has chains of three and four hops with annotated order, and was filtered to reduce shortcuts & Bridges are named entities by construction; four-hop questions are scarce \\
+\addlinespace
+HotpotQA & 10 candidates, 2 supports & Natural wording; links to the earlier study \cite{lavado2027noisegate} & Known shortcuts; the starting selector was trained on it \\
+\addlinespace
+2WikiMulti\-HopQA & 10 candidates, 2--4 supports & Not used to train the starting selector; several question types & Questions generated from templates \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{Models}
 \label{sec:method_models}
 
-All selectors are the same 22.7M-parameter MiniLM cross-encoder; only the weights differ (Table~\ref{tab:models}). Training uses a pointwise binary cross-entropy loss: each training example is a (query, paragraph) pair labelled 1 if the paragraph is supporting and 0 otherwise. Fine-tuning from A1 (on MuSiQue, and in the replication on 2WikiMultiHopQA and HotpotQA) uses AdamW with learning rate $2\times10^{-5}$, batch size 16, one epoch and a maximum length of 512 tokens; when the input is too long, the query side is truncated (if a paragraph alone exceeds the limit, both sides are truncated).
+All selectors are the same 22.7M-parameter MiniLM cross-encoder; only the weights differ (Table~\ref{tab:models}). Each name states what the selector was trained on. \emph{One-shot} and \emph{iterative} describe inference and are never part of a name. We chose this model because it is cheap enough to score every candidate and was the selector of the first study. The results hold for this architecture only. Training uses a pointwise binary cross-entropy loss: each training example is a (query, paragraph) pair labelled 1 if the paragraph is supporting and 0 otherwise. Fine-tuning from Sel-HotpotQA (on MuSiQue, and in the replication on 2WikiMultiHopQA and HotpotQA) uses AdamW with learning rate $2\times10^{-5}$, batch size 16, one epoch and a maximum length of 512 tokens; when the input is too long, the query side is truncated (if a paragraph alone exceeds the limit, both sides are truncated).
 
 \begin{table}[htbp]
 \centering
-\caption{Selectors. All share the MiniLM-L6 architecture (22.7M parameters). The replication on 2WikiMultiHopQA and HotpotQA trains the analogues of M1-iter and M1-ctrl on each dataset.}
+\caption{Selectors. All share the MiniLM-L6 architecture (22.7M parameters). The replication on 2WikiMultiHopQA and HotpotQA trains the analogues of Sel-Evidence and Sel-Question on each dataset. The repository uses the earlier codes A0, A1, M1, M1-iter and M1-ctrl, in the order of the rows.}
 \label{tab:models}
 \small
 \begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}X}
 \toprule
 Name & Training \\
 \midrule
-A0 & Off-the-shelf MS MARCO reranker (\texttt{ms-marco-MiniLM-L6-v2}) \\
-A1 & A0 fine-tuned on about 90,000 HotpotQA training questions \\
-M1 & A1 fine-tuned on 1,000 MuSiQue questions; query = question only (8,338 pairs) \\
-M1-iter & A1 fine-tuned on the same questions with one example per reasoning step: query = question + the supporting paragraphs of the previous steps; positives = the supporting paragraphs not yet in the query (18,101 pairs) \\
-M1-ctrl & Pair-matched control: exactly M1-iter's pairs, in the same order, with the query reduced to the question (18,101 pairs) \\
+Sel-MSMARCO & Off-the-shelf MS MARCO reranker (\texttt{ms-marco-MiniLM-L6-v2}) \\
+Sel-HotpotQA & Sel-MSMARCO fine-tuned on about 90,000 HotpotQA training questions \\
+Sel-Question-8k & Sel-HotpotQA fine-tuned on 1,000 MuSiQue questions; query = question only (8,338 pairs) \\
+Sel-Evidence & Sel-HotpotQA fine-tuned on the same questions with one example per reasoning step: query = question + the supporting paragraphs of the previous steps; positives = the supporting paragraphs not yet in the query (18,101 pairs) \\
+Sel-Question & Pair-matched control: exactly Sel-Evidence's pairs, in the same order, with the query reduced to the question (18,101 pairs) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\textbf{The confound and its control.} M1-iter sees about 2.2 times as many training pairs as M1, so a comparison of the two mixes the effect of conditioning with the effect of more training. M1-ctrl removes this confound: it receives the same paragraphs, labels, order, number of steps and learning-rate schedule as M1-iter, and differs only in the query text. M1-iter and M1-ctrl were trained with three seeds each. M1-iter was trained twice with the same recipe: once together with M1 (Sections~\ref{sec:res_rank} and~\ref{sec:res_bottleneck}; recall@5 0.750) and once together with M1-ctrl for the matched control (Section~\ref{sec:res_matched}; recall@5 0.7475). The difference M1-iter $-$ M1 is called the \emph{iteration update}, and the difference M1-iter $-$ M1-ctrl, which contrasts training with and without previous evidence, the \emph{conditioning update}.
+\textbf{The confound and its control.} Sel-Evidence sees about 2.2 times as many training pairs as Sel-Question-8k, so a comparison of the two mixes the effect of conditioning with the effect of more training. Sel-Question removes this confound: it receives the same paragraphs, labels, order, number of steps and learning-rate schedule as Sel-Evidence, and differs only in the query text. Sel-Evidence and Sel-Question were trained with three seeds each. Sel-Evidence was trained twice with the same recipe: once together with Sel-Question-8k (Sections~\ref{sec:res_rank} and~\ref{sec:res_bottleneck}; recall@5 0.750) and once together with Sel-Question for the matched control (Section~\ref{sec:res_matched}; recall@5 0.7475). The difference Sel-Evidence $-$ Sel-Question-8k is called the \emph{unmatched update}, and the difference Sel-Evidence $-$ Sel-Question, which contrasts training with and without previous evidence, the \emph{conditioning update}.
 
 \section{Inference}
 \label{sec:method_inference}
@@ -53,6 +73,36 @@ M1-ctrl & Pair-matched control: exactly M1-iter's pairs, in the same order, with
 \textbf{Adaptive stopping.} Instead of a fixed number $k$ of paragraphs, a logistic regression estimates, for each $k$, the probability that the top $k$ contains all supporting paragraphs, from features of the selector's scores (the sorted scores, the scores at positions $k$ and $k{+}1$, and their gap). The system sends the smallest $k$ whose probability exceeds a threshold $\tau$; $\tau$ is chosen on a tuning set as the value with the fewest tokens that reaches a recall target (0.90 or 0.95), and applied once to the test set.
 
 \textbf{Cascade and router.} In a \emph{cascade}, the one-shot selector runs on every question. A \emph{router}, a model fitted on separate training questions, then decides from the question text and the one-shot scores whether to also run the iterative selector, whose ranking replaces the one-shot ranking for the routed questions. Two routers are tested: one that predicts whether a question has four hops, and one that predicts the \emph{benefit} of iteration, defined per question as the difference between the iterative and the one-shot outcome, where the outcome is 1 if the top five paragraphs contain all supporting paragraphs and 0 otherwise. An \emph{oracle} router, which knows the benefit in advance, is reported as an upper bound only.
+
+The four greedy steps match the longest chain in MuSiQue. We use greedy selection rather than the beam search of \citeonline{zhang2024beamretrieval} because it has the lowest cost. Training supplies annotated earlier passages, whereas inference uses the selector's own choices, so an early error can propagate.
+
+\section{Choice of metric, sample size and intervals}
+\label{sec:method_metric}
+
+\textbf{Metric.} A reader needs the whole chain, so the primary metric is full-support recall, which gives no credit for a partial chain. On MuSiQue the cutoff of five was fixed before the first iterative model was trained. It leaves one place beyond the longest chain. HotpotQA and 2WikiMultiHopQA have only ten candidates, and there recall@5 is close to its ceiling. The replication protocol therefore fixed a stricter cutoff, recall@$(|\text{gold}|+1)$, before training. For four-hop questions the two cutoffs are the same. We also report recovery at five on all datasets. Section~\ref{sec:res_long} shows one conclusion that depends on the cutoff.
+
+\textbf{Sample size.} The evaluation sets were fixed before scoring. Several sizes were set by the questions still unused and by computing time, not by a power calculation (Table~\ref{tab:samples}). What matters for interpretation is the effect each test could detect, which most protocols state.
+
+\begin{table}[htbp]
+\centering
+\caption{Evaluation sets of the main tests. MDE: minimum detectable effect at 80\% power, as stated in the protocol.}
+\label{tab:samples}
+\small
+\begin{tabularx}{\textwidth}{@{}rr>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+Exp. & Questions & Selection & Precision \\
+\midrule
+12 & 400 & Random development questions, also scored in earlier studies & MDE about 0.07 recall \\
+13 & 566 & All 166 unused development and 400 unused training questions with four hops & MDE about 0.08 recall \\
+14 & 2,000 & Random unused training questions & About 50\% power at 0.015 recall \\
+16 & 1,000 each & Random questions of each dataset & Interval of about $\pm0.09$ in recovery, for a gap of 0.3 \\
+17 & 700 & Hash order over the unused validation questions & Not stated in advance \\
+18 & 491 & All eligible two-hop questions & MDE about 7.6 points \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Three sources of variation.} The choice of questions is covered by the bootstrap (Section~\ref{sec:bg_tests}). The choice of training run is covered only by repeated seeds: three for utility and one for every graft reported here. The choice of dataset is covered by replication. A narrow interval for one source says nothing about the others.
 
 \section{Weight-change analysis by grafting}
 \label{sec:method_graft}
@@ -88,7 +138,7 @@ The SVD requires no calibration data. Choosing a rank does use tuning outcomes. 
 
 We selected two-hop MuSiQue training questions whose second subquestion refers to the first answer. Of 4,879 two-hop questions outside the earlier split manifests, 491 met the criteria before scoring. We excluded subquestions used to fit the matched models and allowed each subquestion identifier only once. We required an explicit bridge answer in the first passage and excluded questions that already named it. The 491 questions form a selected diagnostic sample.
 
-We refitted the matched pair from A1 with the original 1,000 training questions and seed~0 because we could not verify the archived pair. We extracted the rank-2 graft from this refit. For each question we supplied the annotated first passage directly. We removed it and a non-supporting passage from the same question from the ranking pool. The target was the second support among the same 18 candidates in every condition. We replaced the first passage in turn with the removed distractor, a distractor from another question, a version of the first passage with its words shuffled or an empty prefix. We screened distractors for answer matches and near duplicates. The nonempty prefixes had identical token counts. Distractors were at most 20\% longer before trimming. We shuffled words with their subword pieces intact and retained the separator even for the empty prefix. All inputs fit within 512 tokens.
+We refitted the matched pair from Sel-HotpotQA with the original 1,000 training questions and seed~0 because we could not verify the archived pair. We extracted the rank-2 graft from this refit. For each question we supplied the annotated first passage directly. We removed it and a non-supporting passage from the same question from the ranking pool. The target was the second support among the same 18 candidates in every condition. We replaced the first passage in turn with the removed distractor, a distractor from another question, a version of the first passage with its words shuffled or an empty prefix. We screened distractors for answer matches and near duplicates. The nonempty prefixes had identical token counts. Distractors were at most 20\% longer before trimming. We shuffled words with their subword pieces intact and retained the separator even for the empty prefix. All inputs fit within 512 tokens.
 
 For model $m$, let $S_m$ be top-1 accuracy with the correct predecessor minus accuracy with the same-question distractor. The registered test required positive lower bounds for both $S_{\mathrm{graft}}-S_{\mathrm{ctrl}}$ and $S_{\mathrm{graft}}$, using two-sided 95\% percentile intervals from 10,000 paired question resamples. If both passed and the full model also had a positive lower bound, we would assess whether the graft lost fewer than three percentage points of sensitivity relative to the full model. This exploratory margin allows three fewer net successes per hundred questions. A separate diagnostic started with all 20 passages and selected two greedily, without supplying the first support.
 
@@ -97,8 +147,8 @@ For model $m$, let $S_m$ be top-1 accuracy with the correct predecessor minus ac
 
 \textbf{Registration and interpretation.} A protocol specifies the question, splits, metrics, decision rules, resources and expectations before evaluation \cite{nosek2018preregistration}. Experiments 1 and 2 were exploratory. Experiment 3 registered a stopping decision, experiment 4 used a staged design with amendments, and experiment 5 was descriptive. Experiments 6--18 have prospective protocols. The records reconstructed later for experiments 1, 2, 4 and 5 document procedure only. Appendix~\ref{app:index} distinguishes these studies from registered tests.
 
-We distinguish the primary comparison from any secondary test explicitly designated as confirmatory in advance. In experiment 12 the primary concerned utility and the secondary concerned recovery. Each had a separate decision rule. We report both, including failed tests, and use fresh questions for prospective follow-up. Later protocols also discuss minimum detectable effects \cite{card2020power}.
+We distinguish the primary comparison from any secondary test explicitly designated as confirmatory in advance. In experiment 12 the primary concerned utility and the secondary concerned recovery. Each had a separate decision rule. We report both, including failed tests, and use previously unused questions for prospective follow-up. Later protocols also discuss minimum detectable effects \cite{card2020power}.
 
 \textbf{AI-assisted work.} The project uses AI tools for coding, analysis and drafting. From the twelfth experiment onward, each protocol was therefore reviewed before running by a second language model (OpenAI Codex), instructed to argue for the null hypothesis; earlier experiments received a single retrospective review. The reviews are kept in the repository. Every citation was checked against its official source, and results copied between machines were recomputed and compared. Code, protocols, results and a ledger of all claims, including null results, are publicly available in the project repository, \url{https://github.com/arnml/qualiusp2026}.
 
-\textbf{Deviations.} We distinguish changes documented during execution from discrepancies discovered in later audits. The HotpotQA exclusion discrepancy emerged retrospectively. In the benefit-router experiment (Section~\ref{sec:res_cascade}), the weights of the earlier models were not available, so M1-ctrl and M1-iter were re-trained with the same code, data and seed; their weights differ slightly, but they reproduced recall@5 on every one of the 400 earlier test questions. In the same experiment, the router fit was not bit-reproducible across software environments, because the library version had not been fixed in the protocol; both results are reported. In the answer-quality experiment (Section~\ref{sec:res_f1}), the subgroup of questions with three or more hops was chosen from recall results on the same questions, and this choice is declared in the protocol.
+\textbf{Deviations.} We distinguish changes documented during execution from discrepancies discovered in later audits. The HotpotQA exclusion discrepancy emerged retrospectively. In the benefit-router experiment (Section~\ref{sec:res_cascade}), the weights of the earlier models were not available, so Sel-Question and Sel-Evidence were re-trained with the same code, data and seed; their weights differ slightly, but they reproduced recall@5 on every one of the 400 earlier test questions. In the same experiment, the router fit was not bit-reproducible across software environments, because the library version had not been fixed in the protocol; both results are reported. In the answer-quality experiment (Section~\ref{sec:res_f1}), the subgroup of questions with three or more hops was chosen from recall results on the same questions, and this choice is declared in the protocol.

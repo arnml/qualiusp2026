@@ -6,16 +6,38 @@ The rank-2 graft recovered much of the iterative recall gap and distinguished th
 \section{Expected contribution and scope}
 \label{sec:plan_contrib}
 
-The core studies address four questions. Does the selector follow the requested relation? Are its effects stable across training runs? Can it be learned directly? Does it improve selection on long chains? These questions have interpretable outcomes even if no deployment advantage emerges. A separate confirmation stage will assess a limited family of claims on reserved data.
+The core studies address four questions. Does the selector use the format, the names or the requested relation in the earlier evidence? Are its effects stable across training runs? Can it be learned directly? Does it improve selection on long chains? These questions have interpretable outcomes even if no deployment advantage emerges. A separate confirmation stage will assess a limited family of claims on reserved data.
 
-Figure~\ref{fig:pipeline} illustrates a possible application. A one-shot selector ranks the candidates. A router can activate a chain adapter when iteration is expected to help, and a stopping rule determines how many paragraphs reach the reader. The adapter reduces storage by sharing a base model. Any reduction in selector passes depends on the routing decision. The existing router used 55\% of the passes of always-iterative selection with full models (Section~\ref{sec:res_cascade}). Its performance with an adapter remains unknown.
+Figure~\ref{fig:pipeline} illustrates a possible application. A one-shot selector ranks the candidates. A router can activate a evidence adapter when iteration is expected to help, and a stopping rule determines how many paragraphs reach the reader. The adapter reduces storage by sharing a base model. Any reduction in selector passes depends on the routing decision. The existing router used 55\% of the passes of always-iterative selection with full models (Section~\ref{sec:res_cascade}). Its performance with an adapter remains unknown. Table~\ref{tab:components} lists what each component assumes. The system has not been tested as a whole.
 
 \begin{figure}[htbp]
 \centering
 \resizebox{\textwidth}{!}{\input{figures/pipeline}}
-\caption{Planned system. The one-shot selector runs for every question; a router trained on the benefit of iteration activates the rank-2 chain adapter only where iterative selection is expected to help; adaptive stopping decides how many paragraphs reach the LLM.}
+\caption{Planned system. The one-shot selector runs for every question; a router trained on the benefit of iteration activates the rank-2 evidence adapter only where iterative selection is expected to help; adaptive stopping decides how many paragraphs reach the LLM.}
 \label{fig:pipeline}
 \end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Components of the proposed system: assumption, failure and current evidence.}
+\label{tab:components}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Component & Assumes & If the assumption fails & Evidence \\
+\midrule
+Candidate pool & All supports are among the candidates & No later step can recover them & True by construction in the benchmarks; not tested on an open corpus \\
+\addlinespace
+One-shot selector & The question alone identifies the first support & Iteration starts from a wrong passage & A same-question distractor lowers next-passage accuracy by 31.8 points \\
+\addlinespace
+Router & One-shot scores predict the benefit & Passes are spent where they do not help & Weak prediction (AUC 0.60), yet $+0.027$ recall@5 \\
+\addlinespace
+Rank-2 adapter & Truncation keeps the benefit on long chains & Iteration costs more and gains nothing & Open; tested so far only against the iterative control \\
+\addlinespace
+Stopping rule & Scores reflect whether the set is complete & A support is cut or tokens are wasted & Saves tokens on HotpotQA and on MuSiQue at recall 0.95 only \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{Follow-up experiments}
 \label{sec:followups}
@@ -25,7 +47,7 @@ We will preregister each study before scoring evaluation questions. The designs 
 \subsection{Core studies}
 \label{sec:core}
 
-Table~\ref{tab:followups} summarizes the tests of compactness and direct learning. The role-reversal test addresses the possibility that matching names suffices.
+Table~\ref{tab:followups} summarizes the tests of compactness and direct learning.
 
 \begin{table}[htbp]
 \centering
@@ -36,23 +58,48 @@ Table~\ref{tab:followups} summarizes the tests of compactness and direct learnin
 \toprule
 Study & Comparison & Interpretation \\
 \midrule
-Direct training (W1) & Train LoRA adapters \cite{hu2022lora} of ranks 1, 2 and 4 on the matched control using the conditioned pairs. Compare three seeds per dataset with the extracted graft and full model. & Test rank 2 against the graft using a one-sided 95\% lower bound and a proposed non-inferiority margin of 0.02 recall. Comparable performance can arise from different subspaces \cite{biderman2024loralearnsless,shuttleworth2025illusion}. \\
+Direct training & Train LoRA adapters \cite{hu2022lora} of ranks 1, 2 and 4 on the matched control using the conditioned pairs. Compare three seeds per dataset with the extracted graft and full model. & Test rank 2 against the graft using a one-sided 95\% lower bound and a proposed non-inferiority margin of 0.02 recall. Comparable performance can arise from different subspaces \cite{biderman2024loralearnsless,shuttleworth2025illusion}. \\
 \addlinespace
-Stability (W4) & Repeat extraction across seeds. Compare retained energy, stable rank and principal angles with repeated Gaussian and seed-noise controls \cite{altaf2026noisebaseline}. & Report recovery per seed. Compare the first principal angle with the lower fifth percentile of the noise distribution. Test whether the vector-only update recovers less than 20\%. \\
+Stability & Repeat extraction across seeds. Compare retained energy, stable rank and principal angles with repeated Gaussian and seed-noise controls \cite{altaf2026noisebaseline}. & Report recovery per seed. Compare the first principal angle with the lower fifth percentile of the noise distribution. Test whether the vector-only update recovers less than 20\%. \\
 \addlinespace
 Long chains & Compare the graft with one-shot selection and full iteration on reserved four-hop questions. & A gain over one-shot selection establishes practical utility in this stratum. The gap to full iteration measures the cost of truncation. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Does the selector follow the relation?}
+\subsection{Format, name or relation?}
 \label{sec:semantic_test}
 
-The intervention in Section~\ref{sec:oracle} leaves a specific ambiguity. A selector can match a name in the prefix to a candidate title without identifying the relation requested by the question. Shuffling preserves the words but can split a name and make the passage unnatural.
+Experiment 19 separates the three explanations of Chapter~\ref{chap:intro}. Its protocol, data and analysis code are registered in the repository.
 
-We will construct paired passages that name the same two entities and exchange their roles. For a question about the birthplace of a company's founder, one passage might say that Ana founded the company and Bruno joined later. Its counterpart would say that Bruno founded it and Ana joined later. Both biographies must be present in the same candidate set. The correct next passage changes while the question, names and vocabulary remain fixed.
+\textbf{A control for format.} We add a third selector, \emph{Sel-Mismatched}. It is trained like Sel-Evidence, with the same passages, labels and order, but each question receives the earlier passages of a different question. The mismatched passages are a permutation of the correct ones, so length, wording and format keep the same distribution. Only the link between question and evidence is broken: at the second step the name that joins the two hops occurs in 99.5\% of the correct passages and in 0.3\% of the mismatched ones. The first primary test compares Sel-Evidence with Sel-Mismatched on 526 unused two- and three-hop questions, averaged over three training seeds. The share of the iterative gap that Sel-Mismatched recovers estimates the part due to format. This comparison cannot separate names from relations, which is the purpose of the second control.
 
-Before scoring, we will check that both versions read naturally and that the assigned relation uniquely determines the target. We will counterbalance mention order. A pair counts as successful only if the selector ranks the correct biography first in both versions. We will compare paired success rates for the graft, control and full model, resampling by original question. We will register the allocation and decision rule separately from the replication on unmodified questions.
+\textbf{A control for names.} We construct 960 items from 24 relations. Each has two invented people and two fixed biographies. For the question ``In which city was the person who founded X born?'', one passage says that Ana founded X and Bruno audited it, and its counterpart exchanges the roles. Each version also appears with the sentences in the other order. All four prefixes contain the same words. A selector that only matches words, or prefers the first or the last name, is right exactly half of the time. A separate version names a single person and checks that the selector can use the format at all. Constructed text gives control at the price of realism, so a positive result would cover simple explicit relations.
+
+\subsection{What would make us change the conclusion}
+\label{sec:reject}
+
+Table~\ref{tab:reject} fixes the consequences before the outcomes are known.
+
+\begin{table}[htbp]
+\centering
+\caption{Claims, results that would reject them and consequences. Results between the two thresholds of a test are reported as inconclusive.}
+\label{tab:reject}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Claim & Rejected if & Consequence \\
+\midrule
+Compactness: rank 2 recovers at least 80\% of the gap & The upper limit of the interval is below 80\% on the reserved set & Report the smallest rank that suffices, if any \\
+\addlinespace
+Content: evidence matters beyond format & Sel-Evidence exceeds Sel-Mismatched by less than 5 points (upper limit of the 97.5\% interval) & Recovery is described as adaptation to the input format \\
+\addlinespace
+Relation: the choice follows the role & Accuracy on reversed roles is below 60\% (upper limit of the 97.5\% interval; chance is 50\%) & ``Chain-following'' is withdrawn in favour of name-linked evidence selection \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{If only names matter.} The dissertation would still contribute four results. (i) What iterative training adds to this selector can be held in a rank-2 update per matrix, shown on three datasets. (ii) The matched controls separate the effects of extra training data, input format and evidence, which a comparison of recall mixes. (iii) The rejected relation test would locate the shortcut in a specific training contrast and suggest a cause: the training data may seldom contain two candidates that share the bridge name and differ only in role. (iv) The full iterative model improves recall on four-hop questions and answers on questions with three or more hops, whatever the mechanism. The claim to a relational skill would be dropped. A natural next step would be to train on reversed pairs and ask whether the same small update can then carry the relation.
 
 \subsection{Which components matter?}
 
@@ -66,9 +113,9 @@ Before the remaining dissertation studies, we will reserve disjoint subsets of u
 
 \subsection{Optional extensions}
 
-If resources permit, W5 will test whether an update transfers between datasets or compatible rerankers without further training. For each ordered pair we will compare target recovery with both controls. The proposed transfer criterion requires recovery of at least 0.50 with a lower confidence bound above 0.25 and performance above both controls.
+If resources permit, a transfer study will test whether an update transfers between datasets or compatible rerankers without further training. For each ordered pair we will compare target recovery with both controls. The proposed transfer criterion requires recovery of at least 0.50 with a lower confidence bound above 0.25 and performance above both controls.
 
-W2 would test whether the first iterative step improves the estimate of when iteration helps. We would count that step in the cost and seek an improvement of at least 0.01 in recall@5 at no additional passes over the existing cascade. W3 would compare the adapter and cascade with one-shot selection using a second, open-weight reader. The proposed endpoint is the paired answer-F1 difference on questions with at least three hops under identical passage ordering. These extensions assess reuse and deployment. The primary interpretation of the conditioning update does not depend on completing them.
+A routing study would test whether the first iterative step improves the estimate of when iteration helps. We would count that step in the cost and seek an improvement of at least 0.01 in recall@5 at no additional passes over the existing cascade. A second-reader study would compare the adapter and cascade with one-shot selection using a second, open-weight reader. The proposed endpoint is the paired answer-F1 difference on questions with at least three hops under identical passage ordering. These extensions assess reuse and deployment. The primary interpretation of the conditioning update does not depend on completing them.
 
 \section{Threats to validity}
 \label{sec:threats}
@@ -76,13 +123,15 @@ W2 would test whether the first iterative step improves the estimate of when ite
 \begin{itemize}
   \item \textbf{Effect size and multiplicity.} The estimated gain on long chains is modest ($+0.055$ recall@5 on four-hop questions) and heterogeneous between data sources. About twelve pre-registered primary tests have been run, one per experiment, and no correction is applied across them. The four-hop result ($p=0.035$) would fail a Bonferroni correction across twelve tests. We will reserve independent data for confirmation and report the new family of tests separately.
   \item \textbf{One architecture.} All selectors are MiniLM-L6. Recovery was high across three datasets within this family. Only MuSiQue showed a significant long-chain benefit. Optional transfer tests would remain within this architecture.
-  \item \textbf{One seed per analysed change, single control draws.} The grafting analyses use the seed-0 models, and the random and seed-noise controls are single draws on the tuning sets. W4 adds the remaining seeds and repeated draws.
-  \item \textbf{One-dimensional changes.} Each graft adds the bias and normalization changes in full (about 30,000 parameters). The random control retains these changes. The seed-noise control uses its own vector changes. W4 tests the conditioning vectors alone.
+  \item \textbf{One seed per analysed change, single control draws.} The grafting analyses use the seed-0 models, and the random and seed-noise controls are single draws on the tuning sets. The stability study adds the remaining seeds and repeated draws.
+  \item \textbf{One-dimensional changes.} Each graft adds the bias and normalization changes in full (about 30,000 parameters). The random control retains these changes. The seed-noise control uses its own vector changes. Experiment 19 tests the vector changes alone.
   \item \textbf{Truncation.} Iterative queries can exceed the 512-token limit (28\% of iterative queries on 2WikiMultiHopQA, 6\% on HotpotQA); in the benefit-router experiment the gain over one-shot selection was negative on such questions.
   \item \textbf{Evaluation data.} MuSiQue test labels are not public. The original evaluation sets were reused across studies. Later experiments also sampled reserved training questions, whose distribution differs (mostly two-hop). Three experiments shared the final 1,017 development questions (recall, answer F1 and a descriptive cascade check); each later use was declared in advance.
   \item \textbf{Construct validity.} Full-support recall depends on the annotated supporting paragraphs; iterative selection could find valid evidence that is not annotated.
-  \item \textbf{One reader.} Answer quality was measured with one closed API model. The optional W3 study would assess reader dependence.
-  \item \textbf{Sequential design.} Later experiments were designed after earlier results (for example, the benefit router after the hop-count router). Pre-registration controls each test, and the locked-set confirmation addresses the sequence as a whole.
+  \item \textbf{Closed candidate pool.} Every benchmark question comes with a pool that contains its supports. Results on selection do not transfer to open retrieval without measuring the recall of the retriever.
+  \item \textbf{Annotated evidence in training.} Training and the predecessor test supply the correct earlier passage. At inference the selector depends on its own first choice.
+  \item \textbf{One reader.} Answer quality was measured with one closed API model. The optional second-reader study would assess reader dependence.
+  \item \textbf{Sequential design.} Later experiments were designed after earlier results (for example, the benefit router after the hop-count router). Pre-registration controls each test, and confirmation on reserved data addresses the sequence as a whole.
 \end{itemize}
 
 \section{Research questions and evidence}
@@ -99,10 +148,10 @@ Table~\ref{tab:rq} maps the research questions of Chapter~\ref{chap:intro} to th
 \toprule
 RQ & Evidence so far & Follow-up \\
 \midrule
-RQ1 & The matched rank-2 graft recovers 86.8\% on MuSiQue (Section~\ref{sec:res_matched}). & W1, W4, locked set \\
-RQ2 & The graft increases sensitivity to earlier evidence but falls short of the full model (Section~\ref{sec:res_oracle}). & Role reversal, locked set \\
-RQ3 & Separate updates show high recovery, including 89.5\% on the new HotpotQA sample (Section~\ref{sec:audit}). & W4, optional W5 \\
-RQ4 & Full iteration helps on long chains. The overall matched result is inconclusive (Sections~\ref{sec:res_matched}, \ref{sec:res_long}--\ref{sec:res_cascade}). & Four-hop graft test, locked set, optional W2--W3 \\
+RQ1 & The matched rank-2 graft recovers 86.8\% on MuSiQue (Section~\ref{sec:res_matched}). & Direct training, stability, reserved set \\
+RQ2 & The graft increases sensitivity to earlier evidence but falls short of the full model (Section~\ref{sec:res_oracle}). & Experiment 19, reserved set \\
+RQ3 & Separate updates show high recovery, including 89.5\% on the HotpotQA follow-up set (Section~\ref{sec:audit}). & Stability, optional transfer \\
+RQ4 & Full iteration helps on long chains. The overall matched result is inconclusive (Sections~\ref{sec:res_matched}, \ref{sec:res_long}--\ref{sec:res_cascade}). & Four-hop graft test, reserved set, optional routing and second reader \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -116,7 +165,7 @@ RQ4 & Full iteration helps on long chains. The overall matched result is inconcl
   \item The structure of a retrieval behaviour: grafting, pair-matched control, functional rank, replication and geometry (RQ1, RQ3).
   \item Sensitivity to earlier evidence and component removal (RQ2, RQ1).
   \item Long chains, answer quality, routing and cost (RQ4).
-  \item The chain adapter: direct low-rank training, routing and transfer.
+  \item The evidence adapter: direct low-rank training, routing and transfer.
   \item Conclusion and limitations.
 \end{enumerate}
 
@@ -134,12 +183,12 @@ Table~\ref{tab:schedule} lists the planned activities by month after the qualifi
 \toprule
 Activity & Months \\
 \midrule
-Reserve confirmation data and test role reversals & 1--2 \\
-W4 geometry and removal, W1 direct training & 1--3 \\
-Four-hop graft test and optional W2 routing & 3--4 \\
-Optional W3 evaluation with a second reader & 4--5 \\
-Optional W5 transfer across datasets and rerankers & 4--7 \\
-Locked-set confirmation of the main claims & 7--8 \\
+Reserve confirmation data and run experiment 19 & 1--2 \\
+Stability, component removal and direct training & 1--3 \\
+Four-hop graft test and optional routing study & 3--4 \\
+Optional evaluation with a second reader & 4--5 \\
+Optional transfer across datasets and rerankers & 4--7 \\
+Confirmation on reserved data of the main claims & 7--8 \\
 Paper submission & 8 \\
 Dissertation writing & 7--11 \\
 Deposit and defence & 12 \\

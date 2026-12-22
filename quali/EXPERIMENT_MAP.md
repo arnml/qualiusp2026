@@ -1,11 +1,13 @@
 # Experiment map for the qualification text
 
+**Names in the text.** Sel-MSMARCO = A0, Sel-HotpotQA = A1, Sel-Question-8k = M1, Sel-Evidence = M1-iter, Sel-Question = M1-ctrl, Sel-Mismatched = `mismatched` (exp19). Protocols, code and checkpoints keep the original codes.
+
 **Purpose:** record which experiments the text uses, and where, so the rest can be revisited later. Follow the links to each report or probe discussion. See the [claim ledger](../experiments/HYPOTHESES.md) for status.
 
 ## Reading paths
 
 - **RQ1, functional recovery** — start with exp12. Exp11 and exp06 provide earlier contrasts with different controls.
-- **RQ2, evidence sensitivity** — exp18 tests predecessor sensitivity. A role-reversal test remains open.
+- **RQ2, evidence sensitivity** — exp18 tests predecessor sensitivity. Exp19 (registered) separates format, name and relation.
 - **RQ3, replication** — exp16 trains separate updates. Cross-model transfer is open.
 - **RQ4, utility** — exp12, exp13, exp15 and exp14 compare deployment choices. Exp02 and exp07–10 explain the original cost problem.
 - **Historical record** — the appendix indexes the original studies and follow-up audit. Directory names remain stable for pinned notebooks and protocols.
@@ -28,6 +30,7 @@
 | [exp16](../experiments/exp16_rank2_replication/README.md) | Rank-2 replication on 2Wiki + HotpotQA | Ch. 5.2 | 2Wiki passed, HotpotQA numerical pass with exclusion discrepancy | rank 2 → 97.1% (2Wiki), 92.1% (HotpotQA); random ≤ 22% |
 | [exp17](../experiments/exp17_hotpot_audit/README.md) | Exclusion audit and new evaluation | Ch. 5.2 | registered test passed | 89.5% [78.8, 100] on 700 new questions, 88.6% on 335 retrospective questions |
 | [exp18](../experiments/exp18_semantic_conditioning/README.md) | Predecessor sensitivity | Ch. 5.1 | C for interaction, exploratory preservation unresolved | +39.9 points [34.2, 45.6] on 491 questions |
+| [exp19](../experiments/exp19_evidence_controls/PROTOCOL.md) | Mismatched-evidence control and role reversal | Ch. 6.2 | registered, not scored | – |
 
 ## Historical studies (appendix only)
 

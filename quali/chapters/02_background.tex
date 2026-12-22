@@ -1,7 +1,7 @@
 \chapter{Background}
 \label{chap:background}
 
-This chapter introduces the concepts used in the rest of the text. Sections~\ref{sec:bg_rag}--\ref{sec:bg_cross} describe what a RAG system pays for, why multi-hop questions are hard for evidence selection and how a cross-encoder selector scores paragraphs; they support RQ1--RQ3. Section~\ref{sec:bg_svd} defines the singular value decomposition and the low-rank approximation used to describe weight changes (RQ4). Sections~\ref{sec:bg_metrics} and~\ref{sec:bg_tests} define the metrics and statistical tests of Chapter~\ref{chap:results}.
+This chapter introduces the concepts used in the rest of the text. Sections~\ref{sec:bg_rag}--\ref{sec:bg_cross} describe what a RAG system pays for, why multi-hop questions are hard for evidence selection and how a cross-encoder selector scores paragraphs; they support RQ2 and RQ4. Section~\ref{sec:bg_svd} defines the singular value decomposition and the low-rank approximation used to describe weight changes (RQ1 and RQ3). Section~\ref{sec:bg_theory} states what known theorems guarantee here and what they leave to experiment. Sections~\ref{sec:bg_metrics} and~\ref{sec:bg_tests} define the metrics and statistical tests of Chapter~\ref{chap:results}.
 
 \section{Parametric and non-parametric knowledge}
 \label{sec:bg_rag}
@@ -13,7 +13,7 @@ Retrieval-augmented models add a \emph{non-parametric} memory. REALM \cite{pmlr-
 \section{Multi-hop question answering}
 \label{sec:bg_multihop}
 
-A question is \emph{multi-hop} when its answer requires combining several pieces of evidence. HotpotQA \cite{yang2018hotpotqa} provides two-hop questions with ten candidate paragraphs each, two of them supporting and eight distractors. MuSiQue \cite{trivedi2022musique} composes two- to four-hop questions from single-hop ones and removes questions that can be answered through shortcuts; each question has about twenty candidate paragraphs. 2WikiMultiHopQA \cite{ho2020twowiki}, built from Wikipedia and Wikidata, has ten candidate paragraphs per question and two to four supporting paragraphs. In the three datasets the supporting paragraphs are annotated, so the quality of a selection can be measured without an LLM.
+A question is \emph{multi-hop} when its answer requires combining several pieces of evidence. HotpotQA \cite{yang2018hotpotqa} provides two-hop questions with ten candidate paragraphs each, two of them supporting and eight distractors. MuSiQue \cite{trivedi2022musique} composes two- to four-hop questions from single-hop ones and filters its questions to reduce the use of shortcuts; each question has about twenty candidate paragraphs. 2WikiMultiHopQA \cite{ho2020twowiki}, built from Wikipedia and Wikidata, has ten candidate paragraphs per question and two to four supporting paragraphs. In the three datasets the supporting paragraphs are annotated, so the quality of a selection can be measured without an LLM.
 
 \section{Cross-encoder selection}
 \label{sec:bg_cross}
@@ -26,7 +26,7 @@ A \emph{bi-encoder} embeds the question and each paragraph separately and compar
 
 \emph{Evidence conditioning} describes the input. A model sees the question and earlier passages when it scores the next candidate. \emph{Chain-following} describes a behaviour. The model uses information in an earlier passage to identify the next supporting passage. A selector that learns to ignore a long prefix could perform well on conditioned inputs without following a chain.
 
-We call the weight difference between the matched fine-tunes the \emph{conditioning update}. A \emph{graft} adds a truncated version of this update to the control after training. A \emph{chain adapter} is the proposed module trained directly for iterative selection. We measure \emph{functional recovery} against the control run iteratively and \emph{utility} against the same control run one-shot. Chapter~\ref{chap:method} defines the rank criterion. Section~\ref{sec:oracle} defines \emph{predecessor sensitivity} as the change in next-passage accuracy when the correct evidence replaces a distractor of equal length. This contrast can reflect word overlap as well as the relation expressed by the passage.
+We call the weight difference between the matched fine-tunes the \emph{conditioning update}. A \emph{graft} adds a truncated version of this update to the control after training. A \emph{evidence adapter} is the proposed module trained directly for iterative selection. We measure \emph{functional recovery} against the control run iteratively and \emph{utility} against the same control run one-shot. Chapter~\ref{chap:method} defines the rank criterion. Section~\ref{sec:oracle} defines \emph{predecessor sensitivity} as the change in next-passage accuracy when the correct evidence replaces a distractor of equal length. This contrast can reflect word overlap as well as the relation expressed by the passage.
 
 \section{Fine-tuning updates and the singular value decomposition}
 \label{sec:bg_svd}
@@ -78,6 +78,21 @@ The initialization cancels algebraically. Matching the training pairs and their 
 
 Adding a truncated change $\Delta_r$ back to a base model is called a \emph{graft} in this work (Section~\ref{sec:method_graft}).
 
+\section{What theory guarantees and what must be measured}
+\label{sec:bg_theory}
+
+Three known results bound the claims of this work. None of them predicts that rank 2 suffices.
+
+\textbf{Truncation.} Theorem~\ref{thm:eckart} makes $\Delta_r$ the closest matrix of rank $r$ to $\Delta$, one matrix at a time. It says nothing about recall, about the joint effect of truncating every matrix, or about a rank-$r$ update found by direct training, which may perform better. Preserving behaviour is therefore an empirical question, and we answer it by measuring recovery.
+
+\textbf{Greedy selection.} Greedy choice is guaranteed to reach a fraction $1-1/e$ of the optimum when the objective is monotone and submodular, that is, when each addition helps less as the set grows \cite{nemhauser1978submodular}. Full-support recall lacks this property. Let $f(S)=1$ if $S$ contains both supports $a$ and $b$, and $0$ otherwise. Then
+\[
+f(\{b\})-f(\emptyset)=0\;<\;1=f(\{a,b\})-f(\{a\}).
+\]
+The second support is worth more after the first. A chain of evidence is exactly the case the guarantee excludes, so a wrong first choice can be costly and the quality of greedy selection has to be tested.
+
+\textbf{Pipeline.} A selector chooses among the candidates it receives. Its full-support recall cannot exceed the fraction of questions whose candidate pool contains all supports. In the benchmarks used here that fraction is one by construction. With an open corpus the retriever would set the ceiling. If the reader sees the candidates $D$ only through the selection $S$, the data-processing inequality \cite{cover2005elements} gives $I(A;S\mid Q)\le I(A;D\mid Q)$ for the answer $A$ and question $Q$. Selection can remove distraction and cost, but it adds no information about the answer. This does not bound answer accuracy by recall, because the reader may already know the answer.
+
 \section{Metrics}
 \label{sec:bg_metrics}
 
@@ -92,4 +107,4 @@ Adding a truncated change $\Delta_r$ back to a base model is called a \emph{graf
 \section{Statistical tests}
 \label{sec:bg_tests}
 
-All comparisons are paired: two systems are evaluated on the same questions. For binary per-question outcomes (for example, whether all supporting paragraphs are in the top five), the exact McNemar test uses only the discordant questions \cite{mcnemar1947}. For differences in means (tokens, F1, recovery), 95\% confidence intervals are obtained with the paired bootstrap over questions \cite{efron1979bootstrap}. These choices follow the recommendations of \citeonline{dror2018hitchhiker}. A non-significant difference is not evidence of equivalence \cite{card2020power}; the later experiments therefore test ``no worse'' claims as non-inferiority with a margin fixed in advance, while the early ones report the interval only. The \emph{minimum detectable effect} of a test is the smallest difference it would detect with 80\% probability at the chosen significance level.
+All comparisons are paired: two systems are evaluated on the same questions. For binary per-question outcomes (for example, whether all supporting paragraphs are in the top five), the exact McNemar test uses only the discordant questions \cite{mcnemar1947}. For differences in recall, tokens and F1 we also report 95\% percentile intervals from the paired bootstrap \cite{efron1979bootstrap}. It draws questions with replacement, keeps the outcomes of all systems on a drawn question together, and recomputes the difference (5,000 draws, or 10,000 in experiment 18). A difference is called positive when the whole interval lies above zero. Recovery is a ratio, so its numerator and denominator are resampled together, and a draw with a nonpositive denominator counts as zero. These intervals describe the choice of questions. They do not cover the variation between training runs, which we report separately where several seeds exist. These choices follow the recommendations of \citeonline{dror2018hitchhiker}. A non-significant difference is not evidence of equivalence \cite{card2020power}; the later experiments therefore test ``no worse'' claims as non-inferiority with a margin fixed in advance, while the early ones report the interval only. The \emph{minimum detectable effect} of a test is the smallest difference it would detect with 80\% probability at the chosen significance level.

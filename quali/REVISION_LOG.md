@@ -117,7 +117,19 @@ Every repeated number matches the results files. The following were fixed:
 
 Preserved the title. Defined conditioning, chain-following, grafts and direct adapters separately. Aligned Chapter 6 with the [scope](../research/ROADMAP.md). Reviewed the registration history, corrected MuSiQue sampling and disclosed the exp05/16 overlap. Exp17 separates retrospective checks from the test on new IDs. See [verification](../verification/README.md).
 
+## 2026-12-22: examiner questions on format, names and relations
+
+- Added the recovery that a selector ignoring earlier passages would reach (88.2%, 102.0%, 94.2%). Recovery is now presented as evidence of compactness only.
+- Added three explanations (format, name, relation), a table of rejecting results, and the contribution that remains if only names matter.
+- Added dataset coverage, reasons for the metrics, evaluation set sizes, three sources of variation, component assumptions, and what theory does and does not guarantee.
+- Disclosed: 76.2% tuning recovery in exp17, the 2WikiMultiHopQA deficit of the graft against one-shot selection, the exp13 seed values, and the two-hop gain at the stricter cutoff.
+- Corrected the mapping of research questions in Chapter 2 and the description of how MuSiQue filters shortcuts.
+- Renamed the selectors by training data. The [map](EXPERIMENT_MAP.md) links them to the code names.
+- Added ten references on shortcuts, relation tests and theory.
+
 ## Open items for the author
+
+- The title still says “Chain-Following as a Low-Rank Skill”, which the text treats as unproven. Decide after experiment 19, with the advisor.
 
 - Optional: give the schedule in calendar months once the exam date is set (the in-text reminder was removed on 2026-11-16).
 - Review the Portuguese resumo.

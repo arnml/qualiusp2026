@@ -6,24 +6,47 @@ We first compare two ways of training the same selector, holding examples and th
 \section{Functional recovery with a pair-matched control}
 \label{sec:res_matched}
 
-Figure~\ref{fig:matched} illustrates the design. With identical training pairs, M1-iter run iteratively exceeded M1-ctrl run one-shot by 0.040 recall@5 on the test set (0.7475 vs 0.7075, CI $[-0.005, 0.085]$, $p=0.11$), so the pre-registered primary hypothesis was not supported. The test had a minimum detectable effect of about 0.07 and therefore cannot exclude a smaller gain; the three seed estimates were all positive ($+0.040$, $+0.028$, $+0.033$; re-trainings evaluated on the same questions, not independent replications). Training on more pairs alone accounted for about 0.025 of the earlier unmatched gain (Section~\ref{sec:res_rank}) (M1-ctrl vs M1, $p=0.013$, descriptive).
+Figure~\ref{fig:matched} illustrates the design. With identical training pairs, Sel-Evidence run iteratively exceeded Sel-Question run one-shot by 0.040 recall@5 on the test set (0.7475 vs 0.7075, CI $[-0.005, 0.085]$, $p=0.11$), so the pre-registered primary hypothesis was not supported. The test had a minimum detectable effect of about 0.07 and therefore cannot exclude a smaller gain; the three seed estimates were all positive ($+0.040$, $+0.028$, $+0.033$; re-trainings evaluated on the same questions, not independent replications). Training on more pairs alone accounted for about 0.025 of the earlier unmatched gain (Section~\ref{sec:res_rank}) (Sel-Question vs Sel-Question-8k, $p=0.013$, descriptive).
 
 \begin{figure}[htbp]
 \centering
 \input{figures/matched_control}
-\caption{Pair-matched control. Both models start from A1 and see the same paragraphs, labels and order; only the query differs. The utility comparison uses each model in its training mode. Recovery uses iterative inference for both. Their weight difference $\Delta$ is the conditioning update analysed by grafting in Sections~\ref{sec:res_matched}--\ref{sec:res_replication}.}
+\caption{Pair-matched control. Both models start from Sel-HotpotQA and see the same paragraphs, labels and order; only the query differs. The utility comparison uses each model in its training mode. Recovery uses iterative inference for both. Their weight difference $\Delta$ is the conditioning update analysed by grafting in Sections~\ref{sec:res_matched}--\ref{sec:res_replication}.}
 \label{fig:matched}
 \end{figure}
 
-The registered secondary test measured recovery for the difference between M1-iter and M1-ctrl. Run iteratively without this change, M1-ctrl reaches only 0.4075 recall@5, against 0.7475 for M1-iter. Recovery is the fraction of this gap that a graft closes. On the tuning set, rank 1 recovered 72.8\% and rank 2 85.1\%, so $r^*_{0.8}=2$. On the test set, the rank-2 graft recovered 86.8\% of the gap (CI $[77.7\%, 95.8\%]$), against 7\% for a random rank-2 change of the same norm (one draw, tuning set).
+The registered secondary test measured recovery for the difference between Sel-Evidence and Sel-Question. Run iteratively without this change, Sel-Question reaches only 0.4075 recall@5, against 0.7475 for Sel-Evidence. Recovery is the fraction of this gap that a graft closes. On the tuning set, rank 1 recovered 72.8\% and rank 2 85.1\%, so $r^*_{0.8}=2$. On the test set, the rank-2 graft recovered 86.8\% of the gap (CI $[77.7\%, 95.8\%]$), against 7\% for a random rank-2 change of the same norm (one draw, tuning set).
 
-The selected rank met the protocol's upper limit of eight and the test interval exceeded its lower-bound criterion of 50\%. The interval includes values below 80\%, the tuning threshold. This establishes sufficiency for substantial recovery. The necessity of the retained components has yet to be tested. Conversely, conditioning slightly reduces one-shot quality: M1-iter run one-shot reached 0.685, against 0.7075 for M1-ctrl (descriptive).
+The selected rank met the protocol's upper limit of eight and the test interval exceeded its lower-bound criterion of 50\%. The interval includes values below 80\%, the tuning threshold. This establishes sufficiency for substantial recovery. The necessity of the retained components has yet to be tested. Conversely, conditioning slightly reduces one-shot quality: Sel-Evidence run one-shot reached 0.685, against 0.7075 for Sel-Question (descriptive).
 \[
   \underbrace{\frac{0.7025-0.4075}{0.7475-0.4075}}_{\text{iterative recovery}}
   \approx 0.868,\qquad
   \underbrace{0.7025-0.7075}_{\text{graft versus one-shot}}=-0.0050.
 \]
-The two comparisons explain how high recovery can coexist with a small deficit against one-shot selection. On the 64 four-hop test questions the graft reached 0.500, between one-shot selection (0.391) and the full M1-iter (0.578) (descriptive).
+The two comparisons explain how high recovery can coexist with a small deficit against one-shot selection. On the 64 four-hop test questions the graft reached 0.500, between one-shot selection (0.391) and the full Sel-Evidence (0.578) (descriptive).
+
+\subsection{What recovery does not show}
+\label{sec:res_ignore}
+
+Consider a selector that ignores the earlier passages completely. Its scores never change between steps, so its iterative ranking equals its one-shot ranking. If it otherwise matched Sel-Question, it would reach the one-shot recall of Sel-Question. Table~\ref{tab:ignore} expresses that level as recovery.
+
+\begin{table}[htbp]
+\centering
+\caption{Recovery of the rank-2 graft and of a hypothetical selector that ignores earlier passages. The second is computed from the one-shot recall of the control.}
+\label{tab:ignore}
+\small
+\begin{tabular}{lrr}
+\toprule
+Dataset & Ignores earlier passages & Rank-2 graft \\
+\midrule
+MuSiQue (400) & 88.2\% & 86.8\% \\
+2WikiMultiHopQA (1,000) & 102.0\% & 97.1\% \\
+HotpotQA follow-up set (700) & 94.2\% & 89.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Most of the gap thus reflects how badly the control handles an input it never saw in training. High recovery establishes that a compact update repairs this. It cannot tell use of evidence from tolerance to the format. Two other results bear on that question: the gain of the full model over one-shot selection on long chains (Section~\ref{sec:res_long}) and the intervention on the earlier passage described next.
 
 \subsection{Which predecessor helps?}
 \label{sec:res_oracle}
@@ -37,7 +60,7 @@ When a question asks for the birthplace of a company's founder, the first passag
 \small
 \begin{tabular}{lrrr}
 \toprule
-Prefix & M1-ctrl & Rank-2 graft & M1-iter \\
+Prefix & Sel-Question & Rank-2 graft & Sel-Evidence \\
 \midrule
 Correct predecessor & 38.5 & 76.6 & 83.5 \\
 Same-question distractor & 38.1 & 36.3 & 37.3 \\
@@ -50,18 +73,26 @@ Sensitivity $S_m$ & $0.4\,[-4.7,5.5]$ & $40.3\,[35.4,45.2]$ & $46.2\,[41.3,51.1]
 \end{tabular}
 \end{table}
 
-The graft ranked the target first on 376 questions with the correct predecessor and 178 with the same-question distractor. Of the discordant pairs, 214 favoured the correct passage and 16 favoured the distractor. The corresponding counts for M1-ctrl were 86 and 84. The graft therefore increased predecessor sensitivity by \textbf{39.9 percentage points} (95\% CI $[34.2,45.6]$). Both registered lower bounds were positive.
+The graft ranked the target first on 376 questions with the correct predecessor and 178 with the same-question distractor. Of the discordant pairs, 214 favoured the correct passage and 16 favoured the distractor. The corresponding counts for Sel-Question were 86 and 84. The graft therefore increased predecessor sensitivity by \textbf{39.9 percentage points} (95\% CI $[34.2,45.6]$). Both registered lower bounds were positive.
 
-The graft was less sensitive than M1-iter. The difference was $-5.9$ points (95\% CI $[-9.4,-2.4]$). The interval excludes zero but spans the exploratory margin of $-3$ points. We therefore cannot establish preservation within that margin.
+The graft was less sensitive than Sel-Evidence. The difference was $-5.9$ points (95\% CI $[-9.4,-2.4]$). The interval excludes zero but spans the exploratory margin of $-3$ points. We therefore cannot establish preservation within that margin.
 
-\textbf{How much did the correct passage help?} Relative to an empty prefix, the graft gained 8.6 points with the correct passage ($[3.9,13.2]$) and lost 31.8 points with the same-question distractor. Thus most of the 40.3-point contrast came from interference. Shuffling the predecessor reduced accuracy by only 4.1 points ($[1.0,7.1]$). The first answer occurred in the target passage on 455 of 491 questions. Matching a name could therefore explain much of the effect. Even the advantage of intact text could reflect preservation of multiword names. Section~\ref{sec:semantic_test} proposes a test that holds the names fixed.
+\textbf{How much did the correct passage help?} Relative to an empty prefix, the graft gained 8.6 points with the correct passage ($[3.9,13.2]$) and lost 31.8 points with the same-question distractor. Thus most of the 40.3-point contrast came from interference. Shuffling the predecessor reduced accuracy by only 4.1 points ($[1.0,7.1]$). The first answer occurred in the target passage on 455 of 491 questions. Matching a name could therefore explain much of the effect. Even the advantage of intact text could reflect preservation of multiword names. Section~\ref{sec:semantic_test} describes a test that holds the names fixed.
 
-Without a supplied predecessor, two greedy selections from all 20 passages recovered both supports on 177 questions for M1-ctrl, 363 for the graft and 392 for M1-iter. All three models used iterative inference. This secondary comparison leaves the advantage over one-shot selection open.
+\textbf{Format, name or relation?} An exploratory analysis of the saved outcomes compares the three explanations.
+\begin{itemize}
+  \item \emph{Format alone does not explain the result.} Tolerance to any prefix would raise accuracy with the distractor too, but there the graft (36.3\%) is no better than the control (38.1\%). With the correct passage the graft also exceeds the control given no prefix, the input that control was trained on, by 5.9 points ($[1.0,10.8]$).
+  \item \emph{The name may explain it.} A rule that is given the first answer, prefers candidates whose title or text contains it and breaks ties by word overlap with the question reaches 77.2\%, against 76.6\% for the graft.
+  \item \emph{The name is not always enough.} On the 135 questions where the name occurs in the target and in another candidate, the rule falls to 40.7\% and the graft reaches 63.0\%. The graft scores 60.0\% there without any prefix, however, so its advantage may come from the question alone. Its gain from the correct passage is 3.0 points ($[-6.7,12.6]$), against 11.2 ($[5.6,17.2]$) on the 320 questions where the name singles out the target.
+\end{itemize}
+The graft uses the content of the earlier passage. These data do not show that it uses more than the name.
+
+Without a supplied predecessor, two greedy selections from all 20 passages recovered both supports on 177 questions for Sel-Question, 363 for the graft and 392 for Sel-Evidence. All three models used iterative inference. This secondary comparison leaves the advantage over one-shot selection open.
 
 \section{Replication across datasets}
 \label{sec:res_replication}
 
-The results above were obtained on MuSiQue only. A pre-registered replication repeated the rank analysis of the matched control on 2WikiMultiHopQA and HotpotQA. For each dataset, an iterative model and a pair-matched one-shot model were trained from A1 on 1,000 training questions, and their difference $\Delta$ was grafted at the fixed rank 2 onto the one-shot model, which was then run iteratively. With ten paragraphs per question, recall@5 is close to its ceiling, so the primary metric was recall@($|\text{gold}|+1$), which allows one paragraph of slack. The decision rule, fixed in advance, required on each dataset a test recovery of at least 80\% with the lower confidence bound above 50\%, and random and seed-noise controls below half of the rank-2 recovery on the tuning set. Replication required both datasets to pass.
+The results above were obtained on MuSiQue only. A pre-registered replication repeated the rank analysis of the matched control on 2WikiMultiHopQA and HotpotQA. For each dataset, an iterative model and a pair-matched one-shot model were trained from Sel-HotpotQA on 1,000 training questions, and their difference $\Delta$ was grafted at the fixed rank 2 onto the one-shot model, which was then run iteratively. With ten paragraphs per question, recall@5 is close to its ceiling, so the primary metric was recall@($|\text{gold}|+1$), which allows one paragraph of slack. The decision rule, fixed in advance, required on each dataset a test recovery of at least 80\% with the lower confidence bound above 50\%, and random and seed-noise controls below half of the rank-2 recovery on the tuning set. Replication required both datasets to pass.
 
 \begin{table}[htbp]
 \centering
@@ -81,7 +112,7 @@ HotpotQA & 0.839 & 0.940 & 84.4\% & 92.1\% $[81.6, 102.8]$ & 22\% & $-3$\% \\
 \end{tabular}
 \end{table}
 
-Both datasets in the original replication met the numerical criteria (Table~\ref{tab:replication}). Recovery at the common cutoff of five was 97\% on 2WikiMultiHopQA and 98\% on HotpotQA. Rank 1 reached the tuning threshold on both datasets. Its held-out estimates of 91\% and 84\% are descriptive. The full iterative model showed no significant improvement over one-shot selection on either dataset ($-0.011$ and $-0.004$, respectively).
+Both datasets in the original replication met the numerical criteria (Table~\ref{tab:replication}). Recovery at the common cutoff of five was 97\% on 2WikiMultiHopQA and 98\% on HotpotQA. Rank 1 reached the tuning threshold on both datasets. Its held-out estimates of 91\% and 84\% are descriptive. The full iterative model showed no significant improvement over one-shot selection on either dataset ($-0.011$ and $-0.004$, respectively). On 2WikiMultiHopQA the graft was worse than one-shot selection (0.916 vs 0.943, difference $-0.027$, 95\% CI $[-0.048,-0.006]$, exploratory).
 
 \subsection{HotpotQA exclusion audit}
 \label{sec:audit}
@@ -90,37 +121,37 @@ An identifier audit found that 202 of 300 tuning questions and 665 of 1,000 test
 
 Among the 335 test questions outside the pool, the iterative control, graft and full model recovered all support on 278, 309 and 313 questions. The graft thus closed 31 of the 35 net additional successes, or 88.6\% (paired bootstrap 95\% CI $[66.7,113.2]$). Recovery on the 665 overlapping questions was 93.9\%. The subsets may differ in difficulty. Their comparison cannot identify the effect of prior exposure.
 
-\textbf{Pre-registered follow-up.} On the 150 new tuning questions, the full model exceeded the iterative control by 14 percentage points, above the required five. The graft recovered 76.2\% of that gap. Both controls fell below half that value (random 9.5\%, seed noise 4.8\%).
+\textbf{Pre-registered follow-up.} On the 150 tuning questions of the follow-up set, the full model exceeded the iterative control by 14 percentage points, above the required five. The graft recovered 76.2\% of that gap, below the 80\% we use to define functional rank on tuning data. The registered decision used the test set only. Both controls fell below half that value (random 9.5\%, seed noise 4.8\%).
 
-On the 700 new test questions, the iterative control, graft and full model recovered all support on 577, 654 and 663 questions, respectively. The full-model gap was 12.3 percentage points (95\% CI $[9.7,15.0]$). The graft gained 11.0 points, closing $77/86$ of the gap, or \textbf{89.5\%} (95\% CI $[78.8,100]$). The lower bound on the gap was positive and recovery met both pre-specified thresholds. All 5,000 paired bootstrap samples had positive denominators.
+On its 700 test questions, the iterative control, graft and full model recovered all support on 577, 654 and 663 questions, respectively. The full-model gap was 12.3 percentage points (95\% CI $[9.7,15.0]$). The graft gained 11.0 points, closing $77/86$ of the gap, or \textbf{89.5\%} (95\% CI $[78.8,100]$). The lower bound on the gap was positive and recovery met both pre-specified thresholds. All 5,000 paired bootstrap samples had positive denominators.
 
 The one-shot control recovered all support on 658 questions, four more than the graft. The evidence supports recovery under iterative inference. It gives no reason to prefer the graft to one-shot selection on this task. Because we refitted the models as well as changing the questions, the difference from the original estimate cannot be attributed to the exclusions.
 
 \section{Earlier comparison with unmatched data}
 \label{sec:res_rank}
 
-The weight change $\Delta = \text{M1-iter} - \text{M1}$ was grafted onto M1 at ranks 1 to 16 (Equation~\ref{eq:recovery}), and the grafted model was run iteratively. Because M1 and M1-iter are the models of Section~\ref{sec:res_bottleneck}, this $\Delta$ still includes the effect of the additional training data. On the tuning set (\texttt{dev300}), M1 run iteratively reached recall@5 of 0.45, against 0.74 for M1-iter. Recovery was 74\% at rank 1, 95\% at rank 2 and 97\% at ranks 4 and 8, so $r^*_{0.8}=2$; ranks 2 to 8 differ by about two questions, which indicates a plateau from rank 2 rather than a strict ordering. A random rank-4 change of the same norm (one draw, tuning set) recovered 9\%. On the test set, the rank-2 graft recovered 84.7\% of the gain (CI $[73.6\%, 96.2\%]$) and remained below the full model (14 vs 31 discordant questions, $p=0.016$).
+The weight change $\Delta = \text{Sel-Evidence} - \text{Sel-Question-8k}$ was grafted onto Sel-Question-8k at ranks 1 to 16 (Equation~\ref{eq:recovery}), and the grafted model was run iteratively. Because Sel-Question-8k and Sel-Evidence are the models of Section~\ref{sec:res_bottleneck}, this $\Delta$ still includes the effect of the additional training data. On the MuSiQue tuning set (300 questions), Sel-Question-8k run iteratively reached recall@5 of 0.45, against 0.74 for Sel-Evidence. Recovery was 74\% at rank 1, 95\% at rank 2 and 97\% at ranks 4 and 8, so $r^*_{0.8}=2$; ranks 2 to 8 differ by about two questions, which indicates a plateau from rank 2 rather than a strict ordering. A random rank-4 change of the same norm (one draw, tuning set) recovered 9\%. On the test set, the rank-2 graft recovered 84.7\% of the gain (CI $[73.6\%, 96.2\%]$) and remained below the full model (14 vs 31 discordant questions, $p=0.016$).
 
-\textbf{Where the change is located.} The rank-2 graft changes every two-dimensional weight matrix of the model: the four attention matrices and the two feed-forward matrices of each of the six layers, and the embedding matrices (Figure~\ref{fig:architecture}). To locate the effect, the full change of a single layer was added at a time (tuning set). Layers 3 and 4 contributed most (43\% and 40\%), layers 0--2 about 30\% each and layer 5 8\%. These single-layer recoveries add up to about 180\%, so the layers' contributions overlap and the effect is spread across the network rather than confined to one layer. This profile is flatter than for the change learned on HotpotQA ($\text{A1}-\text{A0}$), where the middle layers dominated and a rank-4 graft recovered 80\% of the token saving at recall 0.90. Attention and feed-forward matrices were not grafted separately, so their relative contributions are not yet known (follow-up W4). The layer analysis refers to the iteration update; the layer profile of the conditioning update has not yet been measured.
+\textbf{Where the change is located.} The rank-2 graft changes every two-dimensional weight matrix of the model: the four attention matrices and the two feed-forward matrices of each of the six layers, and the embedding matrices (Figure~\ref{fig:architecture}). To locate the effect, the full change of a single layer was added at a time (tuning set). Layers 3 and 4 contributed most (43\% and 40\%), layers 0--2 about 30\% each and layer 5 8\%. These single-layer recoveries add up to about 180\%, so the layers' contributions overlap and the effect is spread across the network rather than confined to one layer. This profile is flatter than for the change learned on HotpotQA ($\text{Sel-HotpotQA}-\text{Sel-MSMARCO}$), where the middle layers dominated and a rank-4 graft recovered 80\% of the token saving at recall 0.90. Attention and feed-forward matrices were not grafted separately, so their relative contributions are not yet known (the stability study of Chapter~\ref{chap:plan}). The layer analysis refers to the unmatched update; the layer profile of the conditioning update has not yet been measured.
 
 \begin{figure}[htbp]
 \centering
 \resizebox{\textwidth}{!}{\input{figures/architecture}}
-\caption{The MiniLM-L6 cross-encoder (hidden size 384) and the parameters changed by a rank-2 graft. In every layer, the four self-attention matrices and the two feed-forward matrices receive the rank-2 truncation of their change; the embedding matrices (not drawn) are treated in the same way, and biases and layer-normalization parameters receive their full change. Percentages: recovery when only the full change of that layer is added (iteration update $\text{M1-iter}-\text{M1}$, MuSiQue tuning set); shaded layers contribute most.}
+\caption{The MiniLM-L6 cross-encoder (hidden size 384) and the parameters changed by a rank-2 graft. In every layer, the four self-attention matrices and the two feed-forward matrices receive the rank-2 truncation of their change; the embedding matrices (not drawn) are treated in the same way, and biases and layer-normalization parameters receive their full change. Percentages: recovery when only the full change of that layer is added (unmatched update $\text{Sel-Evidence}-\text{Sel-Question-8k}$, MuSiQue tuning set); shaded layers contribute most.}
 \label{fig:architecture}
 \end{figure}
 
 \section{Long evidence chains}
 \label{sec:res_long}
 
-An exploratory reading of the matched control suggested that the gain of iterative selection was concentrated on four-hop questions. This was tested on 566 unused four-hop questions (166 development and 400 training questions). M1-iter (iterative) exceeded M1-ctrl (one-shot) by 0.055 recall@5 (0.500 vs 0.445, CI $[0.007, 0.102]$, $p=0.035$), and the pre-registered hypothesis was supported.
+An exploratory reading of the matched control suggested that the gain of iterative selection was concentrated on four-hop questions. This was tested on 566 unused four-hop questions (166 development and 400 training questions). Sel-Evidence (iterative) exceeded Sel-Question (one-shot) by 0.055 recall@5 (0.500 vs 0.445, CI $[0.007, 0.102]$, $p=0.035$), and the pre-registered hypothesis was supported.
 
-The effect was positive in both sources but heterogeneous: $+0.139$ on the development questions ($p=0.006$) and $+0.020$ on the training questions (not significant). It was positive for all three seeds. On all 1,017 reserved development questions (exploratory), the gain was close to zero on two-hop questions, $+0.078$ on three-hop questions ($p=0.010$) and $+0.139$ on four-hop questions ($p=0.006$).
+The effect was positive in both sources but heterogeneous: $+0.139$ on the development questions ($p=0.006$) and $+0.020$ on the training questions (not significant). The three training seeds gave $+0.055$, $+0.044$ and $+0.016$. All are positive, but the registered decision used the first, which is also the largest. On all 1,017 reserved development questions (exploratory), the gain was close to zero on two-hop questions, $+0.078$ on three-hop questions ($p=0.010$) and $+0.139$ on four-hop questions ($p=0.006$). The absence of a two-hop gain depends on the cutoff. At recall@$(|\text{gold}|+1)$ the two-hop difference is $+0.066$ (95\% CI $[0.026,0.106]$, exploratory). Iteration moves the second support higher in the list, which a budget of five passages hides.
 
 \section{Answer quality}
 \label{sec:res_f1}
 
-A pre-registered test asked whether the recall gain reaches the reader's answers. \texttt{gpt-5.4-mini} answered the 1,017 reserved development questions from the top-5 sets of M1-ctrl and M1-iter, with the paragraphs in a fixed order so that only the selected set differs (Table~\ref{tab:f1}). On questions with three or more hops (the pre-registered primary subgroup, $n=488$, averaged over two reader draws), M1-iter's evidence improved answer F1 by 0.076 (CI $[0.041, 0.112]$). Over all questions the difference was $+0.038$ (CI $[0.011, 0.064]$), and on two-hop questions it was non-inferior (exploratory). Both five-paragraph contexts gave higher F1 than sending all paragraphs, with 69\% fewer input tokens. The subgroup was chosen from the recall results on the same questions, as declared in the protocol.
+A pre-registered test asked whether the recall gain reaches the reader's answers. \texttt{gpt-5.4-mini} answered the 1,017 reserved development questions from the top-5 sets of Sel-Question and Sel-Evidence, with the paragraphs in a fixed order so that only the selected set differs (Table~\ref{tab:f1}). On questions with three or more hops (the pre-registered primary subgroup, $n=488$, averaged over two reader draws), Sel-Evidence's evidence improved answer F1 by 0.076 (CI $[0.041, 0.112]$). Over all questions the difference was $+0.038$ (CI $[0.011, 0.064]$), and on two-hop questions it was non-inferior (exploratory). Both five-paragraph contexts gave higher F1 than sending all paragraphs, with 69\% fewer input tokens. The subgroup was chosen from the recall results on the same questions, as declared in the protocol.
 
 \begin{table}[htbp]
 \centering
@@ -132,8 +163,8 @@ A pre-registered test asked whether the recall gain reaches the reader's answers
 Context & F1 & EM & Tokens & F1 (3-hop only) & F1 (4-hop only) \\
 \midrule
 All paragraphs ($\approx$20) & 0.506 & 0.394 & 2,525 & 0.518 & 0.502 \\
-M1-ctrl top 5 (one-shot) & 0.538 & 0.438 & 793 & 0.566 & 0.465 \\
-M1-iter top 5 (iterative) & 0.576 & 0.475 & 783 & 0.625 & 0.540 \\
+Sel-Question top 5 (one-shot) & 0.538 & 0.438 & 793 & 0.566 & 0.465 \\
+Sel-Evidence top 5 (iterative) & 0.576 & 0.475 & 783 & 0.625 & 0.540 \\
 Gold paragraphs & 0.716 & 0.603 & 463 & 0.736 & 0.661 \\
 \bottomrule
 \end{tabular}
@@ -175,7 +206,7 @@ The router predicted the benefit of iteration with low accuracy (AUC 0.60), wher
 \section{Token reduction with a fine-tuned selector (HotpotQA)}
 \label{sec:res_selector}
 
-A1, the fine-tuned 22.7M-parameter cross-encoder, was compared with sending all ten paragraphs ($k=10$) on the 400 HotpotQA test questions. Selection rules were tuned on the development set, and the reader was \texttt{gpt-5.4-mini} with the prompt of \citeonline{lavado2027noisegate}. All A1 rules used 68--77\% fewer prompt tokens, with F1 differences whose 95\% confidence intervals included zero (Table~\ref{tab:hotpot}). No non-inferiority margin was registered for this comparison, so it does not establish equivalence. Giving the reader only the gold paragraphs raised F1 by 0.040 over $k=10$ (CI $[0.017, 0.064]$), which is consistent with irrelevant context reducing answer quality.
+Sel-HotpotQA, the fine-tuned 22.7M-parameter cross-encoder, was compared with sending all ten paragraphs ($k=10$) on the 400 HotpotQA test questions. Selection rules were tuned on the development set, and the reader was \texttt{gpt-5.4-mini} with the prompt of \citeonline{lavado2027noisegate}. All Sel-HotpotQA rules used 68--77\% fewer prompt tokens, with F1 differences whose 95\% confidence intervals included zero (Table~\ref{tab:hotpot}). No non-inferiority margin was registered for this comparison, so it does not establish equivalence. Giving the reader only the gold paragraphs raised F1 by 0.040 over $k=10$ (CI $[0.017, 0.064]$), which is consistent with irrelevant context reducing answer quality.
 
 \begin{table}[htbp]
 \centering
@@ -187,9 +218,9 @@ A1, the fine-tuned 22.7M-parameter cross-encoder, was compared with sending all 
 Context & F1 & EM & Tokens & $\Delta$F1 [95\% CI] \\
 \midrule
 All 10 paragraphs ($k=10$) & 0.782 & 0.620 & 1,448 & --- \\
-A1, threshold for recall 0.95 & 0.796 & 0.630 & 467 ($-68\%$) & $+0.014$ $[-0.013, +0.043]$ \\
-A1, threshold for recall 0.90 & 0.778 & 0.623 & 397 ($-73\%$) & $-0.004$ $[-0.033, +0.026]$ \\
-A1, top-2 & 0.780 & 0.628 & 330 ($-77\%$) & $-0.001$ $[-0.033, +0.030]$ \\
+Sel-HotpotQA, threshold for recall 0.95 & 0.796 & 0.630 & 467 ($-68\%$) & $+0.014$ $[-0.013, +0.043]$ \\
+Sel-HotpotQA, threshold for recall 0.90 & 0.778 & 0.623 & 397 ($-73\%$) & $-0.004$ $[-0.033, +0.026]$ \\
+Sel-HotpotQA, top-2 & 0.780 & 0.628 & 330 ($-77\%$) & $-0.001$ $[-0.033, +0.030]$ \\
 Gold paragraphs & 0.822 & 0.670 & 329 & $+0.040$ $[+0.017, +0.064]$ \\
 \bottomrule
 \end{tabular}
@@ -198,21 +229,21 @@ Gold paragraphs & 0.822 & 0.670 & 329 & $+0.040$ $[+0.017, +0.064]$ \\
 \section{Adaptive stopping}
 \label{sec:res_adaptive}
 
-On HotpotQA, a learned stopping rule that chooses between two and four paragraphs per question changed prompt tokens by $-57$ and $-71$ per question relative to A1's threshold rule at recall targets 0.90 and 0.95 (CIs $[-71, -44]$ and $[-91, -53]$), with recall differences that were not significant.
+On HotpotQA, a learned stopping rule that chooses between two and four paragraphs per question changed prompt tokens by $-57$ and $-71$ per question relative to Sel-HotpotQA's threshold rule at recall targets 0.90 and 0.95 (CIs $[-71, -44]$ and $[-91, -53]$), with recall differences that were not significant.
 
-On MuSiQue, adaptive stopping applied to the iterative selector used fewer tokens than the pre-registered fixed-$k$ policy (sending the same number $k$ of paragraphs for every question) at recall 0.95 ($-244$ tokens, CI $[-296, -192]$), but not at 0.90 ($-43$, CI $[-95, +9]$). The pre-registered secondary hypothesis, that the iterative selector's scores are a better stopping signal than one-shot scores, was not supported. Descriptively, adaptive stopping on the one-shot selector fine-tuned on MuSiQue (M1) reached recall 0.95 with 1,554 tokens and 20 passes per question, against 2,535 tokens for sending all paragraphs.
+On MuSiQue, adaptive stopping applied to the iterative selector used fewer tokens than the pre-registered fixed-$k$ policy (sending the same number $k$ of paragraphs for every question) at recall 0.95 ($-244$ tokens, CI $[-296, -192]$), but not at 0.90 ($-43$, CI $[-95, +9]$). The pre-registered secondary hypothesis, that the iterative selector's scores are a better stopping signal than one-shot scores, was not supported. Descriptively, adaptive stopping on the one-shot selector fine-tuned on MuSiQue (Sel-Question-8k) reached recall 0.95 with 1,554 tokens and 20 passes per question, against 2,535 tokens for sending all paragraphs.
 
 Adaptive-$k$ \cite{taguchi2025adaptivek}, applied to the same cross-encoder scores with its default buffer of five paragraphs, used the same number of tokens as the learned rule but reached a lower recall (0.815 vs 0.868; exploratory, test set). Without the buffer it stopped after 3.7 paragraphs on average, with recall 0.50. This is consistent with its behaviour on cosine-similarity scores in \citeonline{lavado2027noisegate}.
 
 \section{Limits of stopping on MuSiQue}
 \label{sec:res_bottleneck}
 
-With A1 (trained on HotpotQA), the top ten paragraphs contained all supporting paragraphs for only 68\% of MuSiQue questions, so no stopping rule limited to $k\le10$ could reach the planned recall targets, and the pre-registered comparison was declared not testable. Later experiments suggest that ranking quality is the main limiting factor on this dataset. Fine-tuning A1 on 1,000 MuSiQue questions (M1) raised recall@5 from 0.355 to 0.682 and reduced the tokens needed for recall 0.90 from 1,957 to 1,533. The iterative model M1-iter, trained on more pairs than M1, reached 0.750 (McNemar $p=0.0067$ against M1), with the largest gain on four-hop questions (0.58 vs 0.36). Because the two models were trained on different numbers of examples, this comparison is confounded; Section~\ref{sec:res_matched} removes the confound.
+With Sel-HotpotQA (trained on HotpotQA), the top ten paragraphs contained all supporting paragraphs for only 68\% of MuSiQue questions, so no stopping rule limited to $k\le10$ could reach the planned recall targets, and the pre-registered comparison was declared not testable. Later experiments suggest that ranking quality is the main limiting factor on this dataset. Fine-tuning Sel-HotpotQA on 1,000 MuSiQue questions (Sel-Question-8k) raised recall@5 from 0.355 to 0.682 and reduced the tokens needed for recall 0.90 from 1,957 to 1,533. The iterative model Sel-Evidence, trained on more pairs than Sel-Question-8k, reached 0.750 (McNemar $p=0.0067$ against Sel-Question-8k), with the largest gain on four-hop questions (0.58 vs 0.36). Because the two models were trained on different numbers of examples, this comparison is confounded; Section~\ref{sec:res_matched} removes the confound.
 
 \section{Summary}
 \label{sec:res_summary}
 
-Table~\ref{tab:claims} separates the findings by question. Matrix-wise truncation recovered most of the iterative gap across three datasets. Only MuSiQue provided evidence of a benefit on long chains, measured with the full iterative model. The graft distinguished correct predecessors from distractors on two-hop questions (RQ2). Whether it follows the requested relation or preserves the long-chain benefit remains open.
+Table~\ref{tab:claims} separates the findings by question. Matrix-wise truncation recovered most of the iterative gap across three datasets. Only MuSiQue provided evidence of a benefit on long chains, measured with the full iterative model. The graft distinguished correct predecessors from distractors on two-hop questions (RQ2). Matching names could account for this. Whether the graft follows the requested relation or preserves the long-chain benefit remains open.
 
 \begin{table}[htbp]
 \centering
@@ -232,7 +263,7 @@ Answer F1 improves on questions with $\ge$3 hops & RQ4 & C ($+0.076$; subgroup c
 A benefit router improves on one-shot selection in a cascade & RQ4 & C ($+0.027$, 41 of 74 passes) & \ref{sec:res_cascade} \\
 Iterative selection outperforms one-shot at matched training data & RQ4 & N ($+0.040$, $p=0.11$) & \ref{sec:res_matched} \\
 A hop-count router gives a useful cascade & RQ4 & N & \ref{sec:res_cascade} \\
-Recall gain on three-hop questions, none on two-hop & RQ4 & E & \ref{sec:res_long} \\
+Recall@5 gain on three-hop questions; two-hop gain only at the stricter cutoff & RQ4 & E & \ref{sec:res_long} \\
 Answer F1 on two-hop questions is non-inferior & RQ4 & E & \ref{sec:res_f1} \\
 Ranking quality, not stopping, limits cost on MuSiQue & RQ4 & E (planned test not testable) & \ref{sec:res_bottleneck} \\
 Small selector: 68--77\% fewer tokens, F1 differences not significant (HotpotQA) & RQ4 & E (not pre-registered) & \ref{sec:res_selector} \\
