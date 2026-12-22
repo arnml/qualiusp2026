@@ -1,0 +1,43 @@
+## Adversarial pre-run review
+
+The null is plausible: training gives each positive passage a direct label, so the selector can benefit from query formatting or entity overlap without learning which person holds the question’s role. The constructed role test is a useful challenge, but its positive result would support only a narrow capability claim.
+
+### Findings
+
+- **P1’s two decision conditions can conflict.** A 97.5% interval can have a lower bound above zero and an upper bound below the 5-point utility threshold, with all three seed estimates positive. The code then reports “supported” because that branch comes first, while the protocol also says such an effect is “rejected.” Define a precedence and wording before seeing results. [PROTOCOL.md: P1](C:/code/qualiusp2026/experiments/exp19_evidence_controls/PROTOCOL.md), [analyze.py:38–44](C:/code/qualiusp2026/experiments/exp19_evidence_controls/analyze.py)
+
+- **The P1 bootstrap treats the three seeds as fixed.** It bootstraps groups after averaging seed differences, so its interval represents variation across these test groups conditional on these fits. The protocol acknowledges that three seeds do not estimate seed variance, but P1’s decision also requires all seed estimates positive. Present the interval as conditional on the fitted seeds, and keep the direction check as a separate robustness condition. [analyze.py:25–30, 38–44](C:/code/qualiusp2026/experiments/exp19_evidence_controls/analyze.py)
+
+- **“Matched” prefixes match the marginal prefix set per step, not each receiver’s training input distribution in all respects.** The assignment minimizes token-length difference and forbids donor passages in the receiver’s pool or mentions of remaining-support titles; it does not match donor passages on other lexical overlap, named entities, topicality, or semantic relevance to the question. A positive P1 can still reflect those differences. [pair_prefixes.py:3–5, 35–46](C:/code/qualiusp2026/experiments/exp19_evidence_controls/pair_prefixes.py)
+
+- **The donor constraint is only as strong as title-string matching.** `any(z in text[o] for z in titles)` checks whether a remaining support title is a substring in donor text. It does not detect aliases, paraphrases, or other references to the support. The implementation also does not explicitly assert that the donor prefix itself contains no receiver support passage by normalized identity beyond exact paragraph-string intersection. [pair_prefixes.py:32–43](C:/code/qualiusp2026/experiments/exp19_evidence_controls/pair_prefixes.py)
+
+- **P2’s “single-name” gate may be overly permissive.** The gate averages the two single-person cases over all draws, cue variants, and seeds. Strong performance on one cue or one person could mask failure on the other; then P2 remains “interpretable” despite a material weakness in the readability check. Report the gate split by cue and candidate, or require both strata to clear the threshold. [roles.py:60–64](C:/code/qualiusp2026/experiments/exp19_evidence_controls/roles.py), [analyze.py:65–72](C:/code/qualiusp2026/experiments/exp19_evidence_controls/analyze.py)
+
+- **P2 inference assumes 24 family means are independent and representative.** Each family mean pools 20 name draws, two question wordings, and three fitted seeds; those are not independent replications. The t interval is reasonable only for generalization across the 24 chosen relation families. The families are hand-authored and likely share construction patterns, so the stated generalization scope should remain narrow. [roles.py:13–39, 46–65](C:/code/qualiusp2026/experiments/exp19_evidence_controls/roles.py), [analyze.py:57–63](C:/code/qualiusp2026/experiments/exp19_evidence_controls/analyze.py)
+
+- **A positive P2 does not establish general chain-following.** It demonstrates role selection on short, templated, single-sentence relations with invented names and two candidate biographies. It leaves open reliance on learned verb associations, positional cues in the prefix, or template familiarity; it says little about multi-hop evidence, noisy text, aliases, or natural biographies. [roles.py:13–39](C:/code/qualiusp2026/experiments/exp19_evidence_controls/roles.py), [PROTOCOL.md: Precision and limits](C:/code/qualiusp2026/experiments/exp19_evidence_controls/PROTOCOL.md)
+
+- **Some role cues are semantically uneven or underspecified.** “The manager of the players” for a coached football club, “the filmmaker behind” a directed film, “the skipper of” a yacht, and “the keeper of” a lighthouse are not equally direct paraphrases of the corresponding template verbs. This could make cue effects hard to interpret as relational ability rather than wording familiarity. [roles.py:17, 21, 24, 35](C:/code/qualiusp2026/experiments/exp19_evidence_controls/roles.py)
+
+- **The test rules out simple word-only and fixed first/last-name preferences, but not every non-relational shortcut.** A scorer can exploit sentence order together with a learned preference for which relation appears first, or exploit the repeated relation-family templates. Since asked-role sentence position is crossed, a simple position-only rule should average to chance; interactions with cue wording or family-specific priors remain possible. [roles.py:3–5, 56–64](C:/code/qualiusp2026/experiments/exp19_evidence_controls/roles.py), [analyze.py:73–80](C:/code/qualiusp2026/experiments/exp19_evidence_controls/analyze.py)
+
+- **P1’s implementation preserves exp12 pair order and labels, but that does not ensure equal optimization exposure by semantic category.** The mismatch changes query text while retaining the correct passage and label sequence, as intended. However, a training signal from unrelated donor passages can create conflicting or misleading query–passage associations; differences from the evidence model could be due to that added noise rather than evidence-specific learning. [fit.py:20–35](C:/code/qualiusp2026/experiments/exp19_evidence_controls/fit.py), [train.py:30–43](C:/code/qualiusp2026/experiments/exp12_matched_control/train.py)
+
+### Changes before running
+
+1. **MUST — Resolve overlapping P1 outcomes.** Specify whether “positive but below 5 points” is supported, rejected as not useful, or reported as both evidence of a nonzero effect and rejection of the practical-effect claim. Make the code and protocol agree. [PROTOCOL.md: P1](C:/code/qualiusp2026/experiments/exp19_evidence_controls/PROTOCOL.md), [analyze.py:43](C:/code/qualiusp2026/experiments/exp19_evidence_controls/analyze.py)
+
+2. **MUST — Narrow the P1 interpretation.** Call this a donor-mismatch comparison, and state that it controls the marginal prefix distribution and length approximately but not semantic or lexical relevance. Avoid attributing a positive difference solely to “content beyond format.” [PROTOCOL.md: Selectors](C:/code/qualiusp2026/experiments/exp19_evidence_controls/PROTOCOL.md), [pair_prefixes.py:35–46](C:/code/qualiusp2026/experiments/exp19_evidence_controls/pair_prefixes.py)
+
+3. **MUST — Strengthen and document the donor audit.** Before fitting, add checks for exact identity and normalized title/alias overlap where available, and report the remaining-support overlap audit. If aliases cannot be checked, record that limitation explicitly. [pair_prefixes.py:32–43](C:/code/qualiusp2026/experiments/exp19_evidence_controls/pair_prefixes.py)
+
+4. **MUST — Make the P2 gate stratified.** Report single-person accuracy by wording and candidate; define whether any stratum below 80% makes the role result uninterpretable. [analyze.py:65–72](C:/code/qualiusp2026/experiments/exp19_evidence_controls/analyze.py)
+
+5. **MUST — Limit the P2 claim to these constructed families.** State that a positive outcome shows role-sensitive scoring on this templated set, not general evidence-chain following. [PROTOCOL.md: Consequences fixed now / Precision and limits](C:/code/qualiusp2026/experiments/exp19_evidence_controls/PROTOCOL.md)
+
+6. **OPTIONAL — Revise or flag the weaker paraphrases.** Pre-register a rationale for each paraphrase, or remove/rewrite the least direct ones before scoring; do not select or drop families based on results. [roles.py:13–39](C:/code/qualiusp2026/experiments/exp19_evidence_controls/roles.py)
+
+7. **OPTIONAL — Add a clearly labeled sensitivity analysis for cue and sentence-order interactions.** The existing breakdowns help, but state in advance that these are descriptive and not additional confirmatory tests. [analyze.py:73–80](C:/code/qualiusp2026/experiments/exp19_evidence_controls/analyze.py)
+
+I did not run experiment code or read any training JSONL.
