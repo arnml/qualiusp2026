@@ -76,3 +76,8 @@ The [adversarial review](../reviews/exp21_prerun_codex.md) (Codex, `gpt-6-sol`) 
 3. Questions linked to exp20: **followed in part.** Groups are now formed on the whole reserve before sampling. We kept groups that also contain exp20 questions. This protocol is registered before exp20 runs, no question is shared, and neither experiment selects anything for the other. Dropping those groups would raise the standard error of test 3 from 2.3 to 3.3 points.
 4. A fairer random control: same singular values, orthogonal to the top two, five draws.
 5. Resumed records are bound to the commit, questions, texts and model hashes, and duplicates are refused.
+
+## Deviations
+
+- **2026-12-23, before any score was read: the run moves from Colab to Kaggle.** Colab's usage limits stopped it twice, after 16 of the 45 records. Kaggle scores **all 45 records again in one session**, with the same pinned commit, model hashes and questions, on one T4. The Kaggle records are the results, whatever they show. The 16 Colab records are used only to report how closely the two platforms agree.
+- The budget rises from three to about four GPU hours.
