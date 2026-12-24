@@ -14,9 +14,9 @@ Table~\ref{tab:index} lists the studies by identifier. Experiments 1, 2 and 5 we
 \toprule
 No. & Question & Answer (status) & Section \\
 \midrule
-1 & Can a training-free embedding threshold select the second-hop paragraph? & Slightly: 6--10\% fewer tokens than Noise-Gate (context) & --- \\
-2 & How many prompt tokens does a small fine-tuned selector save on HotpotQA? & 68--77\% fewer tokens; F1 differences not significant (exploratory: not pre-registered) & \ref{sec:res_selector} \\
-3 & Does the off-the-shelf reranker already encode multi-hop relevance (linear probe)? & The probe failed, which does not show that the information is absent (context) & --- \\
+1 & Can an embedding threshold select the second-hop paragraph? & Slightly: 6--10\% fewer tokens than Noise-Gate (context) & --- \\
+2 & How many prompt tokens does a small selector save on HotpotQA? & 68--77\% fewer tokens; F1 differences not significant (exploratory: not pre-registered) & \ref{sec:res_selector} \\
+3 & Does the off-the-shelf reranker encode multi-hop relevance? & The probe failed, which does not show that the information is absent (context) & --- \\
 4 & Can LLM agents edit the selector's weights to compress or repair it? & Compression matched magnitude pruning; no repair was found (context) & --- \\
 5 & Which supporting paragraphs does the selector miss? & Bridge paragraphs that do not name the question's entity (context) & --- \\
 6 & Is the HotpotQA fine-tuning change low-rank or sparse? & Low-rank: rank 4 recovers 80\%, mostly in the middle layers; sparse changes fail (confirmed) & \ref{sec:res_rank} \\
@@ -25,14 +25,14 @@ No. & Question & Answer (status) & Section \\
 9 & Do in-domain and iterative fine-tuning improve MuSiQue selection? & Recall@5 0.682 and 0.750; the comparison is confounded by training data (confirmed, confounded) & \ref{sec:res_bottleneck} \\
 10 & Does adaptive stopping reduce the cost of the iterative ranker? & At recall 0.95 yes, at 0.90 no; iterative scores are not a better stopping signal (confirmed at 0.95; null otherwise) & \ref{sec:res_adaptive} \\
 11 & Is the weight change behind iteration low-rank? & A rank-2 graft recovers 84.7\% of its effect (confirmed) & \ref{sec:res_rank} \\
-12 & With identical training data, does iteration beat one-shot ranking, and what does rank 2 recover? & No significant overall gain ($+0.040$, null); a rank-2 graft recovers 86.8\% (confirmed, secondary test) & \ref{sec:res_matched} \\
+12 & With identical data, does iteration help, and what does rank 2 recover? & No significant overall gain ($+0.040$, null); a rank-2 graft recovers 86.8\% (confirmed, secondary test) & \ref{sec:res_matched} \\
 13 & Does iteration help four-hop chains, and does a hop-count router help? & Four-hop gain $+0.055$ (confirmed); the hop-count cascade did not pass its tests (null) & \ref{sec:res_long}, \ref{sec:res_cascade} \\
 14 & Does a router trained on iteration benefit make a useful cascade? & $+0.027$ over one-shot selection with 55\% of the passes of always-iterative selection (confirmed) & \ref{sec:res_cascade} \\
 15 & Does the evidence gain improve the reader's answers? & Answer F1 $+0.076$ on questions with three or more hops (confirmed) & \ref{sec:res_f1} \\
 16 & Does the rank-2 result replicate? & 97.1\% on 2WikiMultiHopQA and 92.1\% on HotpotQA (prior exposure on HotpotQA) & \ref{sec:res_replication} \\
 17 & Does recovery persist outside the earlier pool? & Confirmed on 700 previously unused questions (89.5\%). & \ref{sec:audit} \\
 18 & Does the graft distinguish the correct predecessor from a distractor? & Confirmed ($+39.9$ points vs.\ control). Preservation unresolved. & \ref{sec:res_oracle} \\
-19 & Does iterative training teach format, names or relations? & Content matters beyond format (confirmed, $+19.3$ points). Role accuracy (57.6\%) passed its threshold but does not exceed the format control. & \ref{sec:res_controls} \\
+19 & Does iterative training teach format, names or relations? & Content matters beyond format (confirmed, $+19.3$ points). Role accuracy (57.6\%) does not exceed the control. & \ref{sec:res_controls} \\
 20 & Can contrasting examples teach the relation? & In part ($+72.1$ points, one pattern fails); no natural benefit & \ref{sec:res_teach} \\
 21 & At what rank does a graft give a benefit of evidence? & Rank 16: $+13.4$ points over the harmless level (confirmed) & \ref{sec:res_dissociation} \\
 22 & Do examples repair the failure on intervening names? & No results yet (registered) & \ref{sec:semantic_test} \\
