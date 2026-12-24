@@ -155,6 +155,35 @@ Experiment 19 tests the three explanations of Chapter~\ref{chap:intro}. All sele
 
 Both tests use 97.5\% intervals, a Bonferroni correction for two tests.
 
+\section{Computational cost}
+\label{sec:compute}
+
+We report cost in \emph{passes}, the number of question--paragraph pairs that the selector scores, because this count does not depend on the hardware. Table~\ref{tab:compute} complements it with wall-clock times. Training and scoring ran either on a personal computer without a GPU or on a single Tesla T4 GPU in a free cloud service.
+
+\begin{table}[htb]
+\centering
+\caption{Recorded wall-clock times. Summed times add the durations of all configurations.}
+\label{tab:compute}
+\small
+\begin{tabularx}{\textwidth}{@{}lXll@{}}
+\toprule
+Exp. & Work & Hardware & Time \\
+\midrule
+2 & Training of Sel-HotpotQA, 28,115 steps & T4 & about 50 min \\
+9 & Training of Sel-Evidence, 18,101 pairs & CPU & 310.5 min \\
+19 & Training of Sel-Evidence, 18,101 pairs (seed 2) & T4 & 4.9 min \\
+19 & Training of Sel-Question, 18,101 pairs (seed 2) & T4 & 2.9 min \\
+16 & Training of six selectors for the replication & T4 & 19.4 min, summed \\
+6 & Scoring of 44 graft configurations & CPU & 4.9 h, summed \\
+11 & Scoring of 34 graft configurations & CPU & 9.5 h, summed \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Training a selector on MuSiQue takes minutes on a GPU. Sel-Evidence takes longer than Sel-Question on the same pairs because the earlier passages lengthen its inputs. Evaluation dominates the cost: each graft is a separate model that must score every question again, and iterative selection alone needs 74 passes per question. Experiment 21, for example, trains no model but requires 3.6 million passes, for 45 model variants and 870 questions.
+
+These times describe the feasibility of the study and are not a benchmark of the selectors. They come from different machines and software versions, and those of the CPU may include other load. Times were not recorded for every experiment. The repository lists the available records and the missing ones.
+
 \section{Research protocol}
 \label{sec:protocol}
 

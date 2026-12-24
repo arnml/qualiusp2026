@@ -4,7 +4,9 @@
 
 [Exp20](exp20_role_contrast/PROTOCOL.md) is registered and not yet run: can contrasting examples teach the relation, and does it help on natural passages?
 
-[Exp21](exp21_benefit_by_rank/PROTOCOL.md) is registered and not yet run: at what rank does a graft carry the benefit of evidence, and not only the repair of harm?
+[Exp21](exp21_benefit_by_rank/PROTOCOL.md) is registered and running: at what rank does a graft carry the benefit of evidence, and not only the repair of harm?
+
+Measured run times and pass counts are in [COMPUTE_TIMES.md](COMPUTE_TIMES.md).
 
 **2026-12-15.** [Exp18](exp18_semantic_conditioning/README.md) tested 491 unused MuSiQue questions after [adversarial review](reviews/codex_exp18_semantic.md) and registration at 66cc047. The sensitivity interaction passed (+39.9 points). Preservation within three points of the full model remains unresolved. Two setup fixes preceded scoring.
 
