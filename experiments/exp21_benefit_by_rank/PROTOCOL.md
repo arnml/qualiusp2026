@@ -81,7 +81,5 @@ The [adversarial review](../reviews/exp21_prerun_codex.md) (Codex, `gpt-6-sol`) 
 
 All of these were decided before any score was read.
 
-- **2026-12-23: several sessions.** Colab's usage limits stopped the run twice, after 16 of the 45 records. Finished records are kept, and the run continues from them with the same commit, models and questions.
-- **2026-12-23: a Kaggle version was prepared** ([kaggle/](kaggle/exp21_kaggle.py)), but has not been used. If it is, Kaggle scores **all 45 records again** and those are the results, whatever they show. The Colab records then only show how closely the two platforms agree. Records of the two platforms are never mixed.
-- **2026-12-24:** the run stays on Colab for now.
+- **2026-12-24: the run moves from Colab to Kaggle.** Colab's usage limits stopped it twice on 2026-12-23, after 16 of the 45 records, and refused a GPU again the next day. Kaggle scores **all 45 records again in one session** ([kaggle/](kaggle/exp21_kaggle.py)), with the same pinned commit, model hashes and questions, on one T4. The Kaggle records are the results, whatever they show. The 16 Colab records only show how closely the two platforms agree. The two are never mixed.
 - The budget rises from three to about four GPU hours.
