@@ -47,4 +47,4 @@ It trains nothing, but it scores a lot. A question with a chain of *L* supports 
 
 ## From now on
 
-Each run saves its start, end, hardware and number of passes with its results.
+Experiments registered after this date must save start, end, hardware and number of passes with their results.
