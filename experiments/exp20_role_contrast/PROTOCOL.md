@@ -90,3 +90,8 @@ An adversarial review by Codex (`gpt-6-sol`; the model used for exp19 was no lon
 3. The claim of test 2 is limited to steps with a named competitor.
 4. Resumed scoring checks inputs, model hashes and lengths, and replaces the file whole.
 5. The public model runs before the fits, with small batches, longest first.
+
+## Deviations
+
+- **2026-12-24, before any fit or score: the run uses Kaggle instead of Colab** ([kaggle/](kaggle/exp20_kaggle.py)), because Colab's usage limits had stopped exp21 twice. The pinned commit, start model, fitting, scoring and analysis code are the registered ones.
+- **Two T4s instead of one.** Each fit is its own process on one GPU. Scoring is split by seed (0 to 2, and 3 and 4) and joined before the analysis. Arms of the same seed may run on different GPUs of the same type.
