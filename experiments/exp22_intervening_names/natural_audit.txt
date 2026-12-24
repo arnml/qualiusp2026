@@ -1,0 +1,10 @@
+1000 questions, 15301 different texts
+60 of 82 verb forms occur; median texts per form 2
+most frequent [('licensed', 97), ('expanded', 88), ('acquired', 71), ('extended', 66), ('enacted', 32), ('relocated', 31), ('revised', 28), ('cancelled', 23), ('donated', 21), ('assembled', 19)]
+according to                 312 texts
+who once met                 0 texts
+'s rival                     1 texts
+NAME, who ... , VERBed       17 texts
+NAME, who VERBed             175 texts
+VERBed by NAME's WORD NAME   10 texts
+VERBed by NAME, NAME's       3 texts

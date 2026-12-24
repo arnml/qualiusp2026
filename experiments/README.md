@@ -4,6 +4,8 @@
 
 [Exp20](exp20_role_contrast/README.md) is done (2026-12-24): role contrasts raise solved cases on unseen relations by 72.1 points, but the pattern in which another name precedes the verb is almost never solved (2.8%). There is no benefit on natural passages (−3.0 points).
 
+[Exp22](exp22_intervening_names/PROTOCOL.md) is registered and not yet run: does exp20 fail on intervening names for lack of examples?
+
 [Exp21](exp21_benefit_by_rank/README.md) is done (2026-12-24): all three registered tests passed. A rank-2 graft falls 6.1 points short of the full model when correct passages are supplied. Rank 16 recovers 5.4 of them and exceeds the harmless level by 13.4. Bridge names explain much of that benefit.
 
 Measured run times and pass counts are in [COMPUTE_TIMES.md](COMPUTE_TIMES.md).
