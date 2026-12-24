@@ -2,7 +2,7 @@
 
 **2026-12-22.** [Exp19](exp19_evidence_controls/PROTOCOL.md) was registered at 9d1e9ee after [adversarial review](reviews/codex_exp19_controls.md). [Results](exp19_evidence_controls/README.md): evidence content matters beyond format (P1, +19.3 points). Role accuracy passed its threshold (P2, 57.6%), but the format control does as well, so use of the relation is not claimed.
 
-[Exp20](exp20_role_contrast/PROTOCOL.md) is registered and not yet run: can contrasting examples teach the relation, and does it help on natural passages?
+[Exp20](exp20_role_contrast/README.md) is done (2026-12-24): role contrasts raise solved cases on unseen relations by 72.1 points, but the pattern in which another name precedes the verb is almost never solved (2.8%). There is no benefit on natural passages (−3.0 points).
 
 [Exp21](exp21_benefit_by_rank/README.md) is done (2026-12-24): all three registered tests passed. A rank-2 graft falls 6.1 points short of the full model when correct passages are supplied. Rank 16 recovers 5.4 of them and exceeds the harmless level by 13.4. Bridge names explain much of that benefit.
 

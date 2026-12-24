@@ -1,12 +1,12 @@
 \chapter{Research Plan}
 \label{chap:plan}
 
-The rank-2 graft recovered much of the iterative recall gap and distinguished the correct predecessor from a distractor (Section~\ref{sec:res_oracle}). Experiment 19 showed that training with evidence adds more than tolerance to the format, and gave no evidence that it teaches the requested relation (Section~\ref{sec:res_controls}). The central question is now whether the relation can be taught, and how large an update that needs.
+The rank-2 graft recovered much of the iterative recall gap and distinguished the correct predecessor from a distractor (Section~\ref{sec:res_oracle}). Experiment 19 showed that training with evidence adds more than tolerance to the format, and gave no evidence that it teaches the requested relation (Section~\ref{sec:res_controls}). Experiment 20 taught part of it with contrasting examples (Section~\ref{sec:res_teach}). The central question is now whether the remaining failure lies in the data or in the model, and whether natural questions need the relation.
 
 \section{Expected contribution and scope}
 \label{sec:plan_contrib}
 
-The core studies address four questions. Can the selector learn to use the requested relation, and not only the names, in the earlier evidence? Are its effects stable across training runs? Can it be learned directly? Does it improve selection on long chains? These questions have interpretable outcomes even if no deployment advantage emerges. A separate confirmation stage will assess a limited family of claims on reserved data.
+The core studies address four questions. Can the selector learn to use the requested relation when other names intervene? Are its effects stable across training runs? Can it be learned directly? Does it improve selection on long chains? These questions have interpretable outcomes even if no deployment advantage emerges. A separate confirmation stage will assess a limited family of claims on reserved data.
 
 Figure~\ref{fig:pipeline} illustrates a possible application. A one-shot selector ranks the candidates. A router can activate an evidence adapter when iteration is expected to help, and a stopping rule determines how many paragraphs reach the reader. The adapter reduces storage by sharing a base model. Any reduction in selector passes depends on the routing decision. The existing router used 55\% of the passes of always-iterative selection with full models (Section~\ref{sec:res_cascade}). Its performance with an adapter remains unknown. Table~\ref{tab:components} lists what each component assumes. The system has not been tested as a whole.
 
@@ -70,42 +70,11 @@ Long chains & Compare the graft with one-shot selection and full iteration on re
 \subsection{Teaching the relation}
 \label{sec:semantic_test}
 
-Experiment 19 found that Sel-Evidence uses the content of earlier passages, and no sign that this training taught the requested relation. The likely cause is that the data seldom require it (Section~\ref{sec:res_controls}). Experiment 20 asks whether contrasting examples can teach the relation, and whether that helps on natural passages. Its protocol was registered before any model was trained or scored, after an adversarial review. \textbf{It has no results yet.} The idea of training on reversed relations is not ours \cite{min2020syntactic,wu2026switchir}. The open question is what it does in a small cross-encoder that reads the relation in evidence selected earlier.
+Experiment 20 showed that contrasting examples teach the role in simple sentences and not when another name stands between the person and the verb, and that they do not help on natural passages (Section~\ref{sec:res_teach}). Two questions follow.
 
-\textbf{Training.} Three selectors start from Sel-HotpotQA and see the pairs of Sel-Evidence plus 5,120 extra pairs, with five seeds each.
-\begin{itemize}
-  \item \emph{Ordinary}: more MuSiQue pairs.
-  \item \emph{Name-sufficient}: constructed passages that name two people. The wrong candidate is a third person, so the name is enough.
-  \item \emph{Role-contrast}: the same constructed questions, passages and right candidates. The wrong candidate is the other person in the passage, so only the role separates the two.
-\end{itemize}
+\textbf{Is the failure one of data or of the model?} We will add contrasts in which other names intervene, and test on patterns that remain unseen. Besides the rules used in experiment 20, the test will include the rule that picks the adjacent name. The claim will require a minimum share of solved cases, and not only an interval above zero. If the failure persists, we will repeat the training with a larger cross-encoder.
 
-\textbf{Test of the relation.} The test uses 40 relations and four sentence patterns absent from training. A case is solved only if all eight comparisons are right: two role assignments, two sentence orders and questions about both verbs. The primary comparison is role-contrast against name-sufficient, with the relation as the unit of analysis. Two of the patterns defeat opposite surface rules. Choosing the name nearest to the verb fails in ``A, a friend of B, founded X. B, a friend of A, audited X.'' Choosing the first name in the sentence of the verb fails in ``After meeting B, A founded X. After meeting A, B audited X.'' We will speak of the relation only if the gain also holds for cases solved in both.
-
-\textbf{Test on natural passages.} The second test uses 301 unused MuSiQue steps in which the earlier passages name a competing candidate. A gain would show better selection in the presence of a named competitor. It would not by itself show that the relation was used. A third test checks that recall@5 on ordinary questions does not fall by more than 3 points against the ordinary selector. A public reranker with 568 million parameters, not trained on our data, will show whether size alone solves the task.
-
-\textbf{Rank.} If the relation is learned, we will measure how much of the gain survives at ranks 1 to 32. We make no prediction about the direction.
-
-Table~\ref{tab:relation_outcomes} fixes the reading of each outcome in advance. We expect the first test to pass. We think a benefit on natural passages is unlikely, because the data seldom need the relation.
-
-\begin{table}[htbp]
-\centering
-\caption{Experiment 20: conclusions fixed before training.}
-\label{tab:relation_outcomes}
-\small
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
-Outcome & Conclusion \\
-\midrule
-No gain on unseen relations & Contrasting examples at this dose do not teach the relation to this model \\
-\addlinespace
-Gain, but not on both opposite patterns & A surface rule could explain it; no claim about relations \\
-\addlinespace
-Gain on both, no gain on natural passages & The relation can be taught, with no benefit shown on natural data \\
-\addlinespace
-Gain on both and on natural passages, without loss of ordinary recall & The relation can be taught, and the same training improves natural selection when a competitor is named \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\textbf{Do natural questions need the role?} The natural steps of experiment 20 were chosen by titles, so names may suffice in many of them. We will annotate a sample of steps for whether the relation is needed to choose the passage, before scoring any model on it. If few steps need it, the lack of benefit reflects the benchmark. If many do and accuracy does not improve, the skill learned from constructed sentences does not transfer.
 
 \subsection{What would make us change the conclusion}
 \label{sec:reject}
@@ -125,12 +94,12 @@ Compactness: rank 2 recovers at least 80\% of the gap & The upper limit of the i
 \addlinespace
 Content: evidence matters beyond format & Sel-Evidence exceeds Sel-Mismatched by less than 5 points (upper limit of the 97.5\% interval) & Recovery is described as adaptation to the input format & Not rejected: $+19.3$ points $[14.4,24.4]$ \\
 \addlinespace
-Relation: the choice follows the role & Accuracy on reversed roles is below 60\% (upper limit of the 97.5\% interval; chance is 50\%) & ``Chain-following'' is withdrawn in favour of name-linked evidence selection & Not rejected (57.6\% $[51.2,64.0]$), but the controls score the same. We do not claim it. Experiment 20 tests whether it can be taught \\
+Relation: the choice follows the role & Accuracy on reversed roles is below 60\% (upper limit of the 97.5\% interval; chance is 50\%) & ``Chain-following'' is withdrawn in favour of name-linked evidence selection & Not rejected (57.6\% $[51.2,64.0]$), but the controls score the same. We do not claim it. With contrasting examples it is learned in part (experiment 20) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\textbf{What the dissertation contributes without a relational skill.} The results so far do not support a claim to a relational skill, and the contribution does not depend on one. (i) What iterative training adds to this selector can be held in a rank-2 update per matrix, as measured by recall, shown on three datasets and, on MuSiQue, for three training seeds. Most of this recovery is repair of harm. The benefit of evidence needs more components: rank 16 carries almost all of it (experiment 21, on MuSiQue). (ii) The matched controls separate the effects of extra training data, input format and evidence content, which a comparison of recall mixes. Iterative reranking and truncated-SVD adapters are prior work \cite{zhang2024beamretrieval,vasani2025phlora}; these controls and what they reveal are the new part. (iii) The role test shows how a result above chance can mislead when the controls are not tested too. (iv) The full iterative model improves recall on four-hop questions and answers on questions with three or more hops, whatever the mechanism.
+\textbf{What the dissertation contributes without a relational skill.} The results so far do not support a claim to a relational skill, and the contribution does not depend on one. (i) What iterative training adds to this selector can be held in a rank-2 update per matrix, as measured by recall, shown on three datasets and, on MuSiQue, for three training seeds. Most of this recovery is repair of harm. The benefit of evidence needs more components: rank 16 carries almost all of it (experiment 21, on MuSiQue). (ii) The matched controls separate the effects of extra training data, input format and evidence content, which a comparison of recall mixes. Iterative reranking and truncated-SVD adapters are prior work \cite{zhang2024beamretrieval,vasani2025phlora}; these controls and what they reveal are the new part. (iii) The role test shows how a result above chance can mislead when the controls are not tested too. (iv) Contrasting examples teach the role in simple sentences, with a clear limit and no benefit on natural passages (experiment 20). (v) The full iterative model improves recall on four-hop questions and answers on questions with three or more hops, whatever the mechanism.
 
 \subsection{Which components matter?}
 
@@ -181,7 +150,7 @@ Table~\ref{tab:rq} maps the research questions of Chapter~\ref{chap:intro} to th
 RQ & Evidence so far & Follow-up \\
 \midrule
 RQ1 & The matched rank-2 graft recovers 86.8\% of the recall gap on MuSiQue (Section~\ref{sec:res_matched}) mostly as repair (Section~\ref{sec:res_dissociation}). Rank 16 also carries the benefit of evidence. & Direct training, stability \\
-RQ2 & The graft increases sensitivity to earlier evidence but falls short of the full model (Section~\ref{sec:res_oracle}). Content matters beyond format; use of the relation is not shown (Section~\ref{sec:res_controls}). & Experiment 20 (registered), reserved set \\
+RQ2 & The graft increases sensitivity to earlier evidence but falls short of the full model (Section~\ref{sec:res_oracle}). Content matters beyond format; use of the relation is not shown (Section~\ref{sec:res_controls}). Contrasting examples teach the role in part (Section~\ref{sec:res_teach}). & Contrasts with intervening names, annotated natural steps \\
 RQ3 & Separate updates show high recovery, including 89.5\% on the HotpotQA follow-up set (Section~\ref{sec:audit}). & Stability, optional transfer \\
 RQ4 & Full iteration helps on long chains. The overall matched result is inconclusive (Sections~\ref{sec:res_matched}, \ref{sec:res_long}--\ref{sec:res_cascade}). & Four-hop graft test, reserved set, optional routing and second reader \\
 \bottomrule
@@ -215,7 +184,7 @@ Table~\ref{tab:schedule} lists the planned activities by month after the qualifi
 \toprule
 Activity & Months \\
 \midrule
-Reserve confirmation data and complete experiment 20 & 1--3 \\
+Reserve confirmation data; contrasts with intervening names & 1--3 \\
 Stability, component removal and direct training & 1--3 \\
 Four-hop graft test and optional routing study & 3--4 \\
 Optional evaluation with a second reader & 4--5 \\

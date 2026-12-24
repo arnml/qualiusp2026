@@ -28,6 +28,7 @@ The same recipe took 310.5 min on the CPU and 4.9 min on a T4, about 63 times le
 | 11 | 34 graft configurations | CPU | 9.5 h, summed | [dev300](exp11_iteration_skill/results/grafts_dev300.jsonl), [test](exp11_iteration_skill/results/grafts_test.jsonl) |
 | 21 | 45 variants on 870 questions, 3.6 million passes | T4 (Kaggle) | **3 h 22 min** | Kaggle log; 12,091 s to the end of the analysis |
 | 19 | Nine trainings and all scoring | T4 (Colab) | about 2 h | [report](exp19_evidence_controls/README.md) |
+| 20 | 15 trainings and all scoring | two T4s (Kaggle) | 2 h 30 min | [run.json](exp20_role_contrast/results/run.json) |
 
 **Not recorded:** session times of experiments 12 to 14, 17 and 18, and scoring time of 16. Their protocols give estimates only. Experiments 3, 4, 7, 10 and 15 are not tabulated here. Times of exp04 are in [its report](exp04_astra_edit/README.md).
 

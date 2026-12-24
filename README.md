@@ -27,6 +27,8 @@ Replacing a same-question distractor with the correct predecessor improved next-
 
 [Experiment 21](experiments/exp21_benefit_by_rank/README.md) separated repair from benefit on 870 further MuSiQue questions. Most of what rank 2 recovers is repair of the harm that earlier passages do to the control. Rank 16 also carries almost all of the benefit of correct passages (+13.4 points, 95% CI 8.6–18.3), much of which bridge names can explain.
 
+[Experiment 20](experiments/exp20_role_contrast/README.md) trained on contrasting roles. The selector then solves 72% of cases with unseen relations, against 0% for a control that differs only in the wrong candidate. It fails when another name stands between the person and the verb, and natural next-passage accuracy falls by 3.0 points (95% CI 0.4–5.6).
+
 The full iterative model improved four-hop recall by 5.5 percentage points and answer F1 by 0.076 on questions with at least three hops. The [claim ledger](experiments/HYPOTHESES.md) records subgroup selection, null results and uncertainty.
 
 ## Verify from a public clone

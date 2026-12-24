@@ -31,6 +31,7 @@
 | [exp17](../experiments/exp17_hotpot_audit/README.md) | Exclusion audit and new evaluation | Ch. 5.2 | registered test passed | 89.5% [78.8, 100] on 700 new questions, 88.6% on 335 retrospective questions |
 | [exp18](../experiments/exp18_semantic_conditioning/README.md) | Predecessor sensitivity | Ch. 5.1 | C for interaction, exploratory preservation unresolved | +39.9 points [34.2, 45.6] on 491 questions |
 | [exp19](../experiments/exp19_evidence_controls/README.md) | Mismatched-evidence control and role reversal | Ch. 4 and 5.1 | both registered tests passed; the second is not claimed, because the control scores the same | content +19.3 points [14.4, 24.4]; role accuracy 57.6% [51.2, 64.0] |
+| [exp20](../experiments/exp20_role_contrast/README.md) | Role-contrast training | Ch. 4 and 5.1 | test 1 C, claimed in part; test 2 rejected; test 3 inconclusive | solved cases +72.1 points [69.8, 74.3]; both traps 2.6%; natural −3.0 [−5.6, −0.4] |
 | [exp21](../experiments/exp21_benefit_by_rank/README.md) | Benefit of evidence by graft rank | Ch. 5.1 | C (three tests in sequence) | rank 2 −6.1 points against the full model; rank 16 +13.4 [8.6, 18.3] over the harmless level |
 
 ## Historical studies (appendix only)
@@ -48,4 +49,4 @@
 
 ## Proposed work
 
-See [Chapter 6](chapters/06_plan.tex) for priorities and decision rules. Reserve independent data first. Experiment 20 ([protocol](../experiments/exp20_role_contrast/PROTOCOL.md)) is registered and has no results. Replication of sensitivity, component removal, seed robustness and four-hop graft performance precede optional routing improvements. The others are not registered protocols.
+See [Chapter 6](chapters/06_plan.tex) for priorities and decision rules. Reserve independent data first. Replication of sensitivity, component removal, seed robustness and four-hop graft performance precede optional routing improvements. The others are not registered protocols.

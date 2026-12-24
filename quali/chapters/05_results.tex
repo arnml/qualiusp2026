@@ -139,7 +139,7 @@ The protocol compared accuracy with chance and gave the controls no decision rul
   \item \emph{Training with evidence strengthened names.} Naming one person moves the margin by 3.8 logits in Sel-Question and 6.4 in Sel-Evidence. The role shift did not grow. It is 0.11 logits smaller in Sel-Evidence (95\% CI $[0.02,0.20]$).
   \item \emph{The training data seldom require the role.} The earlier passages name, by title, both the next support and a competing candidate in 31 of the 1,338 training steps after the first (2.3\%), and in 2.8\% of those steps over the whole MuSiQue training set. The count misses aliases.
 \end{itemize}
-The direction is nearly always right for some verbs and nearly always wrong for others, such as \emph{painted} and \emph{led}. A bias attached to single verbs could thus produce part of the signal. Our working explanation is that iterative training teaches the selector to follow names because names nearly always suffice. Section~\ref{sec:semantic_test} describes the experiment that tests whether contrasting examples change this.
+The direction is nearly always right for some verbs and nearly always wrong for others, such as \emph{painted} and \emph{led}. A bias attached to single verbs could thus produce part of the signal. Our working explanation is that iterative training teaches the selector to follow names because names nearly always suffice. Section~\ref{sec:res_teach} tests whether contrasting examples change this.
 
 \textbf{Utility.} Iterative Sel-Evidence and one-shot Sel-Question did not differ reliably on these questions ($+1.6$ points of recall@5, 95\% CI $[-2.9,6.2]$; $-2.6$ for the graft, $[-7.2,1.9]$).
 
@@ -200,6 +200,38 @@ Sel-Evidence & 78.8 & $14.1\,[9.3,19.0]$ & 75.8 & 88.7 \\
 \textbf{Repair is more compact than benefit.} Rank 2 recovers 92.2\% of the recall gap on these reserved questions ($[86.9,97.1]$), yet it carries about 56\% of the benefit, against 95\% at rank 16 (exploratory shares). Experiment 19 had suggested almost no benefit at rank 2 ($1.2$ points, $[-4.5,6.9]$). The estimate here is higher and the intervals overlap. Experiment 21 has fewer three-hop questions (15\% against 43\%), and for these the benefit at rank 2 is only 1.7 points. High recovery should therefore be reported together with the harmless level.
 
 \textbf{What the benefit does not show.} Three limits apply. First, names explain much of it. Given only the bridge names, Sel-Question itself gains 8.0 points over no prefix ($[3.5,12.7]$). With the full passages, rank 2 only equals that level ($-0.1$, $[-4.0,3.9]$) and rank 16 exceeds it by 5.4 points ($[1.2,9.5]$). For rank 16, full passages are not reliably better than names ($1.9$, $[-1.5,5.2]$). These contrasts are exploratory, and they agree with the absence of evidence for use of the relation (Section~\ref{sec:res_controls}). Second, the correct passages are supplied. When the selector relies on its own choices, rank 16 exceeds one-shot selection by 2.8 points of recall@5 ($[-0.5,6.2]$), which is not reliable. Third, the result concerns one architecture and one dataset.
+
+\subsection{Teaching the role with contrasting examples}
+\label{sec:res_teach}
+
+Experiment 20 trained selectors on examples in which names do not suffice (Section~\ref{sec:method_contrast}).
+
+\textbf{The role can be taught, with a clear limit.} On unseen relations and sentence patterns, the role-contrast selector solves 72.1\% of the cases and the name-sufficient selector none. The difference of 72.1 points (95\% CI $[69.8,74.3]$) supports the first test, and all five seeds agree. The two differ only in the wrong candidate during training. The public reranker, 25 times larger and not tuned on our data, solves 14.6\%. Table~\ref{tab:teach} shows the limit. The selector solves at least 89\% of the cases in five patterns and 2.8\% in the sixth.
+
+\begin{table}[htbp]
+\centering
+\caption{Cases solved by sentence pattern on 40 unseen relations, in percent (experiment 20, five seeds). A case requires eight correct comparisons, so guessing solves 0.4\%. The name-sufficient and ordinary selectors solve none. The adjacent-name rule was formulated after the results.}
+\label{tab:teach}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Pattern & Role-contrast & Public reranker & Adjacent-name rule \\
+\midrule
+Active (seen in training) & 99.8 & 36.8 & 100 \\
+Passive (seen in training) & 97.8 & 31.0 & 100 \\
+Coordinated & 99.2 & 20.5 & 100 \\
+Participle & 97.1 & 7.2 & 100 \\
+Fronted: ``After meeting B, A founded X.'' & 89.2 & 30.0 & 100 \\
+Appositive: ``A, a friend of B, founded X.'' & 2.8 & 0.8 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{We do not claim that it reads relations in general.} Cases solved in both opposite patterns rise by 2.6 points ($[1.3,3.9]$). The interval excludes zero, so the registered condition for speaking of the relation is met. The condition was too weak, because it set no minimum share: 97\% of these cases fail. An exploratory check suggests why. A rule that takes the name next to the asked verb, before an active verb or after ``by'', solves every pattern except the appositive. In that pattern the selector wins 47.1\% of single comparisons ($[43.8,50.3]$), so it does not simply follow the rule, which would win none, and has no working alternative. We conclude that contrasting examples taught it to read who did what, for unseen verbs, when the name stands next to the verb.
+
+\textbf{No benefit on natural passages.} On the 301 natural steps that name a competitor, role-contrast training lowered accuracy by 3.0 points against name-sufficient training ($[-5.6,-0.4]$). This rejects a useful gain. Recall@5 on ordinary questions fell by 2.0 points against the ordinary selector ($[-3.9,-0.2]$), which is inconclusive for the limit of three points. The name-sufficient selector lost about as much, so the constructed examples themselves may be the cause. The steps were selected by titles. The result cannot tell whether the skill fails to transfer or is not needed there.
+
+\textbf{This skill needs more components than repair.} Rank 2 keeps 52\% of the gain in solved cases ($[44,59]$) and rank 4 keeps 87\% ($[82,92]$), against none for random matrices of equal rank and norm (descriptive). The rank that suffices thus depends on what is measured: 2 for recall, 4 here and 8 to 16 for the benefit of evidence.
 
 \section{Replication across datasets}
 \label{sec:res_replication}
@@ -355,7 +387,7 @@ With Sel-HotpotQA (trained on HotpotQA), the top ten paragraphs contained all su
 \section{Summary}
 \label{sec:res_summary}
 
-Table~\ref{tab:claims} separates the findings by question. Matrix-wise truncation recovered most of the iterative gap across three datasets. Only MuSiQue provided evidence of a benefit on long chains, measured with the full iterative model. The graft distinguished correct predecessors from distractors on two-hop questions (RQ2). Training with evidence adds more than adaptation to the format, although about half of the iterative gap requires no useful evidence. Most of what the rank-2 graft recovers is repair of the harm done to the control. It keeps part of the benefit of correct passages, and rank 16 keeps almost all of it. Names explain much of this benefit, and use of the requested relation is not shown. Whether the graft preserves the long-chain benefit remains open.
+Table~\ref{tab:claims} separates the findings by question. Matrix-wise truncation recovered most of the iterative gap across three datasets. Only MuSiQue provided evidence of a benefit on long chains, measured with the full iterative model. The graft distinguished correct predecessors from distractors on two-hop questions (RQ2). Training with evidence adds more than adaptation to the format, although about half of the iterative gap requires no useful evidence. Most of what the rank-2 graft recovers is repair of the harm done to the control. It keeps part of the benefit of correct passages, and rank 16 keeps almost all of it. Names explain much of this benefit, and use of the requested relation is not shown. Contrasting examples teach the role in simple sentences, without a benefit on natural passages. Whether the graft preserves the long-chain benefit remains open.
 
 \begin{table}[htbp]
 \centering
@@ -371,6 +403,8 @@ The graft increases predecessor sensitivity & RQ2 & C ($+39.9$ points) & \ref{se
 Evidence content matters beyond the input format & RQ2 & C ($+19.3$ points) & \ref{sec:res_controls} \\
 Role accuracy above 50\% on constructed items & RQ2 & C (57.6\%), but no better than the format control & \ref{sec:res_controls} \\
 The graft keeps less of the gain from correct passages than the full model & RQ1, RQ2 & E ($-10.4$ and $-8.3$ points) & \ref{sec:res_dissociation} \\
+Contrasting examples teach the role on unseen relations & RQ2 & C ($+72.1$ points), except when another name precedes the verb & \ref{sec:res_teach} \\
+Role contrasts improve natural selection & RQ2 & Rejected ($-3.0$ points) & \ref{sec:res_teach} \\
 Rank 16 restores accuracy that rank 2 lacks, and gives a benefit over the harmless level & RQ1, RQ2 & C ($+5.4$ and $+13.4$ points) & \ref{sec:res_dissociation} \\
 Fixed rank 2 on 2Wiki and HotpotQA & RQ3 & C on 2Wiki and the HotpotQA retest & \ref{sec:res_replication} \\
 Rank-2 recovery with unmatched data & RQ1 & C (84.7\%; confounded) & \ref{sec:res_rank} \\

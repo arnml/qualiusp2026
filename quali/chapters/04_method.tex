@@ -162,10 +162,48 @@ Sel-Question is hurt by earlier passages, so a rise in its accuracy after grafti
 
 The 870 questions had not been scored in this comparison. At most five come from each group linked by shared subquestions (293 groups), and the bootstrap resamples groups. Three tests were registered in a fixed sequence, each confirmatory only if the previous one succeeds, which keeps the overall error at 5\%: rank 2 falls below the full model; rank 16 exceeds rank 2 and the random control; and rank 16 exceeds the harmless level. An effect counts as material if its interval clears three points.
 
+\section{Contrasting examples for the role}
+\label{sec:method_contrast}
+
+Experiment 20 asks whether contrasting examples can teach the selector to use the role, and whether that helps on natural passages. Training on reversed relations is not our idea \cite{min2020syntactic,wu2026switchir}. We study what it does in a small cross-encoder that reads the relation in evidence selected earlier.
+
+\textbf{Training.} Three selectors start from Sel-HotpotQA and see the pairs of Sel-Evidence plus 5,120 extra pairs, with five seeds each.
+\begin{itemize}
+  \item \emph{Ordinary}: more MuSiQue pairs.
+  \item \emph{Name-sufficient}: constructed passages that name two people. The wrong candidate is a third person, so the name is enough.
+  \item \emph{Role-contrast}: the same constructed questions, passages and right candidates. The wrong candidate is the other person in the passage, so only the role separates the two.
+\end{itemize}
+
+\textbf{Test of the relation.} The test uses 40 relations and four sentence patterns absent from training. A case is solved only if all eight comparisons are right: two role assignments, two sentence orders and questions about both verbs. The primary comparison is role-contrast against name-sufficient, with the relation as the unit of analysis. Two of the patterns defeat opposite surface rules. Choosing the name nearest to the verb fails in ``A, a friend of B, founded X. B, a friend of A, audited X.'' Choosing the first name in the sentence of the verb fails in ``After meeting B, A founded X. After meeting A, B audited X.'' The protocol allowed us to speak of the relation only if the gain also held for cases solved in both.
+
+\textbf{Test on natural passages.} The second test uses 301 unused MuSiQue steps in which the earlier passages name a competing candidate. A gain would show better selection in the presence of a named competitor. It would not by itself show that the relation was used. A third test checks that recall@5 on ordinary questions does not fall by more than 3 points against the ordinary selector. A public reranker with 568 million parameters, not trained on our data, shows whether size alone solves the task.
+
+\textbf{Rank.} If the first test passes, we measure how much of the gain survives at ranks 1 to 32. Table~\ref{tab:relation_outcomes} lists the readings fixed in advance.
+
+\begin{table}[htbp]
+\centering
+\caption{Experiment 20: conclusions fixed before training.}
+\label{tab:relation_outcomes}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Outcome & Conclusion \\
+\midrule
+No gain on unseen relations & Contrasting examples at this dose do not teach the relation to this model \\
+\addlinespace
+Gain, but not on both opposite patterns & A surface rule could explain it; no claim about relations \\
+\addlinespace
+Gain on both, no gain on natural passages & The relation can be taught, with no benefit shown on natural data \\
+\addlinespace
+Gain on both and on natural passages, without loss of ordinary recall & The relation can be taught, and the same training improves natural selection when a competitor is named \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \section{Computational cost}
 \label{sec:compute}
 
-We report cost in \emph{passes}, the number of question--paragraph pairs that the selector scores, because this count does not depend on the hardware. Table~\ref{tab:compute} complements it with wall-clock times. Training and scoring ran either on a personal computer without a GPU or on a single Tesla T4 GPU in a free cloud service.
+We report cost in \emph{passes}, the number of question--paragraph pairs that the selector scores, because this count does not depend on the hardware. Table~\ref{tab:compute} complements it with wall-clock times. Training and scoring ran either on a personal computer without a GPU or on Tesla T4 GPUs in free cloud services, one at a time except in experiment 20.
 
 \begin{table}[htb]
 \centering
@@ -183,6 +221,7 @@ Exp. & Work & Hardware & Time \\
 16 & Training of six selectors for the replication & T4 & 19.4 min, summed \\
 6 & Scoring of 44 graft configurations & CPU & 4.9 h, summed \\
 11 & Scoring of 34 graft configurations & CPU & 9.5 h, summed \\
+20 & Training of 15 selectors and all scoring & two T4s & 2.5 h \\
 21 & Scoring of 45 variants on 870 questions & T4 & 3.4 h \\
 \bottomrule
 \end{tabularx}

@@ -1,0 +1,29 @@
+{
+ "pin": "47a7ec05c896b10e7cd3244ced1c9300fbd09465",
+ "versions": [
+  "3.13.16",
+  "2.11.0+cu130",
+  "5.24.1",
+  "2.1.3"
+ ],
+ "gpu": "Tesla T4",
+ "hashes": {
+  "ordinary_s0": "f21a9245fcb9d5bbf318164786d2560b3b4cddf2afa4753381a028b901551ec7",
+  "name_sufficient_s0": "e66d0dbeaecf5a32d1f30dad603f54617c7125e0be76a2faeeb34fa8ba50a20e",
+  "role_contrast_s0": "1104ea742ba4e992bfad4dac954a02e11fef790b23048bbb1c152af8ed715320",
+  "ordinary_s1": "2bfc4c3481653afe39b1fc4c3d1dabf512488edf4c359c9859ab38e8b2c0d19f",
+  "name_sufficient_s1": "91a60d3e06b62f10d4f91f94936194d294bcd70c7feba62c57f3755b95cb0c28",
+  "role_contrast_s1": "998f6ac9bde4c1f21bd8d58a614670fce12a574d5ef56927aae8f9e06a4300f0",
+  "ordinary_s2": "301fca508ddd7770b7822cde3addc96c226a75a764df5331402e91a150228677",
+  "name_sufficient_s2": "c00e873a399a37713afbda84c312ea402f74a8b8dabadd1cd419305890fd3509",
+  "role_contrast_s2": "dd5d11ddda66a9b0b85b8463dfe25f36b9b1d9c9a9b7beefe89801cf840602a5",
+  "ordinary_s3": "9ee60df4fe27400fde2576b188f3075ba7b82c80b309781a96d958e1b358a886",
+  "name_sufficient_s3": "57ec4e42fd1888bf137d1df9cfe5a518d8b2bf54e44bc61bb97de6136c9e6822",
+  "role_contrast_s3": "52f6507ad9abc0e1c17e384c21ef57c6bc37df67ca74428bbb2cddec07a6b22d",
+  "ordinary_s4": "afdd15f3d2120cd331b316c6ce1f48ca34e61e5890981c6b0d4daf38c8adf981",
+  "name_sufficient_s4": "90912f398a82f3e2b810b35194e796886a72894a84c5dca4c2a1c9553bfe729e",
+  "role_contrast_s4": "9b558dab8a275acf5700281010e3b1b5c7537fedfc60d96c99f8918d3723e534"
+ },
+ "gpus": 2,
+ "minutes": 150.3
+}

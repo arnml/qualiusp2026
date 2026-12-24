@@ -1,0 +1,33 @@
+unseen relations: comparisons won, and agreement with the adjacent-name rule (%)
+role_contrast    active       won 100.0 [99.9, 100.0]  agree 100.0 [99.9, 100.0]  rule right 100
+role_contrast    passive      won  99.5 [98.5, 100.5]  agree  99.5 [98.5, 100.5]  rule right 100
+role_contrast    coordinated  won  99.9 [99.8, 100.0]  agree  99.9 [99.8, 100.0]  rule right 100
+role_contrast    participle   won  99.4 [98.5, 100.2]  agree  99.4 [98.5, 100.2]  rule right 100
+role_contrast    appositive   won  47.1 [43.8, 50.3]  agree  52.9 [49.7, 56.2]  rule right 0
+role_contrast    fronted      won  98.2 [97.0, 99.3]  agree  98.2 [97.0, 99.3]  rule right 100
+name_sufficient  active       won  51.2 [50.8, 51.6]  agree  51.2 [50.8, 51.6]  rule right 100
+name_sufficient  passive      won  49.7 [49.2, 50.1]  agree  49.7 [49.2, 50.1]  rule right 100
+name_sufficient  coordinated  won  51.4 [51.0, 51.8]  agree  51.4 [51.0, 51.8]  rule right 100
+name_sufficient  participle   won  49.4 [49.1, 49.7]  agree  49.4 [49.1, 49.7]  rule right 100
+name_sufficient  appositive   won  49.9 [49.8, 50.1]  agree  50.1 [49.9, 50.2]  rule right 0
+name_sufficient  fronted      won  50.9 [50.5, 51.3]  agree  50.9 [50.5, 51.3]  rule right 100
+ordinary         active       won  52.1 [51.5, 52.6]  agree  52.1 [51.5, 52.6]  rule right 100
+ordinary         passive      won  49.8 [49.3, 50.4]  agree  49.8 [49.3, 50.4]  rule right 100
+ordinary         coordinated  won  51.9 [51.4, 52.4]  agree  51.9 [51.4, 52.4]  rule right 100
+ordinary         participle   won  49.4 [48.9, 49.9]  agree  49.4 [48.9, 49.9]  rule right 100
+ordinary         appositive   won  50.2 [49.9, 50.4]  agree  49.8 [49.6, 50.1]  rule right 0
+ordinary         fronted      won  51.5 [51.0, 52.1]  agree  51.5 [51.0, 52.1]  rule right 100
+public_568M      active       won  84.0 [82.1, 85.9]  agree  84.0 [82.1, 85.9]  rule right 100
+public_568M      passive      won  81.2 [78.4, 84.1]  agree  81.2 [78.4, 84.1]  rule right 100
+public_568M      coordinated  won  78.5 [75.9, 81.1]  agree  78.5 [75.9, 81.1]  rule right 100
+public_568M      participle   won  72.5 [70.2, 74.8]  agree  72.5 [70.2, 74.8]  rule right 100
+public_568M      appositive   won  60.1 [59.1, 61.0]  agree  39.9 [39.0, 40.9]  rule right 0
+public_568M      fronted      won  82.7 [80.7, 84.6]  agree  82.7 [80.7, 84.6]  rule right 100
+role_contrast, appositive, comparisons won by seed [38.6, 56.7, 58.9, 49.9, 31.3]
+all eight wrong, by seed (cases, %) [3.2, 0.2, 0.2, 0.5, 11.5]
+graft rank 1 cases solved {'coordinated': 9.1, 'participle': 0.7, 'appositive': 0.8, 'fronted': 7.7}
+graft rank 2 cases solved {'coordinated': 64.8, 'participle': 32.1, 'appositive': 4.2, 'fronted': 48.2}
+graft rank 4 cases solved {'coordinated': 93.3, 'participle': 78.7, 'appositive': 3.3, 'fronted': 76.5}
+graft rank 8 cases solved {'coordinated': 97.9, 'participle': 93.0, 'appositive': 2.8, 'fronted': 83.4}
+graft rank 16 cases solved {'coordinated': 98.4, 'participle': 96.2, 'appositive': 2.9, 'fronted': 86.6}
+graft rank 32 cases solved {'coordinated': 98.9, 'participle': 96.7, 'appositive': 2.7, 'fronted': 88.2}
