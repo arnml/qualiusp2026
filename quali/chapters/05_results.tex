@@ -146,7 +146,7 @@ The direction is nearly always right for some verbs and nearly always wrong for 
 \subsection{Repair and benefit}
 \label{sec:res_dissociation}
 
-Does the graft keep what the full model gains from correct evidence? A review of this text raised the question, and saved outcomes answer it. The analysis is exploratory. For each model we take the accuracy at the final support with the correct earlier passages and subtract the accuracy of the same model with no prefix (Table~\ref{tab:dissociation}).
+Does the graft keep what the full model gains from correct evidence? We first examined saved outcomes, in an exploratory analysis, and then registered a test. For each model we take the accuracy at the final support with the correct earlier passages and subtract the accuracy of the same model with no prefix (Table~\ref{tab:dissociation}).
 
 \begin{table}[htbp]
 \centering
@@ -171,9 +171,35 @@ Three hops, names only & $6.8\,[0.2,13.6]$ & $8.8\,[1.7,16.0]$ & $2.1\,[-1.6,6.1
 
 The gain of the graft from correct passages is smaller by 8 to 10 points in both experiments. The three seeds of experiment 19 agree. Part of the difference comes from a higher accuracy with no prefix. With the correct passages alone, the graft is still behind by 6.7 points ($[4.6,9.1]$) in experiment 19 and 6.9 ($[4.5,9.6]$) in experiment 18. When only the bridge names are given, the two models gain about the same.
 
-\textbf{This is not a special loss of evidence use.} Sel-Question is hurt by the correct passages: they lower its accuracy by 34.2 points in experiment 19. Measured from that starting point, the graft recovers 84.0\% of the accuracy with correct passages (95\% CI $[78.5,88.9]$) and 86.9\% of the recall ($[80.4,93.1]$). The two shares do not differ reliably (difference 2.8 points, $[-3.7,9.5]$). The graft loses a similar part of both.
+The comparison needs care, because the control is hurt by the correct passages: they lower its accuracy by 34.2 points in experiment 19. The full update raises its accuracy from 35.7\% to 77.8\%, and the control reaches 69.8\% with no prefix. In the terms of Section~\ref{sec:method_benefit}, 34.2 of those 42.1 points are repair and only 7.9 are benefit. A graft that misses 6.7 points misses little of the change and most of the benefit. This reading was exploratory, so we registered a test on other questions.
 
-The point is what the recovered share contains. In experiment 19 the full update raises accuracy with correct passages from 35.7\% to 77.8\%. The control reaches 69.8\% with no prefix, so 34.2 of those 42.1 points repair harm and only 7.9 are a benefit of the evidence. A graft that misses 16\% of the change misses 6.7 points, most of the benefit. The same arithmetic explains why high recovery did not become a gain over one-shot selection. Recovery should therefore be reported together with the level that the control reaches without the unfamiliar input. Section~\ref{sec:core} asks at what rank the benefit returns.
+\textbf{Registered test across ranks.} Experiment 21 supported its three hypotheses (Table~\ref{tab:benefit_rank}). With correct passages, the rank-2 graft is 6.1 points below the full model (95\% CI $[4.6,7.7]$). Rank 16 exceeds rank 2 by 5.4 points ($[4.0,7.0]$) and the random control by 5.5 ($[4.0,7.0]$), which itself adds nothing to rank 2. Rank 16 exceeds the harmless level by 13.4 points ($[8.6,18.3]$). All intervals clear the margin of three points and all seeds agree. Rank 8 is the smallest rank within three points of the full model.
+
+\begin{table}[htbp]
+\centering
+\caption{Accuracy at the final support by graft rank, in percent, on 870 questions and three seeds (experiment 21). Benefit is the difference between accuracy with correct passages and the harmless level, 64.7\%, with 95\% intervals. Recall@5 is iterative and was measured up to rank 16. One-shot recall@5 of Sel-Question is 85.2.}
+\label{tab:benefit_rank}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & Correct passages & Benefit & Names only & Recall@5 \\
+\midrule
+Sel-Question & 36.5 & $-28.2\,[-33.1,-23.4]$ & 72.7 & 59.2 \\
+Rank 1 & 65.9 & $1.2\,[-3.8,6.2]$ & 76.1 & 83.8 \\
+Rank 2 & 72.6 & $7.9\,[2.9,13.1]$ & 77.5 & 86.4 \\
+Rank 2 plus random & 72.6 & $7.9\,[2.8,13.1]$ & 77.6 & --- \\
+Rank 4 & 75.1 & $10.4\,[5.5,15.5]$ & 76.9 & 86.9 \\
+Rank 8 & 76.9 & $12.2\,[7.3,17.2]$ & 76.5 & 87.3 \\
+Rank 16 & 78.1 & $13.4\,[8.6,18.3]$ & 76.2 & 88.1 \\
+Rank 64 & 78.6 & $13.9\,[9.2,18.8]$ & 76.0 & --- \\
+Sel-Evidence & 78.8 & $14.1\,[9.3,19.0]$ & 75.8 & 88.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Repair is more compact than benefit.} Rank 2 recovers 92.2\% of the recall gap on these reserved questions ($[86.9,97.1]$), yet it carries about 56\% of the benefit, against 95\% at rank 16 (exploratory shares). Experiment 19 had suggested almost no benefit at rank 2 ($1.2$ points, $[-4.5,6.9]$). The estimate here is higher and the intervals overlap. Experiment 21 has fewer three-hop questions (15\% against 43\%), and for these the benefit at rank 2 is only 1.7 points. High recovery should therefore be reported together with the harmless level.
+
+\textbf{What the benefit does not show.} Three limits apply. First, names explain much of it. Given only the bridge names, Sel-Question itself gains 8.0 points over no prefix ($[3.5,12.7]$). With the full passages, rank 2 only equals that level ($-0.1$, $[-4.0,3.9]$) and rank 16 exceeds it by 5.4 points ($[1.2,9.5]$). For rank 16, full passages are not reliably better than names ($1.9$, $[-1.5,5.2]$). These contrasts are exploratory, and they agree with the absence of evidence for use of the relation (Section~\ref{sec:res_controls}). Second, the correct passages are supplied. When the selector relies on its own choices, rank 16 exceeds one-shot selection by 2.8 points of recall@5 ($[-0.5,6.2]$), which is not reliable. Third, the result concerns one architecture and one dataset.
 
 \section{Replication across datasets}
 \label{sec:res_replication}
@@ -329,7 +355,7 @@ With Sel-HotpotQA (trained on HotpotQA), the top ten paragraphs contained all su
 \section{Summary}
 \label{sec:res_summary}
 
-Table~\ref{tab:claims} separates the findings by question. Matrix-wise truncation recovered most of the iterative gap across three datasets. Only MuSiQue provided evidence of a benefit on long chains, measured with the full iterative model. The graft distinguished correct predecessors from distractors on two-hop questions (RQ2). Training with evidence adds more than adaptation to the format, although about half of the iterative gap requires no useful evidence. Most of what the graft recovers is repair of the harm done to the control, and it keeps only part of the benefit of correct passages. Names carry much of the rest, and use of the requested relation is not shown. Whether the graft preserves the long-chain benefit remains open.
+Table~\ref{tab:claims} separates the findings by question. Matrix-wise truncation recovered most of the iterative gap across three datasets. Only MuSiQue provided evidence of a benefit on long chains, measured with the full iterative model. The graft distinguished correct predecessors from distractors on two-hop questions (RQ2). Training with evidence adds more than adaptation to the format, although about half of the iterative gap requires no useful evidence. Most of what the rank-2 graft recovers is repair of the harm done to the control. It keeps part of the benefit of correct passages, and rank 16 keeps almost all of it. Names explain much of this benefit, and use of the requested relation is not shown. Whether the graft preserves the long-chain benefit remains open.
 
 \begin{table}[htbp]
 \centering
@@ -345,6 +371,7 @@ The graft increases predecessor sensitivity & RQ2 & C ($+39.9$ points) & \ref{se
 Evidence content matters beyond the input format & RQ2 & C ($+19.3$ points) & \ref{sec:res_controls} \\
 Role accuracy above 50\% on constructed items & RQ2 & C (57.6\%), but no better than the format control & \ref{sec:res_controls} \\
 The graft keeps less of the gain from correct passages than the full model & RQ1, RQ2 & E ($-10.4$ and $-8.3$ points) & \ref{sec:res_dissociation} \\
+Rank 16 restores accuracy that rank 2 lacks, and gives a benefit over the harmless level & RQ1, RQ2 & C ($+5.4$ and $+13.4$ points) & \ref{sec:res_dissociation} \\
 Fixed rank 2 on 2Wiki and HotpotQA & RQ3 & C on 2Wiki and the HotpotQA retest & \ref{sec:res_replication} \\
 Rank-2 recovery with unmatched data & RQ1 & C (84.7\%; confounded) & \ref{sec:res_rank} \\
 Iterative selection improves recall@5 on four-hop questions & RQ4 & C ($+0.055$; heterogeneous by source) & \ref{sec:res_long} \\

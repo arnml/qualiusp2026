@@ -25,6 +25,8 @@ Replacing a same-question distractor with the correct predecessor improved next-
 
 [Experiment 17](experiments/exp17_hotpot_audit/README.md) refitted the models and tested **700 HotpotQA questions that no earlier study had used**. The rank-2 graft recovered **89.5%** of the iterative gap (95% CI 78.8–100). The control, graft and full model succeeded on 577, 654 and 663 questions. One-shot selection succeeded on 658. The low-rank result concerns the conditioning update under iterative inference.
 
+[Experiment 21](experiments/exp21_benefit_by_rank/README.md) separated repair from benefit on 870 further MuSiQue questions. Most of what rank 2 recovers is repair of the harm that earlier passages do to the control. Rank 16 also carries almost all of the benefit of correct passages (+13.4 points, 95% CI 8.6–18.3), much of which bridge names can explain.
+
 The full iterative model improved four-hop recall by 5.5 percentage points and answer F1 by 0.076 on questions with at least three hops. The [claim ledger](experiments/HYPOTHESES.md) records subgroup selection, null results and uncertainty.
 
 ## Verify from a public clone

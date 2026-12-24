@@ -155,6 +155,13 @@ Experiment 19 tests the three explanations of Chapter~\ref{chap:intro}. All sele
 
 Both tests use 97.5\% intervals, a Bonferroni correction for two tests.
 
+\section{Repair, benefit and rank}
+\label{sec:method_benefit}
+
+Sel-Question is hurt by earlier passages, so a rise in its accuracy after grafting mixes two effects. We call its accuracy with no prefix the \emph{harmless level}. The rise up to this level is \emph{repair}, and anything above it is \emph{benefit}. Experiment 21 grafts the leading 1, 2, 4, 8, 16, 32 or 64 components of the three updates of experiment 19, supplies the correct earlier passages and measures top-1 accuracy at the final support. A random control keeps components 1 and 2 and replaces the directions of components 3 to 16 by random ones orthogonal to them, with the same singular values (five draws per seed).
+
+The 870 questions had not been scored in this comparison. At most five come from each group linked by shared subquestions (293 groups), and the bootstrap resamples groups. Three tests were registered in a fixed sequence, each confirmatory only if the previous one succeeds, which keeps the overall error at 5\%: rank 2 falls below the full model; rank 16 exceeds rank 2 and the random control; and rank 16 exceeds the harmless level. An effect counts as material if its interval clears three points.
+
 \section{Computational cost}
 \label{sec:compute}
 
@@ -176,6 +183,7 @@ Exp. & Work & Hardware & Time \\
 16 & Training of six selectors for the replication & T4 & 19.4 min, summed \\
 6 & Scoring of 44 graft configurations & CPU & 4.9 h, summed \\
 11 & Scoring of 34 graft configurations & CPU & 9.5 h, summed \\
+21 & Scoring of 45 variants on 870 questions & T4 & 3.4 h \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -187,7 +195,7 @@ These times describe the feasibility of the study and are not a benchmark of the
 \section{Research protocol}
 \label{sec:protocol}
 
-\textbf{Registration and interpretation.} A protocol specifies the question, splits, metrics, decision rules, resources and expectations before evaluation \cite{nosek2018preregistration}. Experiments 1 and 2 were exploratory. Experiment 3 registered a stopping decision, experiment 4 used a staged design with amendments, and experiment 5 was descriptive. Experiments 6--19 have prospective protocols. The records reconstructed later for experiments 1, 2, 4 and 5 document procedure only. Appendix~\ref{app:index} distinguishes these studies from registered tests.
+\textbf{Registration and interpretation.} A protocol specifies the question, splits, metrics, decision rules, resources and expectations before evaluation \cite{nosek2018preregistration}. Experiments 1 and 2 were exploratory. Experiment 3 registered a stopping decision, experiment 4 used a staged design with amendments, and experiment 5 was descriptive. Experiments 6--21 have prospective protocols. The records reconstructed later for experiments 1, 2, 4 and 5 document procedure only. Appendix~\ref{app:index} distinguishes these studies from registered tests.
 
 We distinguish the primary comparison from any secondary test explicitly designated as confirmatory in advance. In experiment 12 the primary concerned utility and the secondary concerned recovery. Each had a separate decision rule. We report both, including failed tests, and use previously unused questions for prospective follow-up. Later protocols also discuss minimum detectable effects \cite{card2020power}.
 

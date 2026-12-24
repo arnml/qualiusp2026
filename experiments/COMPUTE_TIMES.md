@@ -26,9 +26,10 @@ The same recipe took 310.5 min on the CPU and 4.9 min on a T4, about 63 times le
 | 06 | 44 graft configurations | CPU | 4.9 h, summed | [dev300](exp06_skill_size/results/grafts_dev300.jsonl), [dev1000](exp06_skill_size/results/grafts_dev1000.jsonl) |
 | 08 | One-shot scores for 5,400 questions | CPU | about 63 min | [report](exp08_musique/README.md) |
 | 11 | 34 graft configurations | CPU | 9.5 h, summed | [dev300](exp11_iteration_skill/results/grafts_dev300.jsonl), [test](exp11_iteration_skill/results/grafts_test.jsonl) |
-| 21 | 45 variants on 870 questions, 3.6 million passes | T4 (Kaggle) | running | added when it ends |
+| 21 | 45 variants on 870 questions, 3.6 million passes | T4 (Kaggle) | **3 h 22 min** | Kaggle log; 12,091 s to the end of the analysis |
+| 19 | Nine trainings and all scoring | T4 (Colab) | about 2 h | [report](exp19_evidence_controls/README.md) |
 
-**Not recorded:** session times of experiments 12 to 14 and 17 to 19, and scoring time of 16. Their protocols give estimates only. Experiments 3, 4, 7, 10 and 15 are not tabulated here. Times of exp04 are in [its report](exp04_astra_edit/README.md).
+**Not recorded:** session times of experiments 12 to 14, 17 and 18, and scoring time of 16. Their protocols give estimates only. Experiments 3, 4, 7, 10 and 15 are not tabulated here. Times of exp04 are in [its report](exp04_astra_edit/README.md).
 
 ## Why experiment 21 takes hours
 
@@ -40,6 +41,8 @@ It trains nothing, but it scores a lot. A question with a chain of *L* supports 
 | Iterative selection, 21 variants | 1,351,980 |
 | One-shot selection, 3 models | 52,200 |
 | **Total** | **3,617,640** |
+
+This is about 300 passes per second. A variant with iterative selection took about 7 min and one without it about 2.2 min.
 
 - The 45 variants are 15 per seed: two original models, seven ranks, five random controls and one graft without the top two components. The random controls alone take 737,820 passes. The pre-run review asked for several draws.
 - Inputs hold up to 512 tokens, because the earlier passages come before each candidate.

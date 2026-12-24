@@ -47,7 +47,7 @@ We will preregister each study before scoring evaluation questions. The designs 
 \subsection{Core studies}
 \label{sec:core}
 
-Table~\ref{tab:followups} summarizes the tests of compactness and direct learning. Direct training is the baseline the graft must be judged against: if a rank-2 adapter trained directly does as well, extracting one from a full update has only explanatory value.
+Table~\ref{tab:followups} summarizes the tests of compactness and direct learning. Experiment 21 showed that rank 2 is compact for repair and that rank 16 also carries the benefit of evidence (Section~\ref{sec:res_dissociation}), so both ranks matter. Direct training is the baseline the graft must be judged against: if an adapter of the same rank trained directly does as well, extracting one from a full update has only explanatory value.
 
 \begin{table}[htbp]
 \centering
@@ -58,9 +58,7 @@ Table~\ref{tab:followups} summarizes the tests of compactness and direct learnin
 \toprule
 Study & Comparison & Interpretation \\
 \midrule
-Direct training & Train LoRA adapters \cite{hu2022lora} of ranks 1, 2 and 4 on the matched control using the conditioned pairs. Compare three seeds per dataset with the extracted graft and full model. & Test rank 2 against the graft using a one-sided 95\% lower bound and a proposed non-inferiority margin of 0.02 recall. Comparable performance can arise from different subspaces \cite{biderman2024loralearnsless,shuttleworth2025illusion}. \\
-\addlinespace
-Benefit by rank (experiment 21) & Graft ranks 1 to 64 of the three existing MuSiQue updates on 870 unused questions, with the correct passages supplied. Compare rank 16 with rank 2, with rank 2 plus random directions of equal size, and with the control given no prefix. & Finds at what rank the benefit of evidence returns (Section~\ref{sec:res_dissociation}). If components 3 to 16 restore it, rank 2 is compact for repair only. If they do not, the change behind the benefit is not low-rank. \\
+Direct training & Train LoRA adapters \cite{hu2022lora} of ranks 2, 8 and 16 on the matched control using the conditioned pairs. Compare three seeds per dataset with the extracted graft and full model. & Test each adapter against the graft of the same rank using a one-sided 95\% lower bound and a proposed non-inferiority margin of 0.02 recall. Comparable performance can arise from different subspaces \cite{biderman2024loralearnsless,shuttleworth2025illusion}. \\
 \addlinespace
 Stability & Repeat extraction across seeds. Compare retained energy, stable rank and principal angles with repeated Gaussian and seed-noise controls \cite{altaf2026noisebaseline}. & Report recovery per seed. Compare the first principal angle with the lower fifth percentile of the noise distribution. Test whether the vector-only update recovers less than 20\%. \\
 \addlinespace
@@ -123,7 +121,7 @@ Table~\ref{tab:reject} lists the consequences. Those for content and relation we
 \toprule
 Claim & Rejected if & Consequence & Outcome so far \\
 \midrule
-Compactness: rank 2 recovers at least 80\% of the gap & The upper limit of the interval is below 80\% on the reserved set & Report the smallest rank that suffices, if any & Not yet tested on the reserved set \\
+Compactness: rank 2 recovers at least 80\% of the gap & The upper limit of the interval is below 80\% on the reserved set & Report the smallest rank that suffices, if any & Not rejected: 92.2\% $[86.9,97.1]$ on 870 reserved questions (experiment 21) \\
 \addlinespace
 Content: evidence matters beyond format & Sel-Evidence exceeds Sel-Mismatched by less than 5 points (upper limit of the 97.5\% interval) & Recovery is described as adaptation to the input format & Not rejected: $+19.3$ points $[14.4,24.4]$ \\
 \addlinespace
@@ -132,7 +130,7 @@ Relation: the choice follows the role & Accuracy on reversed roles is below 60\%
 \end{tabularx}
 \end{table}
 
-\textbf{What the dissertation contributes without a relational skill.} The results so far do not support a claim to a relational skill, and the contribution does not depend on one. (i) What iterative training adds to this selector can be held in a rank-2 update per matrix, as measured by recall, shown on three datasets and, on MuSiQue, for three training seeds. Most of this recovery is repair of harm, and the benefit of evidence must be measured apart (exploratory). (ii) The matched controls separate the effects of extra training data, input format and evidence content, which a comparison of recall mixes. Iterative reranking and truncated-SVD adapters are prior work \cite{zhang2024beamretrieval,vasani2025phlora}; these controls and what they reveal are the new part. (iii) The role test shows how a result above chance can mislead when the controls are not tested too. (iv) The full iterative model improves recall on four-hop questions and answers on questions with three or more hops, whatever the mechanism.
+\textbf{What the dissertation contributes without a relational skill.} The results so far do not support a claim to a relational skill, and the contribution does not depend on one. (i) What iterative training adds to this selector can be held in a rank-2 update per matrix, as measured by recall, shown on three datasets and, on MuSiQue, for three training seeds. Most of this recovery is repair of harm. The benefit of evidence needs more components: rank 16 carries almost all of it (experiment 21, on MuSiQue). (ii) The matched controls separate the effects of extra training data, input format and evidence content, which a comparison of recall mixes. Iterative reranking and truncated-SVD adapters are prior work \cite{zhang2024beamretrieval,vasani2025phlora}; these controls and what they reveal are the new part. (iii) The role test shows how a result above chance can mislead when the controls are not tested too. (iv) The full iterative model improves recall on four-hop questions and answers on questions with three or more hops, whatever the mechanism.
 
 \subsection{Which components matter?}
 
@@ -182,7 +180,7 @@ Table~\ref{tab:rq} maps the research questions of Chapter~\ref{chap:intro} to th
 \toprule
 RQ & Evidence so far & Follow-up \\
 \midrule
-RQ1 & The matched rank-2 graft recovers 86.8\% of the recall gap on MuSiQue (Section~\ref{sec:res_matched}) mostly as repair (Section~\ref{sec:res_dissociation}). & Benefit by rank, direct training, stability, reserved set \\
+RQ1 & The matched rank-2 graft recovers 86.8\% of the recall gap on MuSiQue (Section~\ref{sec:res_matched}) mostly as repair (Section~\ref{sec:res_dissociation}). Rank 16 also carries the benefit of evidence. & Direct training, stability \\
 RQ2 & The graft increases sensitivity to earlier evidence but falls short of the full model (Section~\ref{sec:res_oracle}). Content matters beyond format; use of the relation is not shown (Section~\ref{sec:res_controls}). & Experiment 20 (registered), reserved set \\
 RQ3 & Separate updates show high recovery, including 89.5\% on the HotpotQA follow-up set (Section~\ref{sec:audit}). & Stability, optional transfer \\
 RQ4 & Full iteration helps on long chains. The overall matched result is inconclusive (Sections~\ref{sec:res_matched}, \ref{sec:res_long}--\ref{sec:res_cascade}). & Four-hop graft test, reserved set, optional routing and second reader \\

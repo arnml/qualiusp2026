@@ -7,7 +7,7 @@
 1. Audit exposure and reserve disjoint questions before follow-up work. Include training pools, descriptive samples and the [exp17 allocation](../experiments/exp17_hotpot_audit/README.md). Its 700-question test passed. Only 722 validation IDs remained outside the audited HotpotQA sets at that point.
 2. Exclude the [491 experiment 18 IDs](../experiments/exp18_semantic_conditioning/manifest.json) from reuse. [Exp19](../experiments/exp19_evidence_controls/PROTOCOL.md) found that evidence content matters beyond format and did not show use of the relation. Its allocation file lists the questions kept in reserve. Next: train on reversed roles against an equal number of ordinary pairs. Replicate predecessor sensitivity on that reserve.
 3. Repeat the matched contrast across seeds and controls. Measure the vector-only update and remove leading components.
-4. Compare direct low-rank training against extraction. Test the graft on long chains against both one-shot and full iteration.
+4. [Exp21](../experiments/exp21_benefit_by_rank/README.md) found that rank 2 is compact for repair and that rank 16 carries almost all of the benefit. Compare direct low-rank training against extraction, now at ranks 2, 8 and 16. Test the graft on long chains against both one-shot and full iteration.
 5. Confirm a limited family of claims on reserved data with multiplicity control. Report uncertainty even if the available four-hop sample is small.
 
 ## Extensions

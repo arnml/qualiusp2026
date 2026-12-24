@@ -4,7 +4,7 @@
 
 [Exp20](exp20_role_contrast/PROTOCOL.md) is registered and not yet run: can contrasting examples teach the relation, and does it help on natural passages?
 
-[Exp21](exp21_benefit_by_rank/PROTOCOL.md) is registered and running: at what rank does a graft carry the benefit of evidence, and not only the repair of harm?
+[Exp21](exp21_benefit_by_rank/README.md) is done (2026-12-24): all three registered tests passed. A rank-2 graft falls 6.1 points short of the full model when correct passages are supplied. Rank 16 recovers 5.4 of them and exceeds the harmless level by 13.4. Bridge names explain much of that benefit.
 
 Measured run times and pass counts are in [COMPUTE_TIMES.md](COMPUTE_TIMES.md).
 
