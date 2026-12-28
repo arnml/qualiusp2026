@@ -32,7 +32,7 @@ One-shot selector & The question alone identifies the first support & Iteration 
 \addlinespace
 Router & One-shot scores predict the benefit & Passes are spent where they do not help & Weak prediction (AUC 0.60), yet $+0.027$ recall@5 \\
 \addlinespace
-Rank-2 adapter & Truncation keeps the benefit on long chains & Iteration costs more and gains nothing & Open; tested so far only against the iterative control \\
+Rank-2 adapter & Truncation keeps the benefit on long chains & Iteration costs more and gains nothing & Open: on reused four-hop questions no gain over one shot was shown \\
 \addlinespace
 Stopping rule & Scores reflect whether the set is complete & A support is cut or tokens are wasted & Saves tokens on HotpotQA and on MuSiQue at recall 0.95 only \\
 \bottomrule
@@ -99,7 +99,7 @@ Relation: the choice follows the role & Accuracy on reversed roles is below 60\%
 \end{tabularx}
 \end{table}
 
-\textbf{What the dissertation contributes without a relational skill.} The results so far do not support a claim to a relational skill, and the contribution does not depend on one. (i) What iterative training adds to this selector can be held in a rank-2 update per matrix, as measured by recall, shown on three datasets and, on MuSiQue, for three training seeds. Most of this recovery is repair of harm. The benefit of evidence needs more components: rank 16 carries almost all of it (experiment 21, on MuSiQue). (ii) The matched controls separate the effects of extra training data, input format and evidence content, which a comparison of recall mixes. Iterative reranking and truncated-SVD adapters are prior work \cite{zhang2024beamretrieval,vasani2025phlora}; these controls and what they reveal are the new part. (iii) The role test shows how a result above chance can mislead when the controls are not tested too. (iv) Contrasting examples teach the role in simple sentences, with a clear limit and no benefit on natural passages (experiment 20). (v) The full iterative model improves recall on four-hop questions and answers on questions with three or more hops, whatever the mechanism.
+\textbf{What the dissertation contributes without a relational skill.} The results so far do not support a claim to a relational skill, and the contribution does not depend on one. (i) What iterative training adds to this selector can be held in a rank-2 update per matrix, as measured by recall, shown on three datasets and, on MuSiQue, for three training seeds. Most of this recovery is repair of harm. The benefit of evidence needs more components: rank 16 carries almost all of it (experiment 21, on MuSiQue). (ii) The matched controls separate the effects of extra training data, input format and evidence content, which a comparison of recall mixes. Iterative reranking and truncated-SVD adapters are prior work \cite{zhang2024beamretrieval,vasani2025phlora}; these controls and what they reveal are the new part. (iii) The role test shows how a result above chance can mislead when the controls are not tested too. (iv) Contrasting examples teach the role in simple sentences, with a clear limit and no benefit on natural passages (experiment 20). (v) The full iterative model improves answers on questions with three or more hops, whatever the mechanism.
 
 \subsection{Which components matter?}
 
@@ -109,7 +109,7 @@ We will compare the extracted graft directly with one-shot and full iterative se
 
 \subsection{Independent confirmation}
 
-Before the remaining dissertation studies, we will reserve disjoint subsets of unused MuSiQue training questions and unused development questions from 2WikiMultiHopQA and HotpotQA. We will check identifiers against earlier splits and publish the allocation before scoring. The proposed family comprises rank-2 recovery, next-hop sensitivity and four-hop gain. We will specify one test per claim and apply Holm correction across the family. The limited number of unused four-hop questions may leave that comparison underpowered. We will report its interval even if the decision is inconclusive.
+Before the remaining dissertation studies, we will reserve disjoint subsets of unused MuSiQue training questions and unused development questions from 2WikiMultiHopQA and HotpotQA. We will check identifiers against earlier splits and publish the allocation before scoring. The proposed family comprises rank-2 recovery, next-hop sensitivity and four-hop gain. We will specify one test per claim and apply Holm correction across the family. The limited number of unused four-hop questions will probably leave that comparison underpowered: on the 566 questions of experiment 23, with linked questions resampled together, only a gain of about 0.12 was detectable. We will report its interval even if the decision is inconclusive.
 
 \subsection{Optional extensions}
 
@@ -121,8 +121,8 @@ A routing study would test whether the first iterative step improves the estimat
 \label{sec:threats}
 
 \begin{itemize}
-  \item \textbf{Effect size and multiplicity.} The estimated gain on long chains is modest ($+0.055$ recall@5 on four-hop questions) and heterogeneous between data sources. About fourteen pre-registered primary tests have been run, one per experiment and two in experiment 19, and no correction is applied across them. The four-hop result ($p=0.035$) would fail a Bonferroni correction across them. We will reserve independent data for confirmation and report that family of tests separately.
-  \item \textbf{One architecture.} All selectors are MiniLM-L6. Recovery was high across three datasets within this family. Only MuSiQue showed a significant long-chain benefit. Optional transfer tests would remain within this architecture.
+  \item \textbf{Effect size and multiplicity.} The estimated recall gain on long chains is modest ($+0.055$ recall@5 on four-hop questions), heterogeneous between data sources and not robust to linked questions. About fourteen pre-registered primary tests have been run, one per experiment and two in experiment 19, and no correction is applied across them. The four-hop result ($p=0.035$) would fail a Bonferroni correction across them. Several earlier intervals, including that of the answer F1 gain, treat questions as independent although some share subquestions; only the four-hop recall was reread with linked groups. We will reserve independent data for confirmation and report that family of tests separately.
+  \item \textbf{One architecture.} All selectors are MiniLM-L6. Recovery was high across three datasets within this family. Only MuSiQue showed a long-chain benefit, in the answers. Optional transfer tests would remain within this architecture.
   \item \textbf{One seed per analysed change, single control draws.} The grafting analyses use the seed-0 models, except in experiment 19, where the graft recovered 85--89\% of the gap for each of three seeds. The random and seed-noise controls are single draws on the tuning sets. The stability study adds seeds for the other datasets and repeated draws.
   \item \textbf{One-dimensional changes.} Each graft adds the bias and normalization changes in full (about 30,000 parameters). The random control retains these changes. The seed-noise control uses its own vector changes. In experiment 19 the vector changes alone recovered 3.4\% of the gap.
   \item \textbf{Constructed role items.} The role test uses short invented sentences, unlike the training passages. Low accuracy there does not show that the selector ignores relations in natural text.
@@ -152,7 +152,7 @@ RQ & Evidence so far & Follow-up \\
 RQ1 & The matched rank-2 graft recovers 86.8\% of the recall gap on MuSiQue (Section~\ref{sec:res_matched}) mostly as repair (Section~\ref{sec:res_dissociation}). Rank 16 also carries the benefit of evidence. & Direct training, stability \\
 RQ2 & The graft increases sensitivity to earlier evidence but falls short of the full model (Section~\ref{sec:res_oracle}). Content matters beyond format; use of the relation is not shown (Section~\ref{sec:res_controls}). Contrasting examples teach the role in part (Section~\ref{sec:res_teach}). & Contrasts with intervening names, annotated natural steps \\
 RQ3 & Separate updates show high recovery, including 89.5\% on the HotpotQA follow-up set (Section~\ref{sec:audit}). & Stability, optional transfer \\
-RQ4 & Full iteration helps on long chains. The overall matched result is inconclusive (Sections~\ref{sec:res_matched}, \ref{sec:res_long}--\ref{sec:res_cascade}). & Four-hop graft test, reserved set, optional routing and second reader \\
+RQ4 & Full iteration improves answers on long chains; the four-hop recall gain is not robust. The overall matched result is inconclusive (Sections~\ref{sec:res_matched}, \ref{sec:res_long}--\ref{sec:res_cascade}). & Four-hop graft test, reserved set, optional routing and second reader \\
 \bottomrule
 \end{tabularx}
 \end{table}

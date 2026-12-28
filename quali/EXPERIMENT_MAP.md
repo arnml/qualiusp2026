@@ -24,7 +24,7 @@
 | [exp06](../experiments/exp06_skill_size/README.md) | A1 − A0 delta is low-rank, mid-layer | Ch. 5.3 (context) | C, mostly known | rank 4 → 80% |
 | [exp11](../experiments/exp11_iteration_skill/README.md) | The iteration change is rank 2 | Ch. 5.3 | C | 84.7% [74, 96] |
 | [exp12](../experiments/exp12_matched_control/README.md) | Pair-matched control; rank-2 recovery under iterative inference | Ch. 5.1 | primary N, secondary C | +0.040 n.s.; rank 2 → 86.8% |
-| [exp13](../experiments/exp13_cascade/README.md) | Fresh 4-hop confirmation; 4-hop cascade | Ch. 5.4 | C (4-hop); N (cascade) | +0.055 [+0.007, +0.102] |
+| [exp13](../experiments/exp13_cascade/README.md) | Fresh 4-hop confirmation; 4-hop cascade | Ch. 5.4 | C as registered but not robust to linked questions (4-hop); N (cascade) | +0.055 [+0.007, +0.102]; with linked groups resampled [−0.018, +0.133] |
 | [exp15](../experiments/exp15_answer_f1/README.md) | Answer F1 on ≥ 3-hop (order-controlled) | Ch. 5.5 | C | +0.076 F1 [+0.041, +0.112]; top 5 beats all paragraphs with 69% fewer tokens |
 | [exp14](../experiments/exp14_benefit_router/README.md) | Benefit-router cascade | Ch. 5.6 | C (primary); secondary b fragile | +0.027 recall@5 vs one-shot at 41 of 74 passes |
 | [exp16](../experiments/exp16_rank2_replication/README.md) | Rank-2 replication on 2Wiki + HotpotQA | Ch. 5.2 | 2Wiki passed, HotpotQA numerical pass with exclusion discrepancy | rank 2 → 97.1% (2Wiki), 92.1% (HotpotQA); random ≤ 22% |
@@ -33,6 +33,7 @@
 | [exp19](../experiments/exp19_evidence_controls/README.md) | Mismatched-evidence control and role reversal | Ch. 4 and 5.1 | both registered tests passed; the second is not claimed, because the control scores the same | content +19.3 points [14.4, 24.4]; role accuracy 57.6% [51.2, 64.0] |
 | [exp20](../experiments/exp20_role_contrast/README.md) | Role-contrast training | Ch. 4 and 5.1 | test 1 C, claimed in part; test 2 rejected; test 3 inconclusive | solved cases +72.1 points [69.8, 74.3]; both traps 2.6%; natural −3.0 [−5.6, −0.4] |
 | [exp21](../experiments/exp21_benefit_by_rank/README.md) | Benefit of evidence by graft rank | Ch. 5.1 | C (three tests in sequence) | rank 2 −6.1 points against the full model; rank 16 +13.4 [8.6, 18.3] over the harmless level |
+| [exp23](../experiments/exp23_graft_four_hop/README.md) | Do the grafts keep the four-hop gain? (reanalysis of the exp13 questions) | Ch. 5.4 | N (not established) | full − one shot +3.8 [−4.2, 12.6]; rank 16 − full −1.3 [−2.8, 0.2]; rank 2 − full −5.2 [−8.9, −1.1] |
 
 ## Historical studies (appendix only)
 
@@ -49,4 +50,4 @@
 
 ## Proposed work
 
-See [Chapter 6](chapters/06_plan.tex) for priorities and decision rules. Reserve independent data first. Replication of sensitivity, component removal, seed robustness and four-hop graft performance precede optional routing improvements. The others are not registered protocols.
+See [Chapter 6](chapters/06_plan.tex) for priorities and decision rules. Reserve independent data first. Replication of sensitivity, component removal, seed robustness and a four-hop graft test on reserved questions precede optional routing improvements. The others are not registered protocols.

@@ -292,6 +292,10 @@ An exploratory reading of the matched control suggested that the gain of iterati
 
 This test stands alone. With a Bonferroni correction across all the registered tests of this work it would not pass (Section~\ref{sec:threats}). The effect was positive in both sources but heterogeneous: $+0.139$ on the development questions ($p=0.006$) and $+0.020$ on the training questions (not significant). The three training seeds gave $+0.055$, $+0.044$ and $+0.016$. All are positive, but the registered decision used the first, which is also the largest. On all 1,017 reserved development questions (exploratory), iterative selection gained 0.052 recall@5 ($p=0.0009$). The gain was close to zero on two-hop questions, $+0.078$ on three-hop questions ($p=0.010$) and $+0.139$ on four-hop questions ($p=0.006$). The absence of a two-hop gain depends on the cutoff. At recall@$(|\text{gold}|+1)$ the two-hop difference is $+0.066$ (95\% CI $[0.026,0.106]$, exploratory). Iteration moves the second support higher in the list, which a budget of five passages hides.
 
+The test also treats the 566 questions as independent, and they are not. Shared subquestions link them into 91 groups, the largest with 23 questions. Resampling these groups, the same difference has a 95\% interval of $[-0.018,0.133]$ (exploratory). The estimate stays positive, but the result does not show that it is above zero.
+
+Experiment 23 asked on the same questions whether the grafts keep this gain. It is a registered reanalysis, not a confirmation: the results of the full model on these questions had been read, and 321 of them share a subquestion with the questions used to fit the selectors. It uses the three model pairs of experiment 19, averages over seeds, resamples linked groups and gives 97.5\% intervals. Over one-shot selection (0.453), the full model gained $+0.038$ $[-0.042,0.126]$, the rank-16 graft $+0.025$ $[-0.057,0.113]$ and the rank-2 graft $-0.014$ $[-0.103,0.077]$. No gain is shown, so the question of whether a graft keeps it remains open. Against the full model used iteratively, rank 16 was within 0.03 ($-0.013$ $[-0.028,0.002]$) and rank 2 lost recall ($-0.052$ $[-0.089,-0.011]$). The test could detect only a gain of about 0.12, so it does not show that the gain is absent. The estimate is higher on the 245 questions that share no subquestion with the fitting questions ($+0.090$) than on the other 321 ($-0.002$, descriptive).
+
 \section{Answer quality}
 \label{sec:res_f1}
 
@@ -387,7 +391,7 @@ With Sel-HotpotQA (trained on HotpotQA), the top ten paragraphs contained all su
 \section{Summary}
 \label{sec:res_summary}
 
-Table~\ref{tab:claims} separates the findings by question. Matrix-wise truncation recovered most of the iterative gap across three datasets. Only MuSiQue provided evidence of a benefit on long chains, measured with the full iterative model. The graft distinguished correct predecessors from distractors on two-hop questions (RQ2). Training with evidence adds more than adaptation to the format, although about half of the iterative gap requires no useful evidence. Most of what the rank-2 graft recovers is repair of the harm done to the control. It keeps part of the benefit of correct passages, and rank 16 keeps almost all of it. Names explain much of this benefit, and use of the requested relation is not shown. Contrasting examples teach the role in simple sentences, without a benefit on natural passages. Whether the graft preserves the long-chain benefit remains open.
+Table~\ref{tab:claims} separates the findings by question. Matrix-wise truncation recovered most of the iterative gap across three datasets. Evidence of a benefit on long chains comes only from the answers on MuSiQue, with the full iterative model. The recall gain on four-hop questions is not robust. The graft distinguished correct predecessors from distractors on two-hop questions (RQ2). Training with evidence adds more than adaptation to the format, although about half of the iterative gap requires no useful evidence. Most of what the rank-2 graft recovers is repair of the harm done to the control. It keeps part of the benefit of correct passages, and rank 16 keeps almost all of it. Names explain much of this benefit, and use of the requested relation is not shown. Contrasting examples teach the role in simple sentences, without a benefit on natural passages. Whether the graft preserves a long-chain benefit remains open.
 
 \begin{table}[htbp]
 \centering
@@ -408,7 +412,8 @@ Role contrasts improve natural selection & RQ2 & Rejected ($-3.0$ points) & \ref
 Rank 16 restores accuracy that rank 2 lacks, and gives a benefit over the harmless level & RQ1, RQ2 & C ($+5.4$ and $+13.4$ points) & \ref{sec:res_dissociation} \\
 Fixed rank 2 on 2Wiki and HotpotQA & RQ3 & C on 2Wiki and the HotpotQA retest & \ref{sec:res_replication} \\
 Rank-2 recovery with unmatched data & RQ1 & C (84.7\%; confounded) & \ref{sec:res_rank} \\
-Iterative selection improves recall@5 on four-hop questions & RQ4 & C ($+0.055$; heterogeneous by source) & \ref{sec:res_long} \\
+Iterative selection improves recall@5 on four-hop questions & RQ4 & C as registered ($+0.055$), not robust to linked questions & \ref{sec:res_long} \\
+The grafts keep a four-hop recall gain & RQ1, RQ4 & N (no gain shown, even for the full model) & \ref{sec:res_long} \\
 Answer F1 improves on questions with $\ge$3 hops & RQ4 & C ($+0.076$; subgroup chosen from recall) & \ref{sec:res_f1} \\
 A benefit router improves on one-shot selection in a cascade & RQ4 & C ($+0.027$, 41 of 74 passes) & \ref{sec:res_cascade} \\
 Iterative selection outperforms one-shot at matched training data & RQ4 & N ($+0.040$, $p=0.11$) & \ref{sec:res_matched} \\

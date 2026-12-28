@@ -26,7 +26,7 @@ No. & Question & Answer (status) & Section \\
 10 & Does adaptive stopping reduce the cost of the iterative ranker? & At recall 0.95 yes, at 0.90 no; iterative scores are not a better stopping signal (confirmed at 0.95; null otherwise) & \ref{sec:res_adaptive} \\
 11 & Is the weight change behind iteration low-rank? & A rank-2 graft recovers 84.7\% of its effect (confirmed) & \ref{sec:res_rank} \\
 12 & With identical data, does iteration help, and what does rank 2 recover? & No significant overall gain ($+0.040$, null); a rank-2 graft recovers 86.8\% (confirmed, secondary test) & \ref{sec:res_matched} \\
-13 & Does iteration help four-hop chains, and does a hop-count router help? & Four-hop gain $+0.055$ (confirmed); the hop-count cascade did not pass its tests (null) & \ref{sec:res_long}, \ref{sec:res_cascade} \\
+13 & Does iteration help four-hop chains, and does a hop-count router help? & Four-hop gain $+0.055$ (not robust, see 23); the hop-count cascade did not pass its tests (null) & \ref{sec:res_long}, \ref{sec:res_cascade} \\
 14 & Does a router trained on iteration benefit make a useful cascade? & $+0.027$ over one-shot selection with 55\% of the passes of always-iterative selection (confirmed) & \ref{sec:res_cascade} \\
 15 & Does the evidence gain improve the reader's answers? & Answer F1 $+0.076$ on questions with three or more hops (confirmed) & \ref{sec:res_f1} \\
 16 & Does the rank-2 result replicate? & 97.1\% on 2WikiMultiHopQA and 92.1\% on HotpotQA (prior exposure on HotpotQA) & \ref{sec:res_replication} \\
@@ -36,6 +36,7 @@ No. & Question & Answer (status) & Section \\
 20 & Can contrasting examples teach the relation? & In part ($+72.1$ points, one pattern fails); no natural benefit & \ref{sec:res_teach} \\
 21 & At what rank does a graft give a benefit of evidence? & Rank 16: $+13.4$ points over the harmless level (confirmed) & \ref{sec:res_dissociation} \\
 22 & Do examples repair the failure on intervening names? & No results yet (registered) & \ref{sec:semantic_test} \\
+23 & Do the grafts keep the four-hop gain? & Not established: no gain shown on the reused questions & \ref{sec:res_long} \\
 \bottomrule
 \end{tabularx}
 \end{table}
