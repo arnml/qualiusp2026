@@ -1,0 +1,16 @@
+exp13 iterative minus one-shot, recall@5 points, resampling linked groups
+  seed 0, all 566 (n=566): +5.5 [-1.8, 13.3] SE 3.9
+  seed 0, linked to fitting (n=321): +0.9 [-8.2, 10.2] SE 4.7
+  seed 0, not linked (n=245): +11.4 [0.0, 23.6] SE 6.1
+  mean of 3 seeds, all 566 (n=566): +3.8 [-3.2, 11.6] SE 3.8
+  mean of 3 seeds, linked to fitting (n=321): -0.2 [-9.0, 9.0] SE 4.6
+  mean of 3 seeds, not linked (n=245): +9.1 [-1.5, 20.5] SE 5.7
+gain over one-shot: SE 3.8; detectable at 80% power 11.6; power for a gain of 4 points 12%, of 10 points 66%
+design effect of the groups on the SE: 1.69
+These are scenarios, not estimates: the spread on four hops and the effect of the groups on this contrast are unknown
+rank 2 minus full, spread x1.0, groups x1.00: SE 0.8; power to read 'within 3 points' if equal 93%, if 1 point lower 59%
+rank 2 minus full, spread x1.3, groups x1.69: SE 1.8; power to read 'within 3 points' if equal 29%, if 1 point lower 13%
+rank 2 minus full, spread x2.0, groups x2.50: SE 4.0; power to read 'within 3 points' if equal 7%, if 1 point lower 4%
+rank 16 minus full, spread x1.0, groups x1.00: SE 0.4; power to read 'within 3 points' if equal 100%, if 1 point lower 100%
+rank 16 minus full, spread x1.3, groups x1.69: SE 0.8; power to read 'within 3 points' if equal 93%, if 1 point lower 59%
+rank 16 minus full, spread x2.0, groups x2.50: SE 1.8; power to read 'within 3 points' if equal 27%, if 1 point lower 12%
