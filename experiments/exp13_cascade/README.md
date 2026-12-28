@@ -45,6 +45,7 @@ Pre-registered in [PROTOCOL.md](PROTOCOL.md) (commit d071b74, revised after an a
 ## What this changes
 
 - **H6-4hop:** confirmed (C). The effect is modest (+0.055) and heterogeneous across sources.
+- **Later correction ([exp23](../exp23_graft_four_hop/README.md), 2026-12-28):** the test above treats questions as independent. They form 91 groups linked by shared subquestions, and resampling the groups gives +0.055 [−0.018, +0.133]. The result is not robust.
 - **Cascade (H11):** N. A 4-hop router built from one-shot score features does not make a useful cascade.
 - **For the thesis:**
   - *Research:* the conditioning skill (a rank-2 change, exp12) gives a real gain on chains of 3 or more hops, about +0.05 to +0.14 recall@5, and nothing on 2-hop chains.

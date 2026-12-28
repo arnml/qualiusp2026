@@ -6,6 +6,8 @@
 
 [Exp22](exp22_intervening_names/PROTOCOL.md) is registered and not yet run: does exp20 fail on intervening names for lack of examples?
 
+[Exp23](exp23_graft_four_hop/README.md) is done (2026-12-28): on the four-hop questions of exp13, the gain over one-shot selection is not reliable even for the full model. A rank-16 graft stays within 3 points of it and a rank-2 graft does not.
+
 [Exp21](exp21_benefit_by_rank/README.md) is done (2026-12-24): all three registered tests passed. A rank-2 graft falls 6.1 points short of the full model when correct passages are supplied. Rank 16 recovers 5.4 of them and exceeds the harmless level by 13.4. Bridge names explain much of that benefit.
 
 Measured run times and pass counts are in [COMPUTE_TIMES.md](COMPUTE_TIMES.md).

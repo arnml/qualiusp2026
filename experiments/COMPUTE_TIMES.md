@@ -27,6 +27,7 @@ The same recipe took 310.5 min on the CPU and 4.9 min on a T4, about 63 times le
 | 08 | One-shot scores for 5,400 questions | CPU | about 63 min | [report](exp08_musique/README.md) |
 | 11 | 34 graft configurations | CPU | 9.5 h, summed | [dev300](exp11_iteration_skill/results/grafts_dev300.jsonl), [test](exp11_iteration_skill/results/grafts_test.jsonl) |
 | 21 | 45 variants on 870 questions, 3.6 million passes | T4 (Kaggle) | **3 h 22 min** | Kaggle log; 12,091 s to the end of the analysis |
+| 23 | 4 models × 3 seeds on 566 four-hop questions, 638,000 passes | T4 (Kaggle) | **42 min** | [run.json](exp23_graft_four_hop/results/run.json), 2026-12-28 20:34 to 21:16 UTC |
 | 19 | Nine trainings and all scoring | T4 (Colab) | about 2 h | [report](exp19_evidence_controls/README.md) |
 | 20 | 15 trainings and all scoring | two T4s (Kaggle) | 2 h 30 min | [run.json](exp20_role_contrast/results/run.json) |
 
