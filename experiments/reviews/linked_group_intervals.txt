@@ -1,0 +1,34 @@
+
+exp12, matched control, recall@5: 400 questions, 227 linked groups, largest 13
+  primary: full iterative - control one-shot: +0.040 | by question [-0.005, 0.085] | by group [-0.011, 0.094]
+  gap: full - control, both iterative: +0.340 | by question [0.287, 0.393] | by group [0.274, 0.402]
+  repaired: graft - control: +0.295 | by question [0.245, 0.347] | by group [0.236, 0.353]
+  graft - control one-shot: -0.005 | by question [-0.052, 0.045] | by group [-0.060, 0.050]
+  recovery: 86.8% | by question [77.778, 95.833] | by group [77.852, 96.639]
+
+exp11, unmatched graft, recall@5: 400 questions, 227 linked groups, largest 13
+  recovery: 84.7% | by question [73.554, 96.154] | by group [72.726, 96.263]
+
+exp13, reserved development questions, recall@5: 1017 questions, 376 linked groups, largest 27
+  all: iterative - one-shot: +0.052 | by question [0.022, 0.083] | by group [0.005, 0.098]
+  2 hops: +0.009 | by question [-0.026, 0.047] | by group [-0.029, 0.048]
+  3 hops: +0.078 | by question [0.022, 0.134] | by group [-0.009, 0.166]
+  4 hops: +0.139 | by question [0.042, 0.229] | by group [-0.018, 0.303]
+
+exp14, unused training questions, recall@5: 2000 questions, 851 linked groups, largest 22
+  always iterative - one-shot: +0.022 | by question [0.004, 0.041] | by group [0.000, 0.045]
+  benefit cascade - one-shot (primary): +0.023 | by question [0.012, 0.035] | by group [0.009, 0.037]
+  benefit cascade - hop-count cascade: +0.025 | by question [0.013, 0.037] | by group [0.011, 0.039]
+  benefit cascade - always iterative: +0.001 | by question [-0.013, 0.015] | by group [-0.014, 0.016]
+
+exp15, reserved development questions, answer F1: 1017 questions, 376 linked groups, largest 27
+  >=3 hops, order-controlled (primary): +0.076 | by question [0.041, 0.112] | by group [0.017, 0.144]
+  >=3 hops, ranker order: +0.057 | by question [0.019, 0.095] | by group [-0.004, 0.124]
+  all questions: +0.038 | by question [0.012, 0.064] | by group [0.003, 0.076]
+  2 hops: +0.014 | by question [-0.021, 0.050] | by group [-0.019, 0.050]
+
+exp10, adaptive stopping: 400 questions, 227 linked groups, largest 13
+  recall 0.90: adaptive - fixed k, tokens: -42.565 | by question [-94.501, 9.385] | by group [-109.952, 26.809]
+  recall 0.95: adaptive - fixed k, tokens: -244.107 | by question [-295.298, -194.154] | by group [-307.955, -180.180]
+
+exp18, semantic conditioning: 491 questions, 491 linked groups, largest 1

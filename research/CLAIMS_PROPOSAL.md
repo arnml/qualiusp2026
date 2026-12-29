@@ -37,7 +37,26 @@ This replaces "does iterative selection improve retrieval?". Retrieval gains sta
 | C1 | Treating questions that share subquestions as independent can overstate certainty | exp23, reanalysis: the same exp13 estimate of +5.5 has [0.7, 10.2] by question and [−1.8, 13.3] by linked group | one case |
 | C2 | Whether the graft keeps the four-hop gain is not established; the gain itself is not reliable by linked group | exp23 | registered, open |
 
-Other intervals in the text that treat questions as independent, including answer F1 +0.076 (exp15), were not recomputed by group. Either recompute them or say so.
+### Other intervals, recomputed by linked group
+
+Exploratory, 95%, MuSiQue only ([script](../experiments/reviews/linked_group_intervals.py), [output](../experiments/reviews/linked_group_intervals.txt)). `quali/` still shows the intervals by question.
+
+| Estimate | By question, as in the text | By linked group | Reading |
+|---|---|---|---|
+| Answer F1, ≥3 hops (exp15, primary) | +0.076 [0.041, 0.112] | [0.017, 0.144] | holds, wider |
+| Answer F1, ≥3 hops, ranker order | +0.057 [0.019, 0.095] | [−0.004, 0.124] | **no longer above zero** |
+| Answer F1, all questions | +0.038 [0.012, 0.064] | [0.003, 0.076] | holds, barely |
+| Recall, 1,017 development questions | +0.052 [0.022, 0.083] | [0.005, 0.098] | holds, barely |
+| Recall, three hops | +0.078 [0.022, 0.134] | [−0.009, 0.166] | **no longer above zero** |
+| Recall, four hops | +0.139 [0.042, 0.229] | [−0.018, 0.303] | **no longer above zero** |
+| Always iterative − one-shot (exp14) | +0.022 [0.004, 0.041] | [0.000, 0.045] | at the limit |
+| Benefit router − one-shot (exp14), local refit | +0.023 [0.012, 0.035] | [0.009, 0.037] | holds |
+| Adaptive stopping, tokens at recall 0.95 (exp10) | −244 [−295, −194] | [−308, −180] | holds |
+| Graft recovery (exp12) | 86.8% [77.8, 95.8] | [77.9, 96.6] | unchanged |
+
+- The router's registered +0.027 [0.016, 0.039] came from a fit that does not reproduce locally (see the exp14 README), so its group interval is for the local refit.
+- The p-values in the text also treat questions as independent.
+- Not recomputed: 2WikiMultiHopQA and HotpotQA (no subquestion identifiers), the two-hop difference at gold+1, and the earlier audit subsets. Experiment 18 has no linked questions; experiments 19, 21 and 23 already resample groups.
 
 ## B3: two measures of the same graft
 
