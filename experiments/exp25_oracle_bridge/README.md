@@ -44,6 +44,7 @@ limit 4.8, so the decision is **go on to stage 2**. The primary is +9.6, +8.6 an
 - The primary changes the checkpoint and the selection procedure together with the answer. Exact set for Sel-Evidence
   without the answer (e_only, one pass) was not scored, so the 8.9 points cannot all be credited to the answer. At
   the hop level the same checkpoint goes from 47.8 to 58.1 when the answer is added.
+  [Exp26](../exp26_answer_control/README.md) later scored e_only: 34.2, so the answers add 13.4 points.
 - A gate, not a confirmation: some questions had been scored in exp14, exp20 and exp21.
 - The selectors never saw a bare answer after the question in training.
 - Groups link only the selected questions. The pre-run review says grouping over the whole training file gives fewer,

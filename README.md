@@ -33,6 +33,8 @@ Replacing a same-question distractor with the correct predecessor improved next-
 
 [Experiment 25](experiments/exp25_oracle_bridge/README.md) asked, without training, what an ideal bridge would add on three- and four-hop questions. Annotated bridge answers gain 8.9 points of exact evidence sets over the question alone (95% CI 4.8–13.1), which passes the registered gate. They do not beat the selector's own earlier passages (−2.7 points, 95% CI −6.9 to 1.5).
 
+[Experiment 26](experiments/exp26_answer_control/README.md) added the missing control. Against the same selector with the question alone, the annotated answers gain 13.4 points (95% CI 9.4–17.4), so the gate holds. The selector's own earlier passages gain 16.1.
+
 The full iterative model improved four-hop recall by 5.5 percentage points and answer F1 by 0.076 on questions with at least three hops. The [claim ledger](experiments/HYPOTHESES.md) records subgroup selection, null results and uncertainty.
 
 ## Verify from a public clone

@@ -10,7 +10,7 @@
 4. [Exp21](../experiments/exp21_benefit_by_rank/README.md) found that rank 2 is compact for repair and that rank 16 carries almost all of the benefit. Compare direct low-rank training against extraction, now at ranks 2, 8 and 16. [Exp23](../experiments/exp23_graft_four_hop/README.md) tested the grafts on the exp13 four-hop questions: rank 16 is within 3 points of full iteration, rank 2 is not, and no gain over one-shot selection is demonstrated, even for the full model. A test on reserved four-hop questions needs linked groups in its power calculation; the reserved sample is probably too small.
 5. Confirm a limited family of claims on reserved data with multiplicity control. Report uncertainty even if the available four-hop sample is small.
 
-[Exp25](../experiments/exp25_oracle_bridge/README.md) passed the gate for stage 2 of the chain-training pilot. Before stage 2: score Sel-Evidence without the answer (the control the gate lacks), compare against iteration and not only the question alone, and revisit the 3-point margin, since these groups detect only about 6.7 to 8.2 points.
+[Exp25](../experiments/exp25_oracle_bridge/README.md) passed the gate for stage 2 of the chain-training pilot, and [exp26](../experiments/exp26_answer_control/README.md) showed that the annotated answers add 13.4 points on the same checkpoint. The oracle answers still do not beat iteration (−2.7). Before stage 2: take iteration, not the question alone, as the comparison to beat, and revisit the 3-point margin, since these groups detect only about 6.7 to 8.2 points.
 
 ## Extensions
 

@@ -12,6 +12,8 @@
 
 [Exp25](exp25_oracle_bridge/README.md) is done (2026-12-29): annotated bridge answers gain 8.9 points of exact sets over the question alone and pass the gate for stage 2 of the pilot; they do not beat the selector's own earlier picks.
 
+[Exp26](exp26_answer_control/README.md) is done (2026-12-29): on the same checkpoint the annotated answers add 13.4 points of exact sets over the question alone, so the exp25 gate holds; the selector's own earlier picks add 16.1.
+
 Measured run times and pass counts are in [COMPUTE_TIMES.md](COMPUTE_TIMES.md).
 
 **2026-12-15.** [Exp18](exp18_semantic_conditioning/README.md) tested 491 unused MuSiQue questions after [adversarial review](reviews/codex_exp18_semantic.md) and registration at 66cc047. The sensitivity interaction passed (+39.9 points). Preservation within three points of the full model remains unresolved. Two setup fixes preceded scoring.

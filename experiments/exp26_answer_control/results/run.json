@@ -1,0 +1,14 @@
+{
+ "pin": "b5db3a6e5b2c361f4153e8b475d177d07e95ddb4",
+ "versions": [
+  "3.13.16",
+  "2.11.0+cu130",
+  "5.24.1",
+  "2.1.3"
+ ],
+ "gpu": "Tesla T4",
+ "start": 1798581447.9987192,
+ "end": 1798583830.9592953,
+ "raw_sha256": "1dbb369ca05e4e342d19046d74220b12f3d1bb3b62f773ffe37f695ad97fbe3f",
+ "script_sha256": "482a75935a18f6b09cef7b77bd803061a9ae4b8c5b7d1d2d124613fb7f7e4d27"
+}
