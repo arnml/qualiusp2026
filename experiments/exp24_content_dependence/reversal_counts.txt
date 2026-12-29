@@ -1,0 +1,16 @@
+fitted 1000 training questions {"questions": 1000, "full_question_reversals": 0, "later_steps_one_reference": 1214, "subquestion_pairs": 103, "templates_with_a_pair": 48, "steps_in_pairs": 206, "pairs_where_both_paragraphs_name_their_bridge": 83}
+all training questions {"questions": 19938, "full_question_reversals": 19, "later_steps_one_reference": 24321, "subquestion_pairs": 508, "templates_with_a_pair": 128, "steps_in_pairs": 1016, "pairs_where_both_paragraphs_name_their_bridge": 446}
+all dev questions {"questions": 2417, "full_question_reversals": 4, "later_steps_one_reference": 3285, "subquestion_pairs": 164, "templates_with_a_pair": 59, "steps_in_pairs": 328, "pairs_where_both_paragraphs_name_their_bridge": 145}
+exp19 test questions {"questions": 526, "full_question_reversals": 0, "later_steps_one_reference": 752, "subquestion_pairs": 65, "templates_with_a_pair": 23, "steps_in_pairs": 130, "pairs_where_both_paragraphs_name_their_bridge": 59}
+example: # >> capital | yadkin county -> yadkinville | syunik province -> kapan
+example: # >> child | lawrence kasdan -> jake kasdan | lyndon b johnson -> lynda bird johnson robb
+example: # >> country | channel four television corporation -> united kingdom | hradec králové -> czech republic
+example: # >> country of citizenship | david carreira -> portugal | bernhard pauss -> norway
+example: # >> headquarters location | jim henson company -> los angeles | alliance party of northern ireland -> belfast
+example: # >> languages spoken, written or signed | ira gershwin -> english language | ashok kumar -> hindi
+example: # >> part of | lewis range -> rocky mountains | indian army -> indian armed forces
+example: # >> place of death | maly delschaft -> berlin | sonny stitt -> washington
+example: # >> record label | pure prairie league -> rca records | robert cray -> mercury records
+example: The # was named for whom? | nigeria -> niger river | norway -> north
+example: In what city did # die? | zebulon baird vance -> north carolina | fra angelico -> rome
+example: When did # die? | julius caesar -> march 44 bc | palmerston -> 1865
