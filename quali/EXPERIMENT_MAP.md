@@ -48,6 +48,8 @@
 
 [recovery_summary.py](../experiments/reviews/recovery_summary.py) computes the intervals against one-shot selection and the table of Section 5.1 on evidence use, from saved outcomes of experiments 12 and 16 to 19.
 
+[linked_group_intervals.py](../experiments/reviews/linked_group_intervals.py) recomputes the MuSiQue intervals that treat questions as independent, over linked groups ([output](../experiments/reviews/linked_group_intervals.txt)); Chapter 5 quotes them beside the registered intervals.
+
 ## Proposed work
 
 See [Chapter 6](chapters/06_plan.tex) for priorities and decision rules. Reserve independent data first. Replication of sensitivity, component removal, seed robustness and a four-hop graft test on reserved questions precede optional routing improvements. The others are not registered protocols.

@@ -47,7 +47,7 @@ Topic & Known & Added here \\
 \midrule
 Small selector reduces tokens & Trained selectors and compressors reduce tokens with little or no quality loss \cite{xu2024recomp,chirkova2025provence} & Token accounting at fixed recall targets for a 22.7M-parameter selector \\
 Adaptive stopping & Adaptive-$k$, DynamicRAG, Self-RAG \cite{taguchi2025adaptivek,sun2025dynamicrag,asai2024selfrag} & Learned stopping on cross-encoder scores; Adaptive-$k$ reaches lower recall on these scores \\
-Iterative selection & Beam Retrieval, MDR, Baleen \cite{zhang2024beamretrieval,xiong2021mdr,khattab2021baleen} & Pair-matched control: part of the gain came from more training data; the remaining gain concentrates on long chains \\
+Iterative selection & Beam Retrieval, MDR, Baleen \cite{zhang2024beamretrieval,xiong2021mdr,khattab2021baleen} & Pair-matched control: part of the gain came from more training data; the point estimates of the remaining gain are larger on long chains \\
 Shortcuts and relations & Multi-hop and ranking models exploit names and word overlap; reversed relations are hard, and contrasting examples help \cite{trivedi2020dire,jiang2019shortcuts,min2020syntactic,wu2026switchir,yoon2026gbr} & Controls that separate format, name and relation in what iterative training adds \\
 Low-rank updates & LoRA, PHLoRA, intrinsic dimension; rank-1 LoRA for LLM rerankers \cite{hu2022lora,vasani2025phlora,aghajanyan2021intrinsic,nijasure2025howrelevance} & Rank-2 recovery for the matched training contrast across three datasets \\
 Compact interventions & Refusal can involve several activation directions \cite{arditi2024refusal,wollschlager2025geometry} & We measure recovery after weight truncation. The dimensionality of the underlying activations remains open. \\

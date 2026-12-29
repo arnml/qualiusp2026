@@ -138,6 +138,7 @@ Preserved the title. Defined conditioning, chain-following, grafts and direct ad
 - Added experiment 21 (Chapters 4 to 6, abstracts, introduction): repair is compact at rank 2 and the benefit of evidence at rank 16, much of it explained by bridge names. The direct-training baseline now uses ranks 2, 8 and 16.
 - Added the section on computational cost (Chapter 4), from the recorded times in [COMPUTE_TIMES.md](../experiments/COMPUTE_TIMES.md).
 
+- Added exploratory intervals over linked groups of questions (Chapters 4 to 6). The primary answer F1 gain stays above zero; the three- and four-hop recall gains on the development questions do not.
 - Optional: give the schedule in calendar months once the exam date is set (the in-text reminder was removed on 2026-11-16).
 - Review the Portuguese resumo.
 - Optional: Portuguese hyphenation for the resumo (`babel` with `portuguese`), if the class does not already set it.
