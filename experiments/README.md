@@ -10,6 +10,8 @@
 
 [Exp21](exp21_benefit_by_rank/README.md) is done (2026-12-24): all three registered tests passed. A rank-2 graft falls 6.1 points short of the full model when correct passages are supplied. Rank 16 recovers 5.4 of them and exceeds the harmless level by 13.4. Bridge names explain much of that benefit.
 
+[Exp25](exp25_oracle_bridge/README.md) is done (2026-12-29): annotated bridge answers gain 8.9 points of exact sets over the question alone and pass the gate for stage 2 of the pilot; they do not beat the selector's own earlier picks.
+
 Measured run times and pass counts are in [COMPUTE_TIMES.md](COMPUTE_TIMES.md).
 
 **2026-12-15.** [Exp18](exp18_semantic_conditioning/README.md) tested 491 unused MuSiQue questions after [adversarial review](reviews/codex_exp18_semantic.md) and registration at 66cc047. The sensitivity interaction passed (+39.9 points). Preservation within three points of the full model remains unresolved. Two setup fixes preceded scoring.

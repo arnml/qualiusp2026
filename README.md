@@ -31,6 +31,8 @@ Replacing a same-question distractor with the correct predecessor improved next-
 
 [Experiment 20](experiments/exp20_role_contrast/README.md) trained on contrasting roles. The selector then solves 72% of cases with unseen relations, against 0% for a control that differs only in the wrong candidate. It fails when another name stands between the person and the verb, and natural next-passage accuracy falls by 3.0 points (95% CI 0.4–5.6).
 
+[Experiment 25](experiments/exp25_oracle_bridge/README.md) asked, without training, what an ideal bridge would add on three- and four-hop questions. Annotated bridge answers gain 8.9 points of exact evidence sets over the question alone (95% CI 4.8–13.1), which passes the registered gate. They do not beat the selector's own earlier passages (−2.7 points, 95% CI −6.9 to 1.5).
+
 The full iterative model improved four-hop recall by 5.5 percentage points and answer F1 by 0.076 on questions with at least three hops. The [claim ledger](experiments/HYPOTHESES.md) records subgroup selection, null results and uncertainty.
 
 ## Verify from a public clone
