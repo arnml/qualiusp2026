@@ -4,7 +4,7 @@
 
 [Exp20](exp20_role_contrast/README.md) is done (2026-12-24): role contrasts raise solved cases on unseen relations by 72.1 points, but the pattern in which another name precedes the verb is almost never solved (2.8%). There is no benefit on natural passages (−3.0 points).
 
-[Exp22](exp22_intervening_names/PROTOCOL.md) is registered and not yet run: does exp20 fail on intervening names for lack of examples?
+[Exp22](exp22_intervening_names/README.md) is done: examples with intervening names give no useful gain on any of the three held-out constructions.
 
 [Exp23](exp23_graft_four_hop/README.md) is done (2026-12-28): on the four-hop questions of exp13, the gain over one-shot selection is not reliable even for the full model. A rank-16 graft stays within 3 points of it and a rank-2 graft does not.
 

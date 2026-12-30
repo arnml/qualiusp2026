@@ -1,0 +1,31 @@
+{
+ "pin": "51467b19eafab827d008ad6a535946f5cb0c6615",
+ "versions": [
+  "3.13.16",
+  "2.11.0+cu130",
+  "5.24.1",
+  "2.1.3"
+ ],
+ "gpu": "Tesla T4",
+ "gpus": 2,
+ "minutes": 103.8,
+ "models": {
+  "adjacent_s0": "9306828edac0dc8e8d1f4cf6c6cddb96a4a85c3c97ebe8e759c1543b1da7d407",
+  "intervening_s0": "15373bfa0b22a683c9644d9d30b07bce8a429e48c12fdd4f9250319e82a3f53b",
+  "adjacent_s1": "1b645a6b38121e02a972926749fdc563204896387fe272d076ba3c8f8a1dd9c0",
+  "intervening_s1": "58391cfcd8836ef61d06a87c5bbdf5c66dc1546efbf154a3788c7c53beb98316",
+  "adjacent_s2": "56b72d29d081024b0cd5a01ffedd10fb5040ffd50cf59feaa2c1086969b8c54c",
+  "intervening_s2": "627edd6c0468b4bb7a9f04008a9e77ceaab0c04f8d61b5cdbe884e023de043d7",
+  "adjacent_s3": "aab9ed5b64c0aff38830cc40cd3681e86bce83f45abdd8690b955f776b5ad632",
+  "intervening_s3": "7361ff09d84030c19c5cf9482984fde67d65d4daa0e294bdc9e3b47ec0586ecc",
+  "adjacent_s4": "ce83acacfdbd9fdc1c110cbca9eb6c37ee249b601926dcfab4ab890ef97f74e8",
+  "intervening_s4": "fc47c7d9df68ac39aea763a5327920928c220a21f5a1c5af56a2e1d06919d9cf"
+ },
+ "raw": {
+  "raw_s0.jsonl": "2f838cb73775db6545928c73010695b4a9ea455f66f3a05d64749b5bc950cc0b",
+  "raw_s1.jsonl": "c70b39f57c93655576df110717f0d6652f7e756635927e2786457fdb2cb38362",
+  "raw_s2.jsonl": "1158f9c18b1d256ab4514972a1926450b7318732817eefa7cf78c3328bc15c9e",
+  "raw_s3.jsonl": "8fd30941294b008513780b53f5f502d345fb81095a12580d05a642f0ba3d2e1f",
+  "raw_s4.jsonl": "2eef2669f1f0d1da5e8072654d0b920b05dc853994d515fd1a7dfc362b75fe47"
+ }
+}
