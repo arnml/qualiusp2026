@@ -1,0 +1,21 @@
+# Choosing graft components by their effect on evidence use
+
+**Literature note, 2026-12-30.** This is a short search of primary sources. Option A has no results yet.
+
+## Question
+
+At the same rank per matrix, does choosing components of the matched `Sel-Evidence − Sel-Question` update by their effect on next-passage ranking retain more of the benefit of correct evidence than choosing the largest singular values? [Exp21](../experiments/exp21_benefit_by_rank/PROTOCOL.md) established the magnitude-ranked comparison and the distinction between repair and benefit over the question-only selector without a prefix.
+
+## Closest work
+
+- **Lee et al., AdaRank (ICLR 2026).** The closest precedent for choosing individual triplets from an existing fine-tuning delta. The authors add each `σᵢuᵢvᵢᵀ` to a model containing other tasks' updates and measure its effect on each task's loss (§3). They derive the first-order gradient contribution explicitly (App. C.1, Eq. 7), and learn binary masks that can skip large components and keep smaller ones (§4). The method adapts variable ranks to unlabeled test data by entropy minimization. Its supervised oracle also optimizes cross-entropy (§6.3). The objective is performance across merged tasks. Option A compares two evidence conditions for one ranking task at a fixed rank. [AdaRank](https://arxiv.org/html/2503.22178)
+- **Abbasi et al., Zero Sum SVD (2026 preprint).** Projects a calibration-loss gradient onto each rank-one direction and multiplies by its singular value (Eq. 9). This is the same first-order calculation used to score the removal of a component, evaluated there in activation-whitened coordinates. Their compressor applies it to whole weight matrices and still drops components in ascending singular-value order within each matrix. Sensitivity determines where to spend the global rank budget. [Zero Sum SVD, §§4.1–4.2](https://arxiv.org/html/2602.02848#S4.SS1)
+- **Safari and Hutter, SVD-Surgeon (2026 preprint).** Uses calibration gradients projected into singular-value coordinates to estimate a Fisher matrix. Its selection variant ranks individual triplets by the predicted second-order cost of removal and then adjusts the retained singular values. The evaluation compresses whole model weights and measures perplexity. [SVD-Surgeon, §§3.4–3.6](https://arxiv.org/html/2606.23568#S3.SS4)
+- **Sun and Troitskii, Shortcuts in the Tail (ICML workshop, 2026).** Truncates a fine-tuning delta by singular-value magnitude, with bottom-rank, random-rank and rank-matched LoRA controls. Top-rank truncation reduces shortcut reliance in their classification settings. They select by magnitude and assess behavior after selection. This is a precedent for using truncation to probe behavior, with a different pattern of behavior to retain. [Shortcuts in the Tail, §§2–3](https://arxiv.org/html/2606.07596#S2)
+- **Gargiulo et al., Functional TSV (2026 preprint).** Chooses fixed-rank subspaces of existing task deltas using an input covariance metric from unlabeled examples. Whitening changes the basis itself. The method also uses the metric to orthogonalize updates across tasks, and its vision ablation attributes almost all gains to that second step. [Functional TSV, §§4–5](https://arxiv.org/html/2611.35082#S4.SS1)
+
+## What the comparison could establish
+
+The proposed contribution is the evidence-specific test. Compare two subsets of the same matched delta at the same rank. Choose one by magnitude and the other on paired correct and distractor prefixes, then assess both on separate question groups. Choosing triplets by task loss or by its directional derivative already has precedent.
+
+A larger correct-versus-distractor gap can come from worse ranking with distractors. Report both conditions separately and compare correct-prefix accuracy with the original no-prefix question-only level. Matching rank controls the number of components, and update norms can still differ. A first-order score is local to the checkpoint where the gradient is computed, and directions can interact when added together. A gain would establish that the selection rule preserves more benefit for this delta and evaluation, with the interpretation bounded by the prefix controls.
