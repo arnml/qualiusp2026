@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-PIN = "REGISTRATION"
+PIN = "047bb48c86c5632a301bbc06cd10fab166452cad"
 SMOKE = False  # the smoke kernel sets this to True: tiny sizes, one seed, no result
 ARCHS = ("hotpot_minilm6", "minilm6", "minilm12", "tinybert")  # the second kernel has ("electra",)
 MODELS = {  # pinned revisions of the public MS MARCO cross-encoders
