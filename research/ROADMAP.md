@@ -12,6 +12,8 @@
 
 [Exp25](../experiments/exp25_oracle_bridge/README.md) passed the gate for stage 2 of the chain-training pilot, and [exp26](../experiments/exp26_answer_control/README.md) showed that the annotated answers add 13.4 points on the same checkpoint. The oracle answers still do not beat iteration (−2.7). Before stage 2: take iteration, not the question alone, as the comparison to beat, and revisit the 3-point margin, since these groups detect only about 6.7 to 8.2 points.
 
+[Exp27](../experiments/exp27_null_residual/README.md) rejected the null-on-wrong-evidence correction. Under greedy selection a wrong earlier pick already loses the exact set, so a method aimed at robustness to wrong evidence needs a metric or a search where that robustness can count.
+
 ## Extensions
 
 Cross-checkpoint transfer, a stronger benefit router and another reader depend on data and compute. Activation mediation remains a separate research direction. A negative sensitivity result narrows the interpretation to adaptation to conditioned inputs.

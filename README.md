@@ -35,6 +35,8 @@ Replacing a same-question distractor with the correct predecessor improved next-
 
 [Experiment 26](experiments/exp26_answer_control/README.md) added the missing control. Against the same selector with the question alone, the annotated answers gain 13.4 points (95% CI 9.4–17.4), so the gate holds. The selector's own earlier passages gain 16.1.
 
+[Experiment 27](experiments/exp27_null_residual/README.md) screened a method of our own, a correction on the frozen question-only selector trained to be zero under wrong evidence. It is rejected: exact sets reach 42.1%, against 58.1% for ordinary concatenation trained on the same items.
+
 The full iterative model improved four-hop recall by 5.5 percentage points and answer F1 by 0.076 on questions with at least three hops. The [claim ledger](experiments/HYPOTHESES.md) records subgroup selection, null results and uncertainty.
 
 ## Verify from a public clone

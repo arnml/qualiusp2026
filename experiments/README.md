@@ -14,6 +14,8 @@
 
 [Exp26](exp26_answer_control/README.md) is done (2026-12-29): on the same checkpoint the annotated answers add 13.4 points of exact sets over the question alone, so the exp25 gate holds; the selector's own earlier picks add 16.1.
 
+[Exp27](exp27_null_residual/README.md) is done (2026-12-30): a residual trained to be zero under wrong evidence is rejected in screening. The penalty removes most of its gain.
+
 Measured run times and pass counts are in [COMPUTE_TIMES.md](COMPUTE_TIMES.md).
 
 **2026-12-15.** [Exp18](exp18_semantic_conditioning/README.md) tested 491 unused MuSiQue questions after [adversarial review](reviews/codex_exp18_semantic.md) and registration at 66cc047. The sensitivity interaction passed (+39.9 points). Preservation within three points of the full model remains unresolved. Two setup fixes preceded scoring.
