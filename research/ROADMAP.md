@@ -14,7 +14,9 @@
 
 [Exp27](../experiments/exp27_null_residual/README.md) rejected the null-on-wrong-evidence correction. Under greedy selection a wrong earlier pick already loses the exact set, so a method aimed at robustness to wrong evidence needs a metric or a search where that robustness can count.
 
-[Exp31](../experiments/exp31_retained_gain/README.md) showed that on exact sets the rank-16 graft keeps the gain over one-shot selection in five models (mostly two-hop). Recall@5 had hidden that gain. Open: whether training a rank-16 change directly reaches it (core item 4), and longer chains.
+[Exp31](../experiments/exp31_retained_gain/README.md) showed that on exact sets the rank-16 graft keeps the gain over one-shot selection in five models (mostly two-hop). Recall@5 had hidden that gain. Open: longer chains.
+
+[Exp32](../experiments/exp32_direct_lowrank/README.md) trained the rank-16 change directly (core item 4). It reaches the full model in the four smaller models but not clearly in ELECTRA, so the claim is not established. Its leads over full fine-tuning came with uneven tuning; [exp35](../experiments/exp35_fair_tuning/PROTOCOL.md) is registered to test that and has not run.
 
 [Exp34](../experiments/exp34_repair_check/README.md) tried a repair without training, dropping a wrong later pick and picking again. It failed both marks, so it is not pursued for this selector.
 

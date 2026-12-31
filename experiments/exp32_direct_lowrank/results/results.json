@@ -527,6 +527,138 @@
      ]
     }
    }
+  },
+  "electra": {
+   "exact": {
+    "full": 0.6072423398328691,
+    "rank16_graft": 0.5909935004642526,
+    "one_shot": 0.4103992571959146,
+    "direct16": 0.564531104921077,
+    "direct16_own_one_shot": 0.4085422469823584,
+    "direct16_question": 0.26137418755803155,
+    "question_one_shot": 0.41736304549675024,
+    "refit_one_shot": 0.4085422469823584,
+    "continued": 0.5784586815227484
+   },
+   "tests": {
+    "reaches_full": {
+     "mean": -0.04271123491179202,
+     "ci": [
+      -0.06314516530813612,
+      -0.02269191036431024
+     ],
+     "by_seed": [
+      -0.03064066852367688,
+      -0.05153203342618384,
+      -0.04596100278551532
+     ],
+     "status": "inconclusive"
+    },
+    "reaches_graft": {
+     "mean": -0.026462395543175487,
+     "ci": [
+      -0.04589774311012745,
+      -0.00713898743385111
+     ],
+     "by_seed": [
+      -0.008356545961002786,
+      -0.0403899721448468,
+      -0.03064066852367688
+     ],
+     "status": "inconclusive"
+    },
+    "gains_over_one_shot": {
+     "mean": 0.1541318477251625,
+     "ci": [
+      0.1118776897675259,
+      0.19973013969239453
+     ],
+     "by_seed": [
+      0.18245125348189414,
+      0.15459610027855153,
+      0.12534818941504178
+     ],
+     "status": "passes"
+    },
+    "evidence_needed": {
+     "mean": 0.3031569173630455,
+     "ci": [
+      0.2561502526214233,
+      0.35148105252509027
+     ],
+     "by_seed": [
+      0.36629526462395545,
+      0.2966573816155989,
+      0.24651810584958217
+     ],
+     "status": "passes"
+    },
+    "rank_does_not_limit": {
+     "mean": -0.013927576601671309,
+     "ci": [
+      -0.026339723814296306,
+      -0.0013659808185569329
+     ],
+     "by_seed": [
+      0.001392757660167131,
+      -0.019498607242339833,
+      -0.023676880222841225
+     ],
+     "status": "passes"
+    },
+    "iteration_needed": {
+     "mean": 0.15598885793871867,
+     "ci": [
+      0.11659969098657007,
+      0.19881774282272494
+     ],
+     "by_seed": [
+      0.17827298050139276,
+      0.149025069637883,
+      0.14066852367688024
+     ],
+     "status": "passes"
+    },
+    "beats_question_one_shot": {
+     "mean": 0.14716805942432684,
+     "ci": [
+      0.1040905649020182,
+      0.19436881558861097
+     ],
+     "by_seed": [
+      0.1615598885793872,
+      0.14345403899721448,
+      0.13649025069637882
+     ],
+     "status": "passes"
+    }
+   },
+   "reported": {
+    "over_refit_one_shot": {
+     "mean": 0.15598885793871867,
+     "ci": [
+      0.11371874976637085,
+      0.20151603241719518
+     ],
+     "by_seed": [
+      0.18662952646239556,
+      0.15459610027855153,
+      0.12674094707520892
+     ]
+    },
+    "training_by_inference": {
+     "mean": 0.31197771587743733,
+     "ci": [
+      0.266475503827483,
+      0.35812119081106414
+     ],
+     "by_seed": [
+      0.383008356545961,
+      0.3022284122562674,
+      0.25069637883008355
+     ]
+    }
+   }
   }
  },
  "verdicts": {
@@ -535,35 +667,32 @@
     "hotpot_minilm6": "passes",
     "minilm6": "passes",
     "minilm12": "passes",
-    "tinybert": "passes"
+    "tinybert": "passes",
+    "electra": "inconclusive"
    },
-   "not_run": [
-    "electra"
-   ],
-   "verdict": "holds across models"
+   "not_run": [],
+   "verdict": "not established"
   },
   "reaches_graft": {
    "by_model": {
     "hotpot_minilm6": "passes",
     "minilm6": "passes",
     "minilm12": "passes",
-    "tinybert": "passes"
+    "tinybert": "passes",
+    "electra": "inconclusive"
    },
-   "not_run": [
-    "electra"
-   ],
-   "verdict": "holds across models"
+   "not_run": [],
+   "verdict": "not established"
   },
   "gains_over_one_shot": {
    "by_model": {
     "hotpot_minilm6": "passes",
     "minilm6": "passes",
     "minilm12": "passes",
-    "tinybert": "passes"
+    "tinybert": "passes",
+    "electra": "passes"
    },
-   "not_run": [
-    "electra"
-   ],
+   "not_run": [],
    "verdict": "holds across models"
   },
   "evidence_needed": {
@@ -571,11 +700,10 @@
     "hotpot_minilm6": "passes",
     "minilm6": "passes",
     "minilm12": "passes",
-    "tinybert": "passes"
+    "tinybert": "passes",
+    "electra": "passes"
    },
-   "not_run": [
-    "electra"
-   ],
+   "not_run": [],
    "verdict": "holds across models"
   },
   "rank_does_not_limit": {
@@ -583,11 +711,10 @@
     "hotpot_minilm6": "passes",
     "minilm6": "passes",
     "minilm12": "passes",
-    "tinybert": "passes"
+    "tinybert": "passes",
+    "electra": "passes"
    },
-   "not_run": [
-    "electra"
-   ],
+   "not_run": [],
    "verdict": "holds across models"
   },
   "iteration_needed": {
@@ -595,11 +722,10 @@
     "hotpot_minilm6": "passes",
     "minilm6": "passes",
     "minilm12": "passes",
-    "tinybert": "passes"
+    "tinybert": "passes",
+    "electra": "passes"
    },
-   "not_run": [
-    "electra"
-   ],
+   "not_run": [],
    "verdict": "holds across models"
   },
   "beats_question_one_shot": {
@@ -607,11 +733,10 @@
     "hotpot_minilm6": "passes",
     "minilm6": "passes",
     "minilm12": "passes",
-    "tinybert": "passes"
+    "tinybert": "passes",
+    "electra": "passes"
    },
-   "not_run": [
-    "electra"
-   ],
+   "not_run": [],
    "verdict": "holds across models"
   }
  },
@@ -635,9 +760,16 @@
    "exact": 0.14298978644382543,
    "exp31": 0.14298978644382543,
    "same_ranks": 1.0
+  },
+  "electra": {
+   "exact": 0.4085422469823584,
+   "exp31": 0.4103992571959146,
+   "same_ranks": 0.978644382544104
   }
  },
  "learning_rates": {
+  "electra direct16": 0.0003,
+  "electra direct16_question": 0.0003,
   "hotpot_minilm6 direct16": 0.001,
   "hotpot_minilm6 direct16_question": 0.001,
   "minilm12 direct16": 0.001,

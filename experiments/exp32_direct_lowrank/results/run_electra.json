@@ -1,0 +1,67 @@
+{
+ "done": [
+  "q electra 0",
+  "q electra 1",
+  "q electra 2",
+  "run electra 0 continued",
+  "run electra 0 direct16",
+  "run electra 0 direct16_question",
+  "run electra 1 continued",
+  "run electra 1 direct16",
+  "run electra 1 direct16_question",
+  "run electra 2 continued",
+  "run electra 2 direct16",
+  "run electra 2 direct16_question",
+  "select electra 0.0001",
+  "select electra 0.0003",
+  "select electra 0.001"
+ ],
+ "failed": [],
+ "not_run": [],
+ "seconds": {
+  "q electra 1": 1190,
+  "q electra 0": 1205,
+  "q electra 2": 1195,
+  "select electra 0.0001": 1755,
+  "select electra 0.0003": 1755,
+  "select electra 0.001": 1750,
+  "run electra 0 direct16": 625,
+  "run electra 0 continued": 2275,
+  "run electra 1 direct16": 2255,
+  "run electra 2 direct16": 2255,
+  "run electra 0 direct16_question": 1615,
+  "run electra 1 direct16_question": 1605,
+  "run electra 2 direct16_question": 1615,
+  "run electra 1 continued": 2280,
+  "run electra 2 continued": 2280
+ },
+ "pin": "8789abec39081d7f09f649bc0defbac2f2e1f0c3",
+ "smoke": false,
+ "archs": [
+  "electra"
+ ],
+ "deadline": 21480,
+ "gpu": "Tesla T4",
+ "versions": [
+  "3.13.16",
+  "2.11.0+cu130",
+  "5.24.1",
+  "2.1.3"
+ ],
+ "start": 1798724873.1584313,
+ "end": 1798738011.0207164,
+ "raw": {
+  "raw_electra_s0_continued.jsonl": "eac2ef39fde8113295ac0defadbbd926e86ce44aa095b8b18b05f5f606f28f75",
+  "raw_electra_s0_direct16.jsonl": "bd02c4ab7262424d77e99fea23d60cb141094c8dfa6d113d02126bcbc86ecdc3",
+  "raw_electra_s0_direct16_question.jsonl": "55e66389f477cc02ae57a3f885b3bed86e52a613ab33d256059afb110655071f",
+  "raw_electra_s0_question_only.jsonl": "fe4903c3095d7602bcbad709b203cda0b6a909be50b958f20b15880e95865257",
+  "raw_electra_s1_continued.jsonl": "2ad33f732b8aac666cc1eb1a9204f1f6beadade8a8b05bf8d2e10b0910b8c727",
+  "raw_electra_s1_direct16.jsonl": "a0e06f285334cbd231f80f55157a7fed8387b7e343a339c2e30ed8d5696ee2ee",
+  "raw_electra_s1_direct16_question.jsonl": "3bb627123028e0637e8056014ab132a7fb3fd3b82bff8c9d8d7273fbddc3f899",
+  "raw_electra_s1_question_only.jsonl": "43d23eabf6dfb60ce12eddea477cb58b8191fdd85978cf6331b426d167609e84",
+  "raw_electra_s2_continued.jsonl": "006efabfe7eaf06785aee381bc381332ac0b3a837d6bde054680e0ebaa3c0607",
+  "raw_electra_s2_direct16.jsonl": "b2c62a511a262b73fde2d59ab61d65e4e03c3a927cfdf3d906d86ab419f0dfba",
+  "raw_electra_s2_direct16_question.jsonl": "6daa6d6029db815b41ea8ef7d7aa753125a22f8e170d7b425ea398cc5d2cd0a3",
+  "raw_electra_s2_question_only.jsonl": "ab2e15d4a7b91f74a3f1fd1ca0fd81a083e569ac17f92d8a774e2b4c3e5a5161"
+ }
+}

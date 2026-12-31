@@ -39,6 +39,8 @@ Replacing a same-question distractor with the correct predecessor improved next-
 
 [Experiment 31](experiments/exp31_retained_gain/README.md) compared low-rank grafts with one-shot selection on exact evidence sets, on 718 mostly two-hop questions. In five small cross-encoders the iteratively trained selector gains 11.8 to 26.0 points over one-shot selection, and the rank-16 graft stays within 3 points of it in every one.
 
+[Experiment 32](experiments/exp32_direct_lowrank/README.md) trained the rank-16 change directly on the one-shot selector. It stays within 3 points of the fully trained model in the four smaller cross-encoders, but not clearly in ELECTRA (4.3 points below), so the claim is not established across models.
+
 The full iterative model improved four-hop recall by 5.5 percentage points and answer F1 by 0.076 on questions with at least three hops. The [claim ledger](experiments/HYPOTHESES.md) records subgroup selection, null results and uncertainty.
 
 ## Verify from a public clone
