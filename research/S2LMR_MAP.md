@@ -77,6 +77,9 @@ No paper citing S2LMR was found on Scholar.
    names only). Uses what we already have. S2LMR's checkpoints are not out; a reimplementation would be needed.
 4. **Stopping and unordered gold sets.** S2LMR already proposes both, so less room.
 
+**Screen for direction 1 ([exp33](../experiments/exp33_recovery_room/README.md)):** room to recover from a wrong first pick is 4.6
+points, under the mark of 5 set before counting. Mistakes at later steps were not counted.
+
 ## Where this leaves low rank
 
 Low-rank adapters are already an ordinary training tool here (Qiu et al.). Our exp31 and exp32 are measurements of how
