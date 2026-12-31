@@ -1,0 +1,614 @@
+[{"stream_name":"stderr","time":54.668676718,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2273.98it/s]\n"}
+,{"stream_name":"stderr","time":54.669901882,"data":"\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2396.76it/s]\n"}
+,{"stream_name":"stderr","time":87.26626226,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (661 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stderr","time":87.904838768,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (661 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":88.087301922,"data":"done q hotpot_minilm6 s1 one-shot exact 0.5501\n"}
+,{"stream_name":"stdout","time":88.765128385,"data":"done q hotpot_minilm6 s0 one-shot exact 0.5390\n"}
+,{"stream_name":"stdout","time":94.879382963,"data":"task q hotpot_minilm6 0: code 0, 55 s, at 55 s\n"}
+,{"stream_name":"stdout","time":94.879799588,"data":"task q hotpot_minilm6 1: code 0, 55 s, at 55 s\n"}
+,{"stream_name":"stderr","time":100.321029857,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":101.781432685,"data":"\rFetching 6 files:  67%|██████▋   | 4/6 [00:00\u003c00:00, 36.20it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:01\u003c00:00,  4.06it/s]\n"}
+,{"stream_name":"stderr","time":102.711750975,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2919.49it/s]\n"}
+,{"stream_name":"stderr","time":104.123354474,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2542.12it/s]\n"}
+,{"stream_name":"stdout","time":105.230361498,"data":"  minilm6 q s0 step 0/1132 loss 0.6040\n"}
+,{"stream_name":"stderr","time":110.861524428,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stderr","time":134.846167666,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (661 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":135.758794765,"data":"done q hotpot_minilm6 s2 one-shot exact 0.5627\n"}
+,{"stream_name":"stdout","time":139.883318304,"data":"task q hotpot_minilm6 2: code 0, 45 s, at 100 s\n"}
+,{"stream_name":"stdout","time":142.456553375,"data":"  minilm6 q s0 step 250/1132 loss 0.3951\n"}
+,{"stream_name":"stderr","time":145.136700493,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 774.86it/s]\n"}
+,{"stream_name":"stderr","time":147.352379806,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2879.46it/s]\n"}
+,{"stream_name":"stdout","time":148.208465448,"data":"  minilm6 q s1 step 0/1132 loss 2.2453\n"}
+,{"stream_name":"stderr","time":162.943178598,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (723 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":182.649396959,"data":"  minilm6 q s0 step 500/1132 loss 0.1611\n"}
+,{"stream_name":"stdout","time":186.781471355,"data":"  minilm6 q s1 step 250/1132 loss 0.1489\n"}
+,{"stream_name":"stdout","time":219.579153912,"data":"  minilm6 q s0 step 750/1132 loss 0.4733\n"}
+,{"stream_name":"stdout","time":224.827533928,"data":"  minilm6 q s1 step 500/1132 loss 0.4365\n"}
+,{"stream_name":"stdout","time":258.542296094,"data":"  minilm6 q s0 step 1000/1132 loss 0.1210\n"}
+,{"stream_name":"stdout","time":263.655443747,"data":"  minilm6 q s1 step 750/1132 loss 0.3613\n"}
+,{"stream_name":"stdout","time":278.802585817,"data":"  minilm6 q s0 step 1131/1132 loss 0.0790\n"}
+,{"stream_name":"stdout","time":301.172569555,"data":"  minilm6 q s1 step 1000/1132 loss 0.3197\n"}
+,{"stream_name":"stdout","time":310.113196649,"data":"done q minilm6 s0 one-shot exact 0.3955\n"}
+,{"stream_name":"stdout","time":314.891250991,"data":"task q minilm6 0: code 0, 220 s, at 275 s\n"}
+,{"stream_name":"stderr","time":320.011645354,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 789.14it/s]\n"}
+,{"stream_name":"stdout","time":322.0408074,"data":"  minilm6 q s1 step 1131/1132 loss 0.0789\n"}
+,{"stream_name":"stderr","time":322.25922463,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 6485.27it/s]\n"}
+,{"stream_name":"stdout","time":323.112515818,"data":"  minilm6 q s2 step 0/1132 loss 0.5608\n"}
+,{"stream_name":"stdout","time":354.88271307,"data":"done q minilm6 s1 one-shot exact 0.3774\n"}
+,{"stream_name":"stdout","time":359.894222259,"data":"task q minilm6 1: code 0, 220 s, at 320 s\n"}
+,{"stream_name":"stdout","time":361.484910299,"data":"  minilm6 q s2 step 250/1132 loss 0.4850\n"}
+,{"stream_name":"stderr","time":365.370489716,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":366.928671018,"data":"\rFetching 6 files: 100%|██████████| 6/6 [00:01\u003c00:00,  3.79it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:01\u003c00:00,  3.78it/s]\n"}
+,{"stream_name":"stderr","time":369.192115952,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 2751.31it/s]\n"}
+,{"stream_name":"stdout","time":370.18604421,"data":"  minilm12 q s0 step 0/1132 loss 0.5650\n"}
+,{"stream_name":"stderr","time":381.233547399,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stderr","time":393.809587665,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":400.40311383,"data":"  minilm6 q s2 step 500/1132 loss 0.1548\n"}
+,{"stream_name":"stdout","time":438.209131746,"data":"  minilm6 q s2 step 750/1132 loss 0.4779\n"}
+,{"stream_name":"stdout","time":442.453866581,"data":"  minilm12 q s0 step 250/1132 loss 0.3695\n"}
+,{"stream_name":"stdout","time":476.319056765,"data":"  minilm6 q s2 step 1000/1132 loss 0.1924\n"}
+,{"stream_name":"stdout","time":497.194020673,"data":"  minilm6 q s2 step 1131/1132 loss 0.6686\n"}
+,{"stream_name":"stdout","time":517.522725076,"data":"  minilm12 q s0 step 500/1132 loss 0.1569\n"}
+,{"stream_name":"stdout","time":528.572044161,"data":"done q minilm6 s2 one-shot exact 0.3816\n"}
+,{"stream_name":"stdout","time":529.90201971,"data":"task q minilm6 2: code 0, 215 s, at 490 s\n"}
+,{"stream_name":"stderr","time":535.048305127,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 728.43it/s]\n"}
+,{"stream_name":"stderr","time":537.238568146,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 2933.92it/s]\n"}
+,{"stream_name":"stdout","time":538.249297068,"data":"  minilm12 q s1 step 0/1132 loss 2.0691\n"}
+,{"stream_name":"stderr","time":565.549466508,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (723 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":590.340129512,"data":"  minilm12 q s0 step 750/1132 loss 0.3650\n"}
+,{"stream_name":"stdout","time":610.239751373,"data":"  minilm12 q s1 step 250/1132 loss 0.1625\n"}
+,{"stream_name":"stdout","time":665.011472611,"data":"  minilm12 q s0 step 1000/1132 loss 0.1349\n"}
+,{"stream_name":"stdout","time":683.701807909,"data":"  minilm12 q s1 step 500/1132 loss 0.3822\n"}
+,{"stream_name":"stdout","time":704.086760176,"data":"  minilm12 q s0 step 1131/1132 loss 0.2903\n"}
+,{"stream_name":"stdout","time":756.959145089,"data":"  minilm12 q s1 step 750/1132 loss 0.2387\n"}
+,{"stream_name":"stdout","time":759.312387855,"data":"done q minilm12 s0 one-shot exact 0.4318\n"}
+,{"stream_name":"stdout","time":764.9116583,"data":"task q minilm12 0: code 0, 405 s, at 725 s\n"}
+,{"stream_name":"stderr","time":769.966820418,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 630.04it/s]\n"}
+,{"stream_name":"stderr","time":772.255043932,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 2963.85it/s]\n"}
+,{"stream_name":"stdout","time":773.240719442,"data":"  minilm12 q s2 step 0/1132 loss 0.1267\n"}
+,{"stream_name":"stdout","time":828.878552651,"data":"  minilm12 q s1 step 1000/1132 loss 0.5522\n"}
+,{"stream_name":"stdout","time":845.002329065,"data":"  minilm12 q s2 step 250/1132 loss 0.4163\n"}
+,{"stream_name":"stdout","time":868.033233974,"data":"  minilm12 q s1 step 1131/1132 loss 0.0318\n"}
+,{"stream_name":"stderr","time":905.356715748,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":917.909821044,"data":"  minilm12 q s2 step 500/1132 loss 0.1690\n"}
+,{"stream_name":"stdout","time":922.253502721,"data":"done q minilm12 s1 one-shot exact 0.3969\n"}
+,{"stream_name":"stdout","time":924.918628056,"data":"task q minilm12 1: code 0, 395 s, at 885 s\n"}
+,{"stream_name":"stderr","time":930.047569535,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":930.849850279,"data":"\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00,  7.30it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00,  7.29it/s]\n"}
+,{"stream_name":"stderr","time":932.985771137,"data":"\rLoading weights:   0%|          | 0/41 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 41/41 [00:00\u003c00:00, 3599.96it/s]\n"}
+,{"stream_name":"stdout","time":933.658436568,"data":"  tinybert q s0 step 0/1132 loss 0.7817\n"}
+,{"stream_name":"stderr","time":934.770654737,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":940.200532091,"data":"  tinybert q s0 step 250/1132 loss 0.4574\n"}
+,{"stream_name":"stdout","time":946.387533371,"data":"  tinybert q s0 step 500/1132 loss 0.3031\n"}
+,{"stream_name":"stdout","time":952.258953232,"data":"  tinybert q s0 step 750/1132 loss 0.6905\n"}
+,{"stream_name":"stdout","time":958.107606236,"data":"  tinybert q s0 step 1000/1132 loss 0.2148\n"}
+,{"stream_name":"stdout","time":961.09666761,"data":"  tinybert q s0 step 1131/1132 loss 0.5710\n"}
+,{"stream_name":"stdout","time":973.039734066,"data":"done q tinybert s0 one-shot exact 0.1435\n"}
+,{"stream_name":"stdout","time":974.92191147,"data":"task q tinybert 0: code 0, 50 s, at 935 s\n"}
+,{"stream_name":"stderr","time":980.050684158,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 658.69it/s]\n"}
+,{"stream_name":"stderr","time":982.204282426,"data":"\rLoading weights:   0%|          | 0/41 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 41/41 [00:00\u003c00:00, 3063.77it/s]\n"}
+,{"stream_name":"stdout","time":982.866859221,"data":"  tinybert q s1 step 0/1132 loss 3.0780\n"}
+,{"stream_name":"stderr","time":985.494691244,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (723 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":989.418528977,"data":"  tinybert q s1 step 250/1132 loss 0.4474\n"}
+,{"stream_name":"stdout","time":991.933884071,"data":"  minilm12 q s2 step 750/1132 loss 0.4174\n"}
+,{"stream_name":"stdout","time":995.47613883,"data":"  tinybert q s1 step 500/1132 loss 0.3510\n"}
+,{"stream_name":"stdout","time":1001.358466859,"data":"  tinybert q s1 step 750/1132 loss 0.4672\n"}
+,{"stream_name":"stdout","time":1007.05444453,"data":"  tinybert q s1 step 1000/1132 loss 0.3986\n"}
+,{"stream_name":"stdout","time":1010.059778685,"data":"  tinybert q s1 step 1131/1132 loss 0.3191\n"}
+,{"stream_name":"stdout","time":1022.07481554,"data":"done q tinybert s1 one-shot exact 0.1407\n"}
+,{"stream_name":"stdout","time":1024.925222023,"data":"task q tinybert 1: code 0, 50 s, at 985 s\n"}
+,{"stream_name":"stderr","time":1029.961716569,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 713.14it/s]\n"}
+,{"stream_name":"stderr","time":1032.167871733,"data":"\rLoading weights:   0%|          | 0/41 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 41/41 [00:00\u003c00:00, 3379.98it/s]\n"}
+,{"stream_name":"stdout","time":1032.844742399,"data":"  tinybert q s2 step 0/1132 loss 1.4890\n"}
+,{"stream_name":"stdout","time":1039.360040012,"data":"  tinybert q s2 step 250/1132 loss 0.5967\n"}
+,{"stream_name":"stderr","time":1044.362939125,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":1045.403113739,"data":"  tinybert q s2 step 500/1132 loss 0.3712\n"}
+,{"stream_name":"stdout","time":1051.396157028,"data":"  tinybert q s2 step 750/1132 loss 0.6634\n"}
+,{"stream_name":"stdout","time":1057.154917409,"data":"  tinybert q s2 step 1000/1132 loss 0.3560\n"}
+,{"stream_name":"stdout","time":1060.23829304,"data":"  tinybert q s2 step 1131/1132 loss 1.0131\n"}
+,{"stream_name":"stdout","time":1066.41678966,"data":"  minilm12 q s2 step 1000/1132 loss 0.2378\n"}
+,{"stream_name":"stdout","time":1072.430087744,"data":"done q tinybert s2 one-shot exact 0.1448\n"}
+,{"stream_name":"stdout","time":1074.928426575,"data":"task q tinybert 2: code 0, 50 s, at 1035 s\n"}
+,{"stream_name":"stderr","time":1082.510162641,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2579.18it/s]\n"}
+,{"stream_name":"stdout","time":1083.640551455,"data":"  hotpot_minilm6 direct16 s0 lr 0.0001 step 0/1132 loss 0.0985\n"}
+,{"stream_name":"stderr","time":1092.779870419,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":1107.26142082,"data":"  minilm12 q s2 step 1131/1132 loss 0.7493\n"}
+,{"stream_name":"stdout","time":1144.688170942,"data":"  hotpot_minilm6 direct16 s0 lr 0.0001 step 250/1132 loss 0.4097\n"}
+,{"stream_name":"stdout","time":1164.437207059,"data":"done q minilm12 s2 one-shot exact 0.3969\n"}
+,{"stream_name":"stdout","time":1169.933482476,"data":"task q minilm12 2: code 0, 405 s, at 1130 s\n"}
+,{"stream_name":"stderr","time":1177.245322127,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 5241.07it/s]\n"}
+,{"stream_name":"stdout","time":1178.421493968,"data":"  hotpot_minilm6 direct16 s0 lr 0.0003 step 0/1132 loss 0.0985\n"}
+,{"stream_name":"stderr","time":1188.093231106,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":1209.432832124,"data":"  hotpot_minilm6 direct16 s0 lr 0.0001 step 500/1132 loss 0.1240\n"}
+,{"stream_name":"stdout","time":1242.737725763,"data":"  hotpot_minilm6 direct16 s0 lr 0.0003 step 250/1132 loss 0.3482\n"}
+,{"stream_name":"stdout","time":1272.762170549,"data":"  hotpot_minilm6 direct16 s0 lr 0.0001 step 750/1132 loss 0.2875\n"}
+,{"stream_name":"stdout","time":1308.67815999,"data":"  hotpot_minilm6 direct16 s0 lr 0.0003 step 500/1132 loss 0.1110\n"}
+,{"stream_name":"stdout","time":1337.0066041,"data":"  hotpot_minilm6 direct16 s0 lr 0.0001 step 1000/1132 loss 0.0407\n"}
+,{"stream_name":"stdout","time":1370.197393457,"data":"  hotpot_minilm6 direct16 s0 lr 0.0001 step 1131/1132 loss 0.3311\n"}
+,{"stream_name":"stdout","time":1372.36325444,"data":"  hotpot_minilm6 direct16 s0 lr 0.0003 step 750/1132 loss 0.2863\n"}
+,{"stream_name":"stdout","time":1392.019313069,"data":"done select hotpot_minilm6 lr 0.0001 dev exact 0.6850\n"}
+,{"stream_name":"stdout","time":1394.942959521,"data":"task select hotpot_minilm6 0.0001: code 0, 320 s, at 1355 s\n"}
+,{"stream_name":"stderr","time":1402.41026456,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2840.06it/s]\n"}
+,{"stream_name":"stdout","time":1403.55526152,"data":"  hotpot_minilm6 direct16 s0 lr 0.001 step 0/1132 loss 0.0985\n"}
+,{"stream_name":"stderr","time":1413.073599146,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":1437.812245324,"data":"  hotpot_minilm6 direct16 s0 lr 0.0003 step 1000/1132 loss 0.0244\n"}
+,{"stream_name":"stdout","time":1466.956274909,"data":"  hotpot_minilm6 direct16 s0 lr 0.001 step 250/1132 loss 0.3960\n"}
+,{"stream_name":"stdout","time":1471.473886544,"data":"  hotpot_minilm6 direct16 s0 lr 0.0003 step 1131/1132 loss 0.1026\n"}
+,{"stream_name":"stdout","time":1493.728063426,"data":"done select hotpot_minilm6 lr 0.0003 dev exact 0.7650\n"}
+,{"stream_name":"stdout","time":1494.947843957,"data":"task select hotpot_minilm6 0.0003: code 0, 325 s, at 1455 s\n"}
+,{"stream_name":"stderr","time":1499.970989066,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 651.24it/s]\n"}
+,{"stream_name":"stderr","time":1502.179916399,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2838.19it/s]\n"}
+,{"stream_name":"stdout","time":1503.257565117,"data":"  minilm6 direct16 s0 lr 0.0001 step 0/1132 loss 0.9552\n"}
+,{"stream_name":"stderr","time":1512.806954688,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":1531.952698868,"data":"  hotpot_minilm6 direct16 s0 lr 0.001 step 500/1132 loss 0.2695\n"}
+,{"stream_name":"stdout","time":1566.457466241,"data":"  minilm6 direct16 s0 lr 0.0001 step 250/1132 loss 0.3933\n"}
+,{"stream_name":"stdout","time":1595.277734674,"data":"  hotpot_minilm6 direct16 s0 lr 0.001 step 750/1132 loss 0.3110\n"}
+,{"stream_name":"stdout","time":1631.2533405,"data":"  minilm6 direct16 s0 lr 0.0001 step 500/1132 loss 0.1503\n"}
+,{"stream_name":"stdout","time":1659.714821356,"data":"  hotpot_minilm6 direct16 s0 lr 0.001 step 1000/1132 loss 0.0174\n"}
+,{"stream_name":"stdout","time":1692.712586451,"data":"  hotpot_minilm6 direct16 s0 lr 0.001 step 1131/1132 loss 0.0187\n"}
+,{"stream_name":"stdout","time":1694.522201192,"data":"  minilm6 direct16 s0 lr 0.0001 step 750/1132 loss 0.2676\n"}
+,{"stream_name":"stdout","time":1714.739763871,"data":"done select hotpot_minilm6 lr 0.001 dev exact 0.7900\n"}
+,{"stream_name":"stdout","time":1719.957047333,"data":"task select hotpot_minilm6 0.001: code 0, 325 s, at 1680 s\n"}
+,{"stream_name":"stderr","time":1725.369417589,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 633.37it/s]\n"}
+,{"stream_name":"stderr","time":1727.684286255,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2844.70it/s]\n"}
+,{"stream_name":"stdout","time":1728.811416734,"data":"  minilm6 direct16 s0 lr 0.0003 step 0/1132 loss 0.9552\n"}
+,{"stream_name":"stderr","time":1738.376604218,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":1760.056364705,"data":"  minilm6 direct16 s0 lr 0.0001 step 1000/1132 loss 0.1605\n"}
+,{"stream_name":"stdout","time":1792.341029124,"data":"  minilm6 direct16 s0 lr 0.0003 step 250/1132 loss 0.3739\n"}
+,{"stream_name":"stdout","time":1793.674760446,"data":"  minilm6 direct16 s0 lr 0.0001 step 1131/1132 loss 0.6755\n"}
+,{"stream_name":"stdout","time":1816.185974798,"data":"done select minilm6 lr 0.0001 dev exact 0.6950\n"}
+,{"stream_name":"stdout","time":1819.962518031,"data":"task select minilm6 0.0001: code 0, 325 s, at 1780 s\n"}
+,{"stream_name":"stderr","time":1825.328438647,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 820.19it/s]\n"}
+,{"stream_name":"stderr","time":1827.528780353,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 3052.88it/s]\n"}
+,{"stream_name":"stdout","time":1828.65896723,"data":"  minilm6 direct16 s0 lr 0.001 step 0/1132 loss 0.9552\n"}
+,{"stream_name":"stderr","time":1838.227706762,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":1857.686399153,"data":"  minilm6 direct16 s0 lr 0.0003 step 500/1132 loss 0.1684\n"}
+,{"stream_name":"stdout","time":1891.9451998,"data":"  minilm6 direct16 s0 lr 0.001 step 250/1132 loss 0.4546\n"}
+,{"stream_name":"stdout","time":1921.224667434,"data":"  minilm6 direct16 s0 lr 0.0003 step 750/1132 loss 0.3159\n"}
+,{"stream_name":"stdout","time":1957.020705661,"data":"  minilm6 direct16 s0 lr 0.001 step 500/1132 loss 0.1475\n"}
+,{"stream_name":"stdout","time":1985.826431908,"data":"  minilm6 direct16 s0 lr 0.0003 step 1000/1132 loss 0.1647\n"}
+,{"stream_name":"stdout","time":2018.931548144,"data":"  minilm6 direct16 s0 lr 0.0003 step 1131/1132 loss 0.4875\n"}
+,{"stream_name":"stdout","time":2020.427235561,"data":"  minilm6 direct16 s0 lr 0.001 step 750/1132 loss 0.3017\n"}
+,{"stream_name":"stdout","time":2040.757589044,"data":"done select minilm6 lr 0.0003 dev exact 0.7550\n"}
+,{"stream_name":"stdout","time":2044.972034969,"data":"task select minilm6 0.0003: code 0, 325 s, at 2005 s\n"}
+,{"stream_name":"stderr","time":2050.139080332,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 672.29it/s]\n"}
+,{"stream_name":"stderr","time":2052.417391658,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 2893.03it/s]\n"}
+,{"stream_name":"stdout","time":2053.835311563,"data":"  minilm12 direct16 s0 lr 0.0001 step 0/1132 loss 2.5853\n"}
+,{"stream_name":"stderr","time":2072.297360171,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":2085.868310596,"data":"  minilm6 direct16 s0 lr 0.001 step 1000/1132 loss 0.0940\n"}
+,{"stream_name":"stdout","time":2119.446003476,"data":"  minilm6 direct16 s0 lr 0.001 step 1131/1132 loss 0.0530\n"}
+,{"stream_name":"stdout","time":2141.866109202,"data":"done select minilm6 lr 0.001 dev exact 0.7900\n"}
+,{"stream_name":"stdout","time":2144.976841079,"data":"task select minilm6 0.001: code 0, 325 s, at 2105 s\n"}
+,{"stream_name":"stderr","time":2150.061070023,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 662.24it/s]\n"}
+,{"stream_name":"stderr","time":2152.311704089,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 2954.72it/s]\n"}
+,{"stream_name":"stdout","time":2153.737301673,"data":"  minilm12 direct16 s0 lr 0.0003 step 0/1132 loss 2.5853\n"}
+,{"stream_name":"stderr","time":2172.059503826,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":2176.638326807,"data":"  minilm12 direct16 s0 lr 0.0001 step 250/1132 loss 0.3056\n"}
+,{"stream_name":"stdout","time":2276.172761432,"data":"  minilm12 direct16 s0 lr 0.0003 step 250/1132 loss 0.2424\n"}
+,{"stream_name":"stdout","time":2302.272665248,"data":"  minilm12 direct16 s0 lr 0.0001 step 500/1132 loss 0.0791\n"}
+,{"stream_name":"stdout","time":2401.964610692,"data":"  minilm12 direct16 s0 lr 0.0003 step 500/1132 loss 0.0832\n"}
+,{"stream_name":"stdout","time":2424.734551816,"data":"  minilm12 direct16 s0 lr 0.0001 step 750/1132 loss 0.3277\n"}
+,{"stream_name":"stdout","time":2524.700513511,"data":"  minilm12 direct16 s0 lr 0.0003 step 750/1132 loss 0.3417\n"}
+,{"stream_name":"stdout","time":2549.395807856,"data":"  minilm12 direct16 s0 lr 0.0001 step 1000/1132 loss 0.1167\n"}
+,{"stream_name":"stdout","time":2613.379000539,"data":"  minilm12 direct16 s0 lr 0.0001 step 1131/1132 loss 0.7128\n"}
+,{"stream_name":"stdout","time":2649.835118541,"data":"  minilm12 direct16 s0 lr 0.0003 step 1000/1132 loss 0.0692\n"}
+,{"stream_name":"stdout","time":2651.854541246,"data":"done select minilm12 lr 0.0001 dev exact 0.6750\n"}
+,{"stream_name":"stdout","time":2654.995788492,"data":"task select minilm12 0.0001: code 0, 610 s, at 2615 s\n"}
+,{"stream_name":"stderr","time":2660.498171044,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 751.06it/s]\n"}
+,{"stream_name":"stderr","time":2662.778610907,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 2844.75it/s]\n"}
+,{"stream_name":"stdout","time":2664.22549042,"data":"  minilm12 direct16 s0 lr 0.001 step 0/1132 loss 2.5853\n"}
+,{"stream_name":"stderr","time":2682.699637259,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":2715.30586044,"data":"  minilm12 direct16 s0 lr 0.0003 step 1131/1132 loss 0.7683\n"}
+,{"stream_name":"stdout","time":2754.960277441,"data":"done select minilm12 lr 0.0003 dev exact 0.7600\n"}
+,{"stream_name":"stdout","time":2760.000760188,"data":"task select minilm12 0.0003: code 0, 615 s, at 2720 s\n"}
+,{"stream_name":"stderr","time":2765.325910184,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 692.93it/s]\n"}
+,{"stream_name":"stderr","time":2767.478080128,"data":"\rLoading weights:   0%|          | 0/41 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 41/41 [00:00\u003c00:00, 2505.70it/s]\n"}
+,{"stream_name":"stdout","time":2768.21280391,"data":"  tinybert direct16 s0 lr 0.0001 step 0/1132 loss 0.4148\n"}
+,{"stream_name":"stderr","time":2769.746847821,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":2777.434265207,"data":"  tinybert direct16 s0 lr 0.0001 step 250/1132 loss 0.4839\n"}
+,{"stream_name":"stdout","time":2786.266923317,"data":"  tinybert direct16 s0 lr 0.0001 step 500/1132 loss 0.3331\n"}
+,{"stream_name":"stdout","time":2787.238465344,"data":"  minilm12 direct16 s0 lr 0.001 step 250/1132 loss 0.3542\n"}
+,{"stream_name":"stdout","time":2794.809119221,"data":"  tinybert direct16 s0 lr 0.0001 step 750/1132 loss 0.6924\n"}
+,{"stream_name":"stdout","time":2803.30429086,"data":"  tinybert direct16 s0 lr 0.0001 step 1000/1132 loss 0.1769\n"}
+,{"stream_name":"stdout","time":2807.647533942,"data":"  tinybert direct16 s0 lr 0.0001 step 1131/1132 loss 0.6653\n"}
+,{"stream_name":"stdout","time":2815.184195361,"data":"done select tinybert lr 0.0001 dev exact 0.3900\n"}
+,{"stream_name":"stdout","time":2820.00442122,"data":"task select tinybert 0.0001: code 0, 60 s, at 2780 s\n"}
+,{"stream_name":"stderr","time":2825.18754762,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 663.48it/s]\n"}
+,{"stream_name":"stderr","time":2827.267909994,"data":"\rLoading weights:   0%|          | 0/41 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 41/41 [00:00\u003c00:00, 3075.50it/s]\n"}
+,{"stream_name":"stdout","time":2827.994449145,"data":"  tinybert direct16 s0 lr 0.0003 step 0/1132 loss 0.4148\n"}
+,{"stream_name":"stderr","time":2829.504915719,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":2837.086137604,"data":"  tinybert direct16 s0 lr 0.0003 step 250/1132 loss 0.4973\n"}
+,{"stream_name":"stdout","time":2845.884449607,"data":"  tinybert direct16 s0 lr 0.0003 step 500/1132 loss 0.2875\n"}
+,{"stream_name":"stdout","time":2854.37506561,"data":"  tinybert direct16 s0 lr 0.0003 step 750/1132 loss 0.6307\n"}
+,{"stream_name":"stdout","time":2862.841560971,"data":"  tinybert direct16 s0 lr 0.0003 step 1000/1132 loss 0.1349\n"}
+,{"stream_name":"stdout","time":2867.213551352,"data":"  tinybert direct16 s0 lr 0.0003 step 1131/1132 loss 0.4759\n"}
+,{"stream_name":"stdout","time":2874.700571226,"data":"done select tinybert lr 0.0003 dev exact 0.4200\n"}
+,{"stream_name":"stdout","time":2880.007906475,"data":"task select tinybert 0.0003: code 0, 60 s, at 2840 s\n"}
+,{"stream_name":"stderr","time":2885.279514479,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 701.76it/s]\n"}
+,{"stream_name":"stderr","time":2887.401908531,"data":"\rLoading weights:   0%|          | 0/41 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 41/41 [00:00\u003c00:00, 3417.46it/s]\n"}
+,{"stream_name":"stdout","time":2888.13357956,"data":"  tinybert direct16 s0 lr 0.001 step 0/1132 loss 0.4148\n"}
+,{"stream_name":"stderr","time":2889.684158264,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":2897.559114361,"data":"  tinybert direct16 s0 lr 0.001 step 250/1132 loss 0.3845\n"}
+,{"stream_name":"stdout","time":2906.789330549,"data":"  tinybert direct16 s0 lr 0.001 step 500/1132 loss 0.1777\n"}
+,{"stream_name":"stdout","time":2912.983386485,"data":"  minilm12 direct16 s0 lr 0.001 step 500/1132 loss 0.0516\n"}
+,{"stream_name":"stdout","time":2915.230795901,"data":"  tinybert direct16 s0 lr 0.001 step 750/1132 loss 0.5012\n"}
+,{"stream_name":"stdout","time":2923.656924922,"data":"  tinybert direct16 s0 lr 0.001 step 1000/1132 loss 0.0741\n"}
+,{"stream_name":"stdout","time":2927.945771658,"data":"  tinybert direct16 s0 lr 0.001 step 1131/1132 loss 0.0973\n"}
+,{"stream_name":"stdout","time":2935.405685113,"data":"done select tinybert lr 0.001 dev exact 0.3400\n"}
+,{"stream_name":"stdout","time":2940.011377566,"data":"task select tinybert 0.001: code 0, 60 s, at 2900 s\n"}
+,{"stream_name":"stderr","time":2947.295986604,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 3197.55it/s]\n"}
+,{"stream_name":"stderr","time":2977.187529758,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (661 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":3035.389227439,"data":"  minilm12 direct16 s0 lr 0.001 step 750/1132 loss 0.2923\n"}
+,{"stream_name":"stdout","time":3055.872472334,"data":"done run hotpot_minilm6 direct16 s0 exact 0.6797\n"}
+,{"stream_name":"stdout","time":3060.016707654,"data":"task run hotpot_minilm6 0 direct16: code 0, 120 s, at 3020 s\n"}
+,{"stream_name":"stderr","time":3067.540962648,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2823.96it/s]\n"}
+,{"stream_name":"stdout","time":3068.597291446,"data":"  hotpot_minilm6 direct16 s1 lr 0.001 step 0/1132 loss 0.7973\n"}
+,{"stream_name":"stderr","time":3091.889764245,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (723 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":3130.624483605,"data":"  hotpot_minilm6 direct16 s1 lr 0.001 step 250/1132 loss 0.1050\n"}
+,{"stream_name":"stdout","time":3159.98008122,"data":"  minilm12 direct16 s0 lr 0.001 step 1000/1132 loss 0.0728\n"}
+,{"stream_name":"stdout","time":3193.706664167,"data":"  hotpot_minilm6 direct16 s1 lr 0.001 step 500/1132 loss 0.0326\n"}
+,{"stream_name":"stdout","time":3224.010862901,"data":"  minilm12 direct16 s0 lr 0.001 step 1131/1132 loss 0.7357\n"}
+,{"stream_name":"stdout","time":3257.366983527,"data":"  hotpot_minilm6 direct16 s1 lr 0.001 step 750/1132 loss 0.3937\n"}
+,{"stream_name":"stdout","time":3262.488556419,"data":"done select minilm12 lr 0.001 dev exact 0.8300\n"}
+,{"stream_name":"stdout","time":3265.025719972,"data":"task select minilm12 0.001: code 0, 610 s, at 3225 s\n"}
+,{"stream_name":"stderr","time":3272.699821443,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 3070.86it/s]\n"}
+,{"stream_name":"stdout","time":3273.870183959,"data":"  hotpot_minilm6 direct16 s2 lr 0.001 step 0/1132 loss 0.4243\n"}
+,{"stream_name":"stdout","time":3323.542014103,"data":"  hotpot_minilm6 direct16 s1 lr 0.001 step 1000/1132 loss 0.3865\n"}
+,{"stream_name":"stdout","time":3338.214644387,"data":"  hotpot_minilm6 direct16 s2 lr 0.001 step 250/1132 loss 0.7603\n"}
+,{"stream_name":"stdout","time":3357.071388271,"data":"  hotpot_minilm6 direct16 s1 lr 0.001 step 1131/1132 loss 0.0610\n"}
+,{"stream_name":"stderr","time":3392.570299471,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":3403.841549006,"data":"  hotpot_minilm6 direct16 s2 lr 0.001 step 500/1132 loss 0.0875\n"}
+,{"stream_name":"stdout","time":3468.39065321,"data":"  hotpot_minilm6 direct16 s2 lr 0.001 step 750/1132 loss 0.2050\n"}
+,{"stream_name":"stdout","time":3469.576021696,"data":"done run hotpot_minilm6 direct16 s1 exact 0.6852\n"}
+,{"stream_name":"stdout","time":3475.034667473,"data":"task run hotpot_minilm6 1 direct16: code 0, 415 s, at 3435 s\n"}
+,{"stream_name":"stderr","time":3482.559890007,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 3161.76it/s]\n"}
+,{"stream_name":"stdout","time":3483.504347059,"data":"  hotpot_minilm6 direct16_question s0 lr 0.001 step 0/1132 loss 0.0234\n"}
+,{"stream_name":"stderr","time":3489.038945279,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":3519.617758314,"data":"  hotpot_minilm6 direct16_question s0 lr 0.001 step 250/1132 loss 0.2028\n"}
+,{"stream_name":"stdout","time":3531.476165416,"data":"  hotpot_minilm6 direct16 s2 lr 0.001 step 1000/1132 loss 0.1577\n"}
+,{"stream_name":"stdout","time":3556.960718219,"data":"  hotpot_minilm6 direct16_question s0 lr 0.001 step 500/1132 loss 0.0256\n"}
+,{"stream_name":"stdout","time":3564.595520239,"data":"  hotpot_minilm6 direct16 s2 lr 0.001 step 1131/1132 loss 0.0582\n"}
+,{"stream_name":"stdout","time":3592.592233346,"data":"  hotpot_minilm6 direct16_question s0 lr 0.001 step 750/1132 loss 0.2427\n"}
+,{"stream_name":"stdout","time":3630.361388992,"data":"  hotpot_minilm6 direct16_question s0 lr 0.001 step 1000/1132 loss 0.0821\n"}
+,{"stream_name":"stdout","time":3650.140780458,"data":"  hotpot_minilm6 direct16_question s0 lr 0.001 step 1131/1132 loss 0.0148\n"}
+,{"stream_name":"stdout","time":3676.636812443,"data":"done run hotpot_minilm6 direct16 s2 exact 0.6866\n"}
+,{"stream_name":"stdout","time":3680.043060546,"data":"task run hotpot_minilm6 2 direct16: code 0, 415 s, at 3640 s\n"}
+,{"stream_name":"stderr","time":3687.348875149,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2719.97it/s]\n"}
+,{"stream_name":"stdout","time":3688.343134753,"data":"  hotpot_minilm6 direct16_question s1 lr 0.001 step 0/1132 loss 0.6277\n"}
+,{"stream_name":"stderr","time":3702.14021391,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (723 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":3724.824805726,"data":"  hotpot_minilm6 direct16_question s1 lr 0.001 step 250/1132 loss 0.0127\n"}
+,{"stream_name":"stdout","time":3762.215973746,"data":"  hotpot_minilm6 direct16_question s1 lr 0.001 step 500/1132 loss 0.0293\n"}
+,{"stream_name":"stdout","time":3767.254303471,"data":"done run hotpot_minilm6 direct16_question s0 exact 0.3203\n"}
+,{"stream_name":"stdout","time":3770.047400714,"data":"task run hotpot_minilm6 0 direct16_question: code 0, 295 s, at 3730 s\n"}
+,{"stream_name":"stderr","time":3777.358245687,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2982.56it/s]\n"}
+,{"stream_name":"stdout","time":3778.330311983,"data":"  hotpot_minilm6 direct16_question s2 lr 0.001 step 0/1132 loss 0.1159\n"}
+,{"stream_name":"stdout","time":3799.70950465,"data":"  hotpot_minilm6 direct16_question s1 lr 0.001 step 750/1132 loss 0.2486\n"}
+,{"stream_name":"stdout","time":3815.455936284,"data":"  hotpot_minilm6 direct16_question s2 lr 0.001 step 250/1132 loss 0.5647\n"}
+,{"stream_name":"stdout","time":3836.10252326,"data":"  hotpot_minilm6 direct16_question s1 lr 0.001 step 1000/1132 loss 0.3633\n"}
+,{"stream_name":"stderr","time":3846.317934247,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":3852.708533997,"data":"  hotpot_minilm6 direct16_question s2 lr 0.001 step 500/1132 loss 0.0162\n"}
+,{"stream_name":"stdout","time":3856.005046602,"data":"  hotpot_minilm6 direct16_question s1 lr 0.001 step 1131/1132 loss 0.1102\n"}
+,{"stream_name":"stdout","time":3889.599827915,"data":"  hotpot_minilm6 direct16_question s2 lr 0.001 step 750/1132 loss 0.0870\n"}
+,{"stream_name":"stdout","time":3927.20782123,"data":"  hotpot_minilm6 direct16_question s2 lr 0.001 step 1000/1132 loss 0.0197\n"}
+,{"stream_name":"stdout","time":3947.891498909,"data":"  hotpot_minilm6 direct16_question s2 lr 0.001 step 1131/1132 loss 0.1169\n"}
+,{"stream_name":"stdout","time":3967.247525048,"data":"done run hotpot_minilm6 direct16_question s1 exact 0.3412\n"}
+,{"stream_name":"stdout","time":3970.055381779,"data":"task run hotpot_minilm6 1 direct16_question: code 0, 290 s, at 3930 s\n"}
+,{"stream_name":"stderr","time":3975.213419924,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 747.54it/s]\n"}
+,{"stream_name":"stderr","time":3977.359084792,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 3013.42it/s]\n"}
+,{"stream_name":"stderr","time":4008.174734363,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (661 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":4064.197572009,"data":"done run hotpot_minilm6 direct16_question s2 exact 0.2716\n"}
+,{"stream_name":"stdout","time":4070.06012395,"data":"task run hotpot_minilm6 2 direct16_question: code 0, 300 s, at 4030 s\n"}
+,{"stream_name":"stderr","time":4075.246564887,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 687.23it/s]\n"}
+,{"stream_name":"stderr","time":4077.367536108,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2837.73it/s]\n"}
+,{"stream_name":"stdout","time":4078.380125526,"data":"  minilm6 direct16 s1 lr 0.001 step 0/1132 loss 1.1169\n"}
+,{"stream_name":"stdout","time":4088.024365423,"data":"done run minilm6 direct16 s0 exact 0.6797\n"}
+,{"stream_name":"stdout","time":4090.062406848,"data":"task run minilm6 0 direct16: code 0, 120 s, at 4050 s\n"}
+,{"stream_name":"stderr","time":4095.141898349,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 749.27it/s]\n"}
+,{"stream_name":"stderr","time":4097.285416453,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2760.60it/s]\n"}
+,{"stream_name":"stdout","time":4098.345304163,"data":"  minilm6 direct16 s2 lr 0.001 step 0/1132 loss 1.2170\n"}
+,{"stream_name":"stderr","time":4102.700526462,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (723 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":4143.951037237,"data":"  minilm6 direct16 s1 lr 0.001 step 250/1132 loss 0.0908\n"}
+,{"stream_name":"stdout","time":4162.493842264,"data":"  minilm6 direct16 s2 lr 0.001 step 250/1132 loss 0.4399\n"}
+,{"stream_name":"stdout","time":4209.022067221,"data":"  minilm6 direct16 s1 lr 0.001 step 500/1132 loss 0.2187\n"}
+,{"stream_name":"stderr","time":4216.769018083,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":4227.999179703,"data":"  minilm6 direct16 s2 lr 0.001 step 500/1132 loss 0.0789\n"}
+,{"stream_name":"stdout","time":4274.288257407,"data":"  minilm6 direct16 s1 lr 0.001 step 750/1132 loss 0.3960\n"}
+,{"stream_name":"stdout","time":4292.424873666,"data":"  minilm6 direct16 s2 lr 0.001 step 750/1132 loss 0.1327\n"}
+,{"stream_name":"stdout","time":4339.661101025,"data":"  minilm6 direct16 s1 lr 0.001 step 1000/1132 loss 0.3187\n"}
+,{"stream_name":"stdout","time":4355.438772375,"data":"  minilm6 direct16 s2 lr 0.001 step 1000/1132 loss 0.2283\n"}
+,{"stream_name":"stdout","time":4373.546594318,"data":"  minilm6 direct16 s1 lr 0.001 step 1131/1132 loss 0.0162\n"}
+,{"stream_name":"stdout","time":4388.506788691,"data":"  minilm6 direct16 s2 lr 0.001 step 1131/1132 loss 0.0136\n"}
+,{"stream_name":"stdout","time":4487.266543554,"data":"done run minilm6 direct16 s1 exact 0.6518\n"}
+,{"stream_name":"stdout","time":4490.077466271,"data":"task run minilm6 1 direct16: code 0, 420 s, at 4450 s\n"}
+,{"stream_name":"stderr","time":4495.416548771,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 622.75it/s]\n"}
+,{"stream_name":"stderr","time":4497.61487117,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2952.75it/s]\n"}
+,{"stream_name":"stdout","time":4498.524623974,"data":"  minilm6 direct16_question s0 lr 0.001 step 0/1132 loss 0.1610\n"}
+,{"stream_name":"stdout","time":4499.796331042,"data":"done run minilm6 direct16 s2 exact 0.6699\n"}
+,{"stream_name":"stderr","time":4504.165433277,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":4505.079187602,"data":"task run minilm6 2 direct16: code 0, 415 s, at 4465 s\n"}
+,{"stream_name":"stderr","time":4510.230376843,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 647.45it/s]\n"}
+,{"stream_name":"stderr","time":4512.457346341,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2958.20it/s]\n"}
+,{"stream_name":"stdout","time":4513.427429143,"data":"  minilm6 direct16_question s1 lr 0.001 step 0/1132 loss 0.4116\n"}
+,{"stream_name":"stderr","time":4527.200148189,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (723 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":4536.177931619,"data":"  minilm6 direct16_question s0 lr 0.001 step 250/1132 loss 0.3769\n"}
+,{"stream_name":"stdout","time":4550.419330474,"data":"  minilm6 direct16_question s1 lr 0.001 step 250/1132 loss 0.0280\n"}
+,{"stream_name":"stdout","time":4575.494252091,"data":"  minilm6 direct16_question s0 lr 0.001 step 500/1132 loss 0.0626\n"}
+,{"stream_name":"stdout","time":4587.449278449,"data":"  minilm6 direct16_question s1 lr 0.001 step 500/1132 loss 0.3591\n"}
+,{"stream_name":"stdout","time":4611.878676191,"data":"  minilm6 direct16_question s0 lr 0.001 step 750/1132 loss 0.1435\n"}
+,{"stream_name":"stdout","time":4624.806361195,"data":"  minilm6 direct16_question s1 lr 0.001 step 750/1132 loss 0.0927\n"}
+,{"stream_name":"stdout","time":4650.074755772,"data":"  minilm6 direct16_question s0 lr 0.001 step 1000/1132 loss 0.0220\n"}
+,{"stream_name":"stdout","time":4661.335550958,"data":"  minilm6 direct16_question s1 lr 0.001 step 1000/1132 loss 0.2257\n"}
+,{"stream_name":"stdout","time":4669.900064466,"data":"  minilm6 direct16_question s0 lr 0.001 step 1131/1132 loss 0.0134\n"}
+,{"stream_name":"stdout","time":4681.218535727,"data":"  minilm6 direct16_question s1 lr 0.001 step 1131/1132 loss 0.0185\n"}
+,{"stream_name":"stdout","time":4784.092756643,"data":"done run minilm6 direct16_question s0 exact 0.4429\n"}
+,{"stream_name":"stdout","time":4790.091058573,"data":"task run minilm6 0 direct16_question: code 0, 300 s, at 4750 s\n"}
+,{"stream_name":"stdout","time":4792.075677259,"data":"done run minilm6 direct16_question s1 exact 0.4568\n"}
+,{"stream_name":"stdout","time":4795.092827351,"data":"task run minilm6 1 direct16_question: code 0, 290 s, at 4755 s\n"}
+,{"stream_name":"stderr","time":4795.270773757,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 648.07it/s]\n"}
+,{"stream_name":"stderr","time":4797.483549926,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2605.48it/s]\n"}
+,{"stream_name":"stdout","time":4798.521076837,"data":"  minilm6 direct16_question s2 lr 0.001 step 0/1132 loss 0.1056\n"}
+,{"stream_name":"stderr","time":4800.295745989,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 627.72it/s]\n"}
+,{"stream_name":"stderr","time":4802.713547626,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 2748.86it/s]\n"}
+,{"stream_name":"stdout","time":4836.722794527,"data":"  minilm6 direct16_question s2 lr 0.001 step 250/1132 loss 0.2254\n"}
+,{"stream_name":"stderr","time":4856.884230429,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (661 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stderr","time":4868.141635373,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":4874.462517726,"data":"  minilm6 direct16_question s2 lr 0.001 step 500/1132 loss 0.0104\n"}
+,{"stream_name":"stdout","time":4911.66850201,"data":"  minilm6 direct16_question s2 lr 0.001 step 750/1132 loss 0.0154\n"}
+,{"stream_name":"stdout","time":4949.283467154,"data":"  minilm6 direct16_question s2 lr 0.001 step 1000/1132 loss 0.1757\n"}
+,{"stream_name":"stdout","time":4969.825541413,"data":"  minilm6 direct16_question s2 lr 0.001 step 1131/1132 loss 0.0620\n"}
+,{"stream_name":"stdout","time":5002.309550341,"data":"done run minilm12 direct16 s0 exact 0.6811\n"}
+,{"stream_name":"stdout","time":5005.101430064,"data":"task run minilm12 0 direct16: code 0, 210 s, at 4965 s\n"}
+,{"stream_name":"stderr","time":5010.157342422,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 687.65it/s]\n"}
+,{"stream_name":"stderr","time":5012.423333671,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 2801.68it/s]\n"}
+,{"stream_name":"stdout","time":5013.716769615,"data":"  minilm12 direct16 s1 lr 0.001 step 0/1132 loss 0.9802\n"}
+,{"stream_name":"stderr","time":5060.456384425,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (723 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":5084.746690299,"data":"done run minilm6 direct16_question s2 exact 0.4081\n"}
+,{"stream_name":"stdout","time":5090.105774022,"data":"task run minilm6 2 direct16_question: code 0, 300 s, at 5050 s\n"}
+,{"stream_name":"stderr","time":5095.345436761,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 686.47it/s]\n"}
+,{"stream_name":"stderr","time":5097.514685896,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 2854.70it/s]\n"}
+,{"stream_name":"stdout","time":5098.952586414,"data":"  minilm12 direct16 s2 lr 0.001 step 0/1132 loss 1.0729\n"}
+,{"stream_name":"stdout","time":5137.692139384,"data":"  minilm12 direct16 s1 lr 0.001 step 250/1132 loss 0.1228\n"}
+,{"stream_name":"stdout","time":5220.795996471,"data":"  minilm12 direct16 s2 lr 0.001 step 250/1132 loss 0.1816\n"}
+,{"stream_name":"stdout","time":5261.927881558,"data":"  minilm12 direct16 s1 lr 0.001 step 500/1132 loss 0.1967\n"}
+,{"stream_name":"stderr","time":5325.585654224,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":5347.295894199,"data":"  minilm12 direct16 s2 lr 0.001 step 500/1132 loss 0.0591\n"}
+,{"stream_name":"stdout","time":5386.876374155,"data":"  minilm12 direct16 s1 lr 0.001 step 750/1132 loss 0.2257\n"}
+,{"stream_name":"stdout","time":5472.237147652,"data":"  minilm12 direct16 s2 lr 0.001 step 750/1132 loss 0.1584\n"}
+,{"stream_name":"stdout","time":5512.190151601,"data":"  minilm12 direct16 s1 lr 0.001 step 1000/1132 loss 0.3643\n"}
+,{"stream_name":"stdout","time":5577.222160207,"data":"  minilm12 direct16 s1 lr 0.001 step 1131/1132 loss 0.0080\n"}
+,{"stream_name":"stdout","time":5594.486585612,"data":"  minilm12 direct16 s2 lr 0.001 step 1000/1132 loss 0.3171\n"}
+,{"stream_name":"stdout","time":5659.331081739,"data":"  minilm12 direct16 s2 lr 0.001 step 1131/1132 loss 0.2963\n"}
+,{"stream_name":"stdout","time":5776.130633866,"data":"done run minilm12 direct16 s1 exact 0.6588\n"}
+,{"stream_name":"stdout","time":5780.131492912,"data":"task run minilm12 1 direct16: code 0, 775 s, at 5740 s\n"}
+,{"stream_name":"stderr","time":5785.435335746,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 682.15it/s]\n"}
+,{"stream_name":"stderr","time":5787.682983358,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 2908.02it/s]\n"}
+,{"stream_name":"stdout","time":5788.827207371,"data":"  minilm12 direct16_question s0 lr 0.001 step 0/1132 loss 0.0969\n"}
+,{"stream_name":"stderr","time":5799.630694003,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":5860.348442632,"data":"  minilm12 direct16_question s0 lr 0.001 step 250/1132 loss 0.1151\n"}
+,{"stream_name":"stdout","time":5865.687155475,"data":"done run minilm12 direct16 s2 exact 0.6574\n"}
+,{"stream_name":"stdout","time":5870.136369495,"data":"task run minilm12 2 direct16: code 0, 780 s, at 5830 s\n"}
+,{"stream_name":"stderr","time":5875.444328194,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 613.47it/s]\n"}
+,{"stream_name":"stderr","time":5877.70101451,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 2727.52it/s]\n"}
+,{"stream_name":"stdout","time":5878.851929777,"data":"  minilm12 direct16_question s1 lr 0.001 step 0/1132 loss 0.2209\n"}
+,{"stream_name":"stderr","time":5905.300267409,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (723 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":5933.969812477,"data":"  minilm12 direct16_question s0 lr 0.001 step 500/1132 loss 0.0328\n"}
+,{"stream_name":"stdout","time":5948.593529631,"data":"  minilm12 direct16_question s1 lr 0.001 step 250/1132 loss 0.0164\n"}
+,{"stream_name":"stdout","time":6003.616925932,"data":"  minilm12 direct16_question s0 lr 0.001 step 750/1132 loss 0.3502\n"}
+,{"stream_name":"stdout","time":6020.153403536,"data":"  minilm12 direct16_question s1 lr 0.001 step 500/1132 loss 0.0711\n"}
+,{"stream_name":"stdout","time":6075.999694819,"data":"  minilm12 direct16_question s0 lr 0.001 step 1000/1132 loss 0.0603\n"}
+,{"stream_name":"stdout","time":6092.034390528,"data":"  minilm12 direct16_question s1 lr 0.001 step 750/1132 loss 0.1107\n"}
+,{"stream_name":"stdout","time":6114.077730487,"data":"  minilm12 direct16_question s0 lr 0.001 step 1131/1132 loss 0.1268\n"}
+,{"stream_name":"stdout","time":6162.527081876,"data":"  minilm12 direct16_question s1 lr 0.001 step 1000/1132 loss 0.4328\n"}
+,{"stream_name":"stdout","time":6201.405242049,"data":"  minilm12 direct16_question s1 lr 0.001 step 1131/1132 loss 0.0185\n"}
+,{"stream_name":"stdout","time":6313.610419857,"data":"done run minilm12 direct16_question s0 exact 0.3747\n"}
+,{"stream_name":"stdout","time":6315.152293991,"data":"task run minilm12 0 direct16_question: code 0, 535 s, at 6275 s\n"}
+,{"stream_name":"stderr","time":6320.350701999,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 596.42it/s]\n"}
+,{"stream_name":"stderr","time":6322.623985695,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 2818.70it/s]\n"}
+,{"stream_name":"stdout","time":6323.751204216,"data":"  minilm12 direct16_question s2 lr 0.001 step 0/1132 loss 0.1687\n"}
+,{"stream_name":"stdout","time":6396.265535313,"data":"  minilm12 direct16_question s2 lr 0.001 step 250/1132 loss 0.0993\n"}
+,{"stream_name":"stdout","time":6406.299654679,"data":"done run minilm12 direct16_question s1 exact 0.3774\n"}
+,{"stream_name":"stdout","time":6410.156952899,"data":"task run minilm12 1 direct16_question: code 0, 540 s, at 6370 s\n"}
+,{"stream_name":"stderr","time":6415.344379487,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 725.20it/s]\n"}
+,{"stream_name":"stderr","time":6417.464915989,"data":"\rLoading weights:   0%|          | 0/41 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 41/41 [00:00\u003c00:00, 2906.31it/s]\n"}
+,{"stream_name":"stderr","time":6430.636840228,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (661 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":6455.935295317,"data":"done run tinybert direct16 s0 exact 0.3384\n"}
+,{"stream_name":"stderr","time":6456.359892349,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":6460.159943194,"data":"task run tinybert 0 direct16: code 0, 50 s, at 6420 s\n"}
+,{"stream_name":"stderr","time":6465.36514949,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 654.66it/s]\n"}
+,{"stream_name":"stderr","time":6467.476239135,"data":"\rLoading weights:   0%|          | 0/41 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 41/41 [00:00\u003c00:00, 3162.19it/s]\n"}
+,{"stream_name":"stdout","time":6468.185107042,"data":"  tinybert direct16 s1 lr 0.0003 step 0/1132 loss 0.5883\n"}
+,{"stream_name":"stdout","time":6468.679622466,"data":"  minilm12 direct16_question s2 lr 0.001 step 500/1132 loss 0.0461\n"}
+,{"stream_name":"stderr","time":6471.685187807,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (723 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":6477.173062305,"data":"  tinybert direct16 s1 lr 0.0003 step 250/1132 loss 0.2643\n"}
+,{"stream_name":"stdout","time":6485.824809473,"data":"  tinybert direct16 s1 lr 0.0003 step 500/1132 loss 0.2856\n"}
+,{"stream_name":"stdout","time":6494.326685192,"data":"  tinybert direct16 s1 lr 0.0003 step 750/1132 loss 0.4357\n"}
+,{"stream_name":"stdout","time":6502.822043556,"data":"  tinybert direct16 s1 lr 0.0003 step 1000/1132 loss 0.3996\n"}
+,{"stream_name":"stdout","time":6507.204304234,"data":"  tinybert direct16 s1 lr 0.0003 step 1131/1132 loss 0.2630\n"}
+,{"stream_name":"stdout","time":6539.541083238,"data":"  minilm12 direct16_question s2 lr 0.001 step 750/1132 loss 0.0658\n"}
+,{"stream_name":"stdout","time":6544.655135957,"data":"done run tinybert direct16 s1 exact 0.3370\n"}
+,{"stream_name":"stdout","time":6550.164241521,"data":"task run tinybert 1 direct16: code 0, 90 s, at 6510 s\n"}
+,{"stream_name":"stderr","time":6555.426112164,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 560.60it/s]\n"}
+,{"stream_name":"stderr","time":6557.507306086,"data":"\rLoading weights:   0%|          | 0/41 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 41/41 [00:00\u003c00:00, 3140.31it/s]\n"}
+,{"stream_name":"stdout","time":6558.233712645,"data":"  tinybert direct16 s2 lr 0.0003 step 0/1132 loss 0.4725\n"}
+,{"stream_name":"stdout","time":6567.310981173,"data":"  tinybert direct16 s2 lr 0.0003 step 250/1132 loss 0.6950\n"}
+,{"stream_name":"stderr","time":6574.844053903,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":6576.330878475,"data":"  tinybert direct16 s2 lr 0.0003 step 500/1132 loss 0.4316\n"}
+,{"stream_name":"stdout","time":6585.036363424,"data":"  tinybert direct16 s2 lr 0.0003 step 750/1132 loss 0.4148\n"}
+,{"stream_name":"stdout","time":6593.530047871,"data":"  tinybert direct16 s2 lr 0.0003 step 1000/1132 loss 0.4131\n"}
+,{"stream_name":"stdout","time":6597.881686969,"data":"  tinybert direct16 s2 lr 0.0003 step 1131/1132 loss 0.7043\n"}
+,{"stream_name":"stdout","time":6611.129837291,"data":"  minilm12 direct16_question s2 lr 0.001 step 1000/1132 loss 0.0987\n"}
+,{"stream_name":"stdout","time":6635.760123224,"data":"done run tinybert direct16 s2 exact 0.3496\n"}
+,{"stream_name":"stdout","time":6640.168574417,"data":"task run tinybert 2 direct16: code 0, 90 s, at 6600 s\n"}
+,{"stream_name":"stderr","time":6645.466001555,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 779.61it/s]\n"}
+,{"stream_name":"stderr","time":6647.605799085,"data":"\rLoading weights:   0%|          | 0/41 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 41/41 [00:00\u003c00:00, 3348.52it/s]\n"}
+,{"stream_name":"stdout","time":6648.313324546,"data":"  tinybert direct16_question s0 lr 0.0003 step 0/1132 loss 0.2706\n"}
+,{"stream_name":"stderr","time":6649.434159155,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":6650.464592346,"data":"  minilm12 direct16_question s2 lr 0.001 step 1131/1132 loss 0.1253\n"}
+,{"stream_name":"stdout","time":6655.261871374,"data":"  tinybert direct16_question s0 lr 0.0003 step 250/1132 loss 0.3146\n"}
+,{"stream_name":"stdout","time":6661.736973418,"data":"  tinybert direct16_question s0 lr 0.0003 step 500/1132 loss 0.2153\n"}
+,{"stream_name":"stdout","time":6667.832603295,"data":"  tinybert direct16_question s0 lr 0.0003 step 750/1132 loss 0.5027\n"}
+,{"stream_name":"stdout","time":6673.881897535,"data":"  tinybert direct16_question s0 lr 0.0003 step 1000/1132 loss 0.1579\n"}
+,{"stream_name":"stdout","time":6676.958040333,"data":"  tinybert direct16_question s0 lr 0.0003 step 1131/1132 loss 0.1646\n"}
+,{"stream_name":"stdout","time":6714.629116933,"data":"done run tinybert direct16_question s0 exact 0.1713\n"}
+,{"stream_name":"stdout","time":6720.172905089,"data":"task run tinybert 0 direct16_question: code 0, 80 s, at 6680 s\n"}
+,{"stream_name":"stderr","time":6725.413825614,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 607.69it/s]\n"}
+,{"stream_name":"stderr","time":6727.54941189,"data":"\rLoading weights:   0%|          | 0/41 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 41/41 [00:00\u003c00:00, 3067.27it/s]\n"}
+,{"stream_name":"stdout","time":6728.254274214,"data":"  tinybert direct16_question s1 lr 0.0003 step 0/1132 loss 0.6320\n"}
+,{"stream_name":"stderr","time":6730.968170623,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (723 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":6735.075656355,"data":"  tinybert direct16_question s1 lr 0.0003 step 250/1132 loss 0.3109\n"}
+,{"stream_name":"stdout","time":6741.368917293,"data":"  tinybert direct16_question s1 lr 0.0003 step 500/1132 loss 0.3262\n"}
+,{"stream_name":"stdout","time":6747.439832049,"data":"  tinybert direct16_question s1 lr 0.0003 step 750/1132 loss 0.2423\n"}
+,{"stream_name":"stdout","time":6753.397184622,"data":"  tinybert direct16_question s1 lr 0.0003 step 1000/1132 loss 0.4476\n"}
+,{"stream_name":"stdout","time":6756.402525207,"data":"  tinybert direct16_question s1 lr 0.0003 step 1131/1132 loss 0.0929\n"}
+,{"stream_name":"stdout","time":6793.873147943,"data":"done run tinybert direct16_question s1 exact 0.1866\n"}
+,{"stream_name":"stdout","time":6795.177699928,"data":"task run tinybert 1 direct16_question: code 0, 75 s, at 6755 s\n"}
+,{"stream_name":"stderr","time":6800.402334075,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 764.73it/s]\n"}
+,{"stream_name":"stderr","time":6802.708206242,"data":"\rLoading weights:   0%|          | 0/41 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 41/41 [00:00\u003c00:00, 3193.20it/s]\n"}
+,{"stream_name":"stdout","time":6803.448686868,"data":"  tinybert direct16_question s2 lr 0.0003 step 0/1132 loss 0.3974\n"}
+,{"stream_name":"stdout","time":6811.130163909,"data":"  tinybert direct16_question s2 lr 0.0003 step 250/1132 loss 0.5846\n"}
+,{"stream_name":"stderr","time":6817.392937019,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":6818.66128766,"data":"  tinybert direct16_question s2 lr 0.0003 step 500/1132 loss 0.2642\n"}
+,{"stream_name":"stdout","time":6825.342909611,"data":"  tinybert direct16_question s2 lr 0.0003 step 750/1132 loss 0.4202\n"}
+,{"stream_name":"stdout","time":6831.804310231,"data":"  tinybert direct16_question s2 lr 0.0003 step 1000/1132 loss 0.1973\n"}
+,{"stream_name":"stdout","time":6834.99977081,"data":"  tinybert direct16_question s2 lr 0.0003 step 1131/1132 loss 0.7888\n"}
+,{"stream_name":"stdout","time":6851.478558368,"data":"done run minilm12 direct16_question s2 exact 0.3747\n"}
+,{"stream_name":"stdout","time":6855.181148879,"data":"task run minilm12 2 direct16_question: code 0, 540 s, at 6815 s\n"}
+,{"stream_name":"stderr","time":6863.321492564,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2535.26it/s]\n"}
+,{"stream_name":"stdout","time":6864.477626397,"data":"  hotpot_minilm6 continued s0 lr None step 0/1132 loss 0.0985\n"}
+,{"stream_name":"stderr","time":6874.232499105,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":6875.327551971,"data":"done run tinybert direct16_question s2 exact 0.1602\n"}
+,{"stream_name":"stdout","time":6880.183376445,"data":"task run tinybert 2 direct16_question: code 0, 85 s, at 6840 s\n"}
+,{"stream_name":"stderr","time":6888.12803587,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2832.28it/s]\n"}
+,{"stream_name":"stdout","time":6889.17775566,"data":"  hotpot_minilm6 continued s1 lr None step 0/1132 loss 0.7973\n"}
+,{"stream_name":"stderr","time":6912.37254562,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (723 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":6930.247769431,"data":"  hotpot_minilm6 continued s0 lr None step 250/1132 loss 0.3606\n"}
+,{"stream_name":"stdout","time":6950.561334295,"data":"  hotpot_minilm6 continued s1 lr None step 250/1132 loss 0.0609\n"}
+,{"stream_name":"stdout","time":6996.445281232,"data":"  hotpot_minilm6 continued s0 lr None step 500/1132 loss 0.1231\n"}
+,{"stream_name":"stdout","time":7013.685095475,"data":"  hotpot_minilm6 continued s1 lr None step 500/1132 loss 0.0432\n"}
+,{"stream_name":"stdout","time":7060.920973373,"data":"  hotpot_minilm6 continued s0 lr None step 750/1132 loss 0.2419\n"}
+,{"stream_name":"stdout","time":7077.982641125,"data":"  hotpot_minilm6 continued s1 lr None step 750/1132 loss 0.2372\n"}
+,{"stream_name":"stdout","time":7126.352436693,"data":"  hotpot_minilm6 continued s0 lr None step 1000/1132 loss 0.0153\n"}
+,{"stream_name":"stdout","time":7142.917978328,"data":"  hotpot_minilm6 continued s1 lr None step 1000/1132 loss 0.3934\n"}
+,{"stream_name":"stdout","time":7159.86068278,"data":"  hotpot_minilm6 continued s0 lr None step 1131/1132 loss 0.1554\n"}
+,{"stream_name":"stdout","time":7176.749365809,"data":"  hotpot_minilm6 continued s1 lr None step 1131/1132 loss 0.0218\n"}
+,{"stream_name":"stdout","time":7271.681200979,"data":"done run hotpot_minilm6 continued s0 exact 0.6616\n"}
+,{"stream_name":"stdout","time":7275.197851158,"data":"task run hotpot_minilm6 0 continued: code 0, 420 s, at 7235 s\n"}
+,{"stream_name":"stderr","time":7282.477988447,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2835.63it/s]\n"}
+,{"stream_name":"stdout","time":7283.572569903,"data":"  hotpot_minilm6 continued s2 lr None step 0/1132 loss 0.4243\n"}
+,{"stream_name":"stdout","time":7289.385692416,"data":"done run hotpot_minilm6 continued s1 exact 0.6574\n"}
+,{"stream_name":"stdout","time":7295.199768059,"data":"task run hotpot_minilm6 1 continued: code 0, 415 s, at 7255 s\n"}
+,{"stream_name":"stderr","time":7300.331525289,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 775.36it/s]\n"}
+,{"stream_name":"stderr","time":7302.52769839,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2814.07it/s]\n"}
+,{"stream_name":"stdout","time":7303.645537135,"data":"  minilm6 continued s0 lr None step 0/1132 loss 0.9552\n"}
+,{"stream_name":"stderr","time":7313.535593161,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":7348.747557771,"data":"  hotpot_minilm6 continued s2 lr None step 250/1132 loss 0.6695\n"}
+,{"stream_name":"stdout","time":7367.9559812,"data":"  minilm6 continued s0 lr None step 250/1132 loss 0.3932\n"}
+,{"stream_name":"stderr","time":7403.79018942,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":7415.261354822,"data":"  hotpot_minilm6 continued s2 lr None step 500/1132 loss 0.0628\n"}
+,{"stream_name":"stdout","time":7433.911390123,"data":"  minilm6 continued s0 lr None step 500/1132 loss 0.1694\n"}
+,{"stream_name":"stdout","time":7480.862162366,"data":"  hotpot_minilm6 continued s2 lr None step 750/1132 loss 0.4464\n"}
+,{"stream_name":"stdout","time":7498.156765824,"data":"  minilm6 continued s0 lr None step 750/1132 loss 0.3399\n"}
+,{"stream_name":"stdout","time":7544.927861756,"data":"  hotpot_minilm6 continued s2 lr None step 1000/1132 loss 0.1323\n"}
+,{"stream_name":"stdout","time":7563.365887109,"data":"  minilm6 continued s0 lr None step 1000/1132 loss 0.1139\n"}
+,{"stream_name":"stdout","time":7578.581881647,"data":"  hotpot_minilm6 continued s2 lr None step 1131/1132 loss 0.0685\n"}
+,{"stream_name":"stdout","time":7596.860947934,"data":"  minilm6 continued s0 lr None step 1131/1132 loss 0.6590\n"}
+,{"stream_name":"stdout","time":7691.601548725,"data":"done run hotpot_minilm6 continued s2 exact 0.6616\n"}
+,{"stream_name":"stdout","time":7695.213014822,"data":"task run hotpot_minilm6 2 continued: code 0, 420 s, at 7655 s\n"}
+,{"stream_name":"stderr","time":7700.279989529,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 679.73it/s]\n"}
+,{"stream_name":"stderr","time":7702.555375552,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 3205.28it/s]\n"}
+,{"stream_name":"stdout","time":7703.616715867,"data":"  minilm6 continued s1 lr None step 0/1132 loss 1.1169\n"}
+,{"stream_name":"stdout","time":7710.233961303,"data":"done run minilm6 continued s0 exact 0.6337\n"}
+,{"stream_name":"stdout","time":7715.215026633,"data":"task run minilm6 0 continued: code 0, 420 s, at 7675 s\n"}
+,{"stream_name":"stderr","time":7720.37995813,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 670.46it/s]\n"}
+,{"stream_name":"stderr","time":7722.622817179,"data":"\rLoading weights:   0%|          | 0/105 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 105/105 [00:00\u003c00:00, 2913.81it/s]\n"}
+,{"stream_name":"stdout","time":7723.765014839,"data":"  minilm6 continued s2 lr None step 0/1132 loss 1.2170\n"}
+,{"stream_name":"stderr","time":7728.313854052,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (723 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":7769.2553743,"data":"  minilm6 continued s1 lr None step 250/1132 loss 0.0528\n"}
+,{"stream_name":"stdout","time":7788.298372084,"data":"  minilm6 continued s2 lr None step 250/1132 loss 0.5263\n"}
+,{"stream_name":"stdout","time":7834.520298592,"data":"  minilm6 continued s1 lr None step 500/1132 loss 0.1570\n"}
+,{"stream_name":"stderr","time":7843.463977948,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":7854.805296578,"data":"  minilm6 continued s2 lr None step 500/1132 loss 0.0889\n"}
+,{"stream_name":"stdout","time":7899.863120527,"data":"  minilm6 continued s1 lr None step 750/1132 loss 0.4900\n"}
+,{"stream_name":"stdout","time":7920.218561785,"data":"  minilm6 continued s2 lr None step 750/1132 loss 0.0807\n"}
+,{"stream_name":"stdout","time":7965.440746482,"data":"  minilm6 continued s1 lr None step 1000/1132 loss 0.5442\n"}
+,{"stream_name":"stdout","time":7984.074518268,"data":"  minilm6 continued s2 lr None step 1000/1132 loss 0.2536\n"}
+,{"stream_name":"stdout","time":7999.5140877,"data":"  minilm6 continued s1 lr None step 1131/1132 loss 0.0172\n"}
+,{"stream_name":"stdout","time":8017.714335355,"data":"  minilm6 continued s2 lr None step 1131/1132 loss 0.0278\n"}
+,{"stream_name":"stdout","time":8110.300520368,"data":"done run minilm6 continued s1 exact 0.6448\n"}
+,{"stream_name":"stdout","time":8115.228761161,"data":"task run minilm6 1 continued: code 0, 420 s, at 8075 s\n"}
+,{"stream_name":"stderr","time":8120.285302516,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 590.22it/s]\n"}
+,{"stream_name":"stderr","time":8122.551178662,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 2847.09it/s]\n"}
+,{"stream_name":"stdout","time":8123.914247242,"data":"  minilm12 continued s0 lr None step 0/1132 loss 2.5853\n"}
+,{"stream_name":"stdout","time":8131.06004994,"data":"done run minilm6 continued s2 exact 0.6448\n"}
+,{"stream_name":"stdout","time":8135.230895317,"data":"task run minilm6 2 continued: code 0, 420 s, at 8095 s\n"}
+,{"stream_name":"stderr","time":8140.298027835,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 614.12it/s]\n"}
+,{"stream_name":"stderr","time":8142.559155321,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s][transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stderr","time":8142.574371964,"data":"\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 2712.67it/s]\n"}
+,{"stream_name":"stdout","time":8143.856640757,"data":"  minilm12 continued s1 lr None step 0/1132 loss 0.9802\n"}
+,{"stream_name":"stderr","time":8191.782546303,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (723 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":8248.705467545,"data":"  minilm12 continued s0 lr None step 250/1132 loss 0.2532\n"}
+,{"stream_name":"stdout","time":8269.799188209,"data":"  minilm12 continued s1 lr None step 250/1132 loss 0.0562\n"}
+,{"stream_name":"stdout","time":8375.578494562,"data":"  minilm12 continued s0 lr None step 500/1132 loss 0.0808\n"}
+,{"stream_name":"stdout","time":8395.673615626,"data":"  minilm12 continued s1 lr None step 500/1132 loss 0.1906\n"}
+,{"stream_name":"stdout","time":8499.411939418,"data":"  minilm12 continued s0 lr None step 750/1132 loss 0.3494\n"}
+,{"stream_name":"stdout","time":8522.065448375,"data":"  minilm12 continued s1 lr None step 750/1132 loss 0.2056\n"}
+,{"stream_name":"stdout","time":8625.177979536,"data":"  minilm12 continued s0 lr None step 1000/1132 loss 0.0797\n"}
+,{"stream_name":"stdout","time":8648.993615438,"data":"  minilm12 continued s1 lr None step 1000/1132 loss 0.4884\n"}
+,{"stream_name":"stdout","time":8689.746211613,"data":"  minilm12 continued s0 lr None step 1131/1132 loss 0.7252\n"}
+,{"stream_name":"stdout","time":8714.809170243,"data":"  minilm12 continued s1 lr None step 1131/1132 loss 0.0107\n"}
+,{"stream_name":"stdout","time":8887.241021196,"data":"done run minilm12 continued s0 exact 0.6323\n"}
+,{"stream_name":"stdout","time":8890.254951876,"data":"task run minilm12 0 continued: code 0, 775 s, at 8850 s\n"}
+,{"stream_name":"stderr","time":8895.414812602,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 744.13it/s]\n"}
+,{"stream_name":"stderr","time":8897.575765499,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 2890.86it/s]\n"}
+,{"stream_name":"stdout","time":8899.01539629,"data":"  minilm12 continued s2 lr None step 0/1132 loss 1.0729\n"}
+,{"stream_name":"stdout","time":8917.658970299,"data":"done run minilm12 continued s1 exact 0.6086\n"}
+,{"stream_name":"stdout","time":8920.257683795,"data":"task run minilm12 1 continued: code 0, 785 s, at 8880 s\n"}
+,{"stream_name":"stderr","time":8925.338193519,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 730.06it/s]\n"}
+,{"stream_name":"stderr","time":8927.450243867,"data":"\rLoading weights:   0%|          | 0/41 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 41/41 [00:00\u003c00:00, 3012.67it/s]\n"}
+,{"stream_name":"stdout","time":8928.172758016,"data":"  tinybert continued s0 lr None step 0/1132 loss 0.4148\n"}
+,{"stream_name":"stderr","time":8929.663928394,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":8937.311769837,"data":"  tinybert continued s0 lr None step 250/1132 loss 0.4892\n"}
+,{"stream_name":"stdout","time":8946.238274299,"data":"  tinybert continued s0 lr None step 500/1132 loss 0.3242\n"}
+,{"stream_name":"stdout","time":8954.815934009,"data":"  tinybert continued s0 lr None step 750/1132 loss 0.6797\n"}
+,{"stream_name":"stdout","time":8963.36963164,"data":"  tinybert continued s0 lr None step 1000/1132 loss 0.1670\n"}
+,{"stream_name":"stdout","time":8967.754951321,"data":"  tinybert continued s0 lr None step 1131/1132 loss 0.6516\n"}
+,{"stream_name":"stdout","time":9005.311021488,"data":"done run tinybert continued s0 exact 0.2758\n"}
+,{"stream_name":"stdout","time":9010.262077697,"data":"task run tinybert 0 continued: code 0, 90 s, at 8970 s\n"}
+,{"stream_name":"stderr","time":9015.431033521,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 615.93it/s]\n"}
+,{"stream_name":"stderr","time":9017.559894789,"data":"\rLoading weights:   0%|          | 0/41 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 41/41 [00:00\u003c00:00, 3433.15it/s]\n"}
+,{"stream_name":"stdout","time":9018.260671125,"data":"  tinybert continued s1 lr None step 0/1132 loss 0.5883\n"}
+,{"stream_name":"stderr","time":9021.787551444,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (723 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":9023.99774569,"data":"  minilm12 continued s2 lr None step 250/1132 loss 0.2612\n"}
+,{"stream_name":"stdout","time":9027.314047454,"data":"  tinybert continued s1 lr None step 250/1132 loss 0.2619\n"}
+,{"stream_name":"stdout","time":9036.083555947,"data":"  tinybert continued s1 lr None step 500/1132 loss 0.2979\n"}
+,{"stream_name":"stdout","time":9044.593155928,"data":"  tinybert continued s1 lr None step 750/1132 loss 0.4478\n"}
+,{"stream_name":"stdout","time":9053.010956957,"data":"  tinybert continued s1 lr None step 1000/1132 loss 0.4359\n"}
+,{"stream_name":"stdout","time":9057.36385799,"data":"  tinybert continued s1 lr None step 1131/1132 loss 0.4344\n"}
+,{"stream_name":"stdout","time":9094.459803581,"data":"done run tinybert continued s1 exact 0.2744\n"}
+,{"stream_name":"stdout","time":9100.267165535,"data":"task run tinybert 1 continued: code 0, 90 s, at 9060 s\n"}
+,{"stream_name":"stderr","time":9105.569395267,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:00\u003c00:00, 717.63it/s]\n"}
+,{"stream_name":"stderr","time":9107.643341646,"data":"\rLoading weights:   0%|          | 0/41 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 41/41 [00:00\u003c00:00, 2651.92it/s]\n"}
+,{"stream_name":"stdout","time":9108.338151418,"data":"  tinybert continued s2 lr None step 0/1132 loss 0.4725\n"}
+,{"stream_name":"stdout","time":9117.353442105,"data":"  tinybert continued s2 lr None step 250/1132 loss 0.7281\n"}
+,{"stream_name":"stderr","time":9124.692469941,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":9126.197032311,"data":"  tinybert continued s2 lr None step 500/1132 loss 0.4426\n"}
+,{"stream_name":"stderr","time":9129.965234226,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (537 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":9134.818960225,"data":"  tinybert continued s2 lr None step 750/1132 loss 0.5346\n"}
+,{"stream_name":"stdout","time":9143.235261398,"data":"  tinybert continued s2 lr None step 1000/1132 loss 0.5180\n"}
+,{"stream_name":"stdout","time":9147.669028619,"data":"  tinybert continued s2 lr None step 1131/1132 loss 0.9718\n"}
+,{"stream_name":"stdout","time":9151.957374479,"data":"  minilm12 continued s2 lr None step 500/1132 loss 0.0590\n"}
+,{"stream_name":"stdout","time":9185.21320207,"data":"done run tinybert continued s2 exact 0.2632\n"}
+,{"stream_name":"stdout","time":9190.271305604,"data":"task run tinybert 2 continued: code 0, 90 s, at 9150 s\n"}
+,{"stream_name":"stdout","time":9278.310552787,"data":"  minilm12 continued s2 lr None step 750/1132 loss 0.2555\n"}
+,{"stream_name":"stdout","time":9401.863127042,"data":"  minilm12 continued s2 lr None step 1000/1132 loss 0.2004\n"}
+,{"stream_name":"stdout","time":9466.918735894,"data":"  minilm12 continued s2 lr None step 1131/1132 loss 0.8197\n"}
+,{"stream_name":"stdout","time":9665.985542973,"data":"done run minilm12 continued s2 exact 0.6323\n"}
+,{"stream_name":"stdout","time":9670.287282153,"data":"task run minilm12 2 continued: code 0, 780 s, at 9630 s\n"}
+,{"stream_name":"stdout","time":9670.497444598,"data":"{\"done\": [\"q hotpot_minilm6 0\", \"q hotpot_minilm6 1\", \"q hotpot_minilm6 2\", \"q minilm12 0\", \"q minilm12 1\", \"q minilm12 2\", \"q minilm6 0\", \"q minilm6 1\", \"q minilm6 2\", \"q tinybert 0\", \"q tinybert 1\", \"q tinybert 2\", \"run hotpot_minilm6 0 continued\", \"run hotpot_minilm6 0 direct16\", \"run hotpot_minilm6 0 direct16_question\", \"run hotpot_minilm6 1 continued\", \"run hotpot_minilm6 1 direct16\", \"run hotpot_minilm6 1 direct16_question\", \"run hotpot_minilm6 2 continued\", \"run hotpot_minilm6 2 direct16\", \"run hotpot_minilm6 2 direct16_question\", \"run minilm12 0 continued\", \"run minilm12 0 direct16\", \"run minilm12 0 direct16_question\", \"run minilm12 1 continued\", \"run minilm12 1 direct16\", \"run minilm12 1 direct16_question\", \"run minilm12 2 continued\", \"run minilm12 2 direct16\", \"run minilm12 2 direct16_question\", \"run minilm6 0 continued\", \"run minilm6 0 direct16\", \"run minilm6 0 direct16_question\", \"run minilm6 1 continued\", \"run minilm6 1 direct16\", \"run minilm6 1 direct16_question\", \"run minilm6 2 continued\", \"run minilm6 2 direct16\", \"run minilm6 2 direct16_question\", \"run tinybert 0 continued\", \"run tinybert 0 direct16\", \"run tinybert 0 direct16_question\", \"run tinybert 1 continued\", \"run tinybert 1 direct16\", \"run tinybert 1 direct16_question\", \"run tinybert 2 continued\", \"run tinybert 2 direct16\", \"run tinybert 2 direct16_question\", \"select hotpot_minilm6 0.0001\", \"select hotpot_minilm6 0.0003\", \"select hotpot_minilm6 0.001\", \"select minilm12 0.0001\", \"select minilm12 0.0003\", \"select minilm12 0.001\", \"select minilm6 0.0001\", \"select minilm6 0.0003\", \"select minilm6 0.001\", \"select tinybert 0.0001\", \"select tinybert 0.0003\", \"select tinybert 0.001\"], \"failed\": [], \"not_run\": [], \"seconds\": {\"q hotpot_minilm6 0\": 55, \"q hotpot_minilm6 1\": 55, \"q hotpot_minilm6 2\": 45, \"q minilm6 0\": 220, \"q minilm6 1\": 220, \"q minilm6 2\": 215, \"q minilm12 0\": 405, \"q minilm12 1\": 395, \"q tinybert 0\": 50, \"q tinybert 1\": 50, \"q tinybert 2\": 50, \"q minilm12 2\": 405, \"select hotpot_minilm6 0.0001\": 320, \"select hotpot_minilm6 0.0003\": 325, \"select hotpot_minilm6 0.001\": 325, \"select minilm6 0.0001\": 325, \"select minilm6 0.0003\": 325, \"select minilm6 0.001\": 325, \"select minilm12 0.0001\": 610, \"select minilm12 0.0003\": 615, \"select tinybert 0.0001\": 60, \"select tinybert 0.0003\": 60, \"select tinybert 0.001\": 60, \"run hotpot_minilm6 0 direct16\": 120, \"select minilm12 0.001\": 610, \"run hotpot_minilm6 1 direct16\": 415, \"run hotpot_minilm6 2 direct16\": 415, \"run hotpot_minilm6 0 direct16_question\": 295, \"run hotpot_minilm6 1 direct16_question\": 290, \"run hotpot_minilm6 2 direct16_question\": 300, \"run minilm6 0 direct16\": 120, \"run minilm6 1 direct16\": 420, \"run minilm6 2 direct16\": 415, \"run minilm6 0 direct16_question\": 300, \"run minilm6 1 direct16_question\": 290, \"run minilm12 0 direct16\": 210, \"run minilm6 2 direct16_question\": 300, \"run minilm12 1 direct16\": 775, \"run minilm12 2 direct16\": 780, \"run minilm12 0 direct16_question\": 535, \"run minilm12 1 direct16_question\": 540, \"run tinybert 0 direct16\": 50, \"run tinybert 1 direct16\": 90, \"run tinybert 2 direct16\": 90, \"run tinybert 0 direct16_question\": 80, \"run tinybert 1 direct16_question\": 75, \"run minilm12 2 direct16_question\": 540, \"run tinybert 2 direct16_question\": 85, \"run hotpot_minilm6 0 continued\": 420, \"run hotpot_minilm6 1 continued\": 415, \"run hotpot_minilm6 2 continued\": 420, \"run minilm6 0 continued\": 420, \"run minilm6 1 continued\": 420, \"run minilm6 2 continued\": 420, \"run minilm12 0 continued\": 775, \"run minilm12 1 continued\": 785, \"run tinybert 0 continued\": 90, \"run tinybert 1 continued\": 90, \"run tinybert 2 continued\": 90, \"run minilm12 2 continued\": 780}, \"pin\": \"8789abec39081d7f09f649bc0defbac2f2e1f0c3\", \"smoke\": false, \"archs\": [\"hotpot_minilm6\", \"minilm6\", \"minilm12\", \"tinybert\"], \"deadline\": 16200, \"gpu\": \"Tesla T4\", \"versions\": [\"3.13.16\", \"2.11.0+cu130\", \"5.24.1\", \"2.1.3\"], \"start\": 1798714913.3403008, \"end\": 1798724582.4156868, \"raw\": {\"raw_hotpot_minilm6_s0_continued.jsonl\": \"2570cebc9d6d17ae30c23b16556703ae7d3e33d4bd1c8afa4a6f8c81beba8d09\", \"raw_hotpot_minilm6_s0_direct16.jsonl\": \"86dd6c9245d566040cca437712559039c640b1e32c09f070c8b6e2240659f0f2\", \"raw_hotpot_minilm6_s0_direct16_question.jsonl\": \"d6e6508a0c6e47cfe2984949f11fffaf4dde5b291f51246d71c21176fd71fb1c\", \"raw_hotpot_minilm6_s0_question_only.jsonl\": \"df4fd1f684fb1343eb2d2333479d4d23c885b17f30600b40b46bd530c5fe2b03\", \"raw_hotpot_minilm6_s1_continued.jsonl\": \"0050d481f91f7ed1d7fdb8960663e9f854258a0b0de7913dfbe9b6df5cb14c18\", \"raw_hotpot_minilm6_s1_direct16.jsonl\": \"d65c8e77dd98b7f2b11dd19164ae29fb122297f2e2052543718aca6eeebad9bb\", \"raw_hotpot_minilm6_s1_direct16_question.jsonl\": \"1eb53a5a10ca506972002d3222d7790a3def00f8faf55fb71e4e6167e82cf215\", \"raw_hotpot_minilm6_s1_question_only.jsonl\": \"66229e8627f91040ccf5ff1669a7065c9a68729c9363a7462ee7c25f183db729\", \"raw_hotpot_minilm6_s2_continued.jsonl\": \"fcc10d84593b5a2619ab1d4d81935f795819d9492e8786abd13f8e3148b4542b\", \"raw_hotpot_minilm6_s2_direct16.jsonl\": \"dfdf4167b088375e29d79c60e512d280f6c6b1d65db8604f4965a66c6c7a8e74\", \"raw_hotpot_minilm6_s2_direct16_question.jsonl\": \"5f0e5aaf541e10ca89ba938f97088e5bcfb1cc89f2d532e484d66c577b958dc0\", \"raw_hotpot_minilm6_s2_question_only.jsonl\": \"8f43fc8e8f52226f8131a19768c864dd30de3427fec4c37f2b58f1efe5b56811\", \"raw_minilm12_s0_continued.jsonl\": \"15111f6dc8a33833cfacbc9a915716fa4bbb738c1f516f8a499175ff8e85ee58\", \"raw_minilm12_s0_direct16.jsonl\": \"566e716a46159ed25ea349bd62e90d72d1985f88c8f865feb7c70243828cb05f\", \"raw_minilm12_s0_direct16_question.jsonl\": \"ea86bc29958cf8375605ff76370e734a884f6100222ab7d9fc858c9bb8282b68\", \"raw_minilm12_s0_question_only.jsonl\": \"d2724abdbea2fbcaa18487640694fe1332499448895ab78a27cfd6522c8f74b2\", \"raw_minilm12_s1_continued.jsonl\": \"6fb26d703c206168bd31d53573b03e003de2974c589a60b88a15c1b0be2de746\", \"raw_minilm12_s1_direct16.jsonl\": \"a7c54f90d79b47bcd7c322e727a0eacbc28c23f4454a3a35db20eb63acd197d1\", \"raw_minilm12_s1_direct16_question.jsonl\": \"748a49f4d6645e792577e7a37c5b9b5a6633a3e1f3c82a4cf54c899d923cdeca\", \"raw_minilm12_s1_question_only.jsonl\": \"0bf18fa26c1d1ff11e7191b82d502f8e707320b7be0219d8d125210b7359401d\", \"raw_minilm12_s2_continued.jsonl\": \"406bc62ef09b6f6dec187912431967aade888f10bbd9d981a3aa03fa2b33a861\", \"raw_minilm12_s2_direct16.jsonl\": \"7da4d1b0041d040f55748b8aef6e7c38577ade5594a7132924aa5ca35e546a56\", \"raw_minilm12_s2_direct16_question.jsonl\": \"cb8e06171b15402728910cec941bb20b1dc108e5b67ce3a7dcc3c4d38f606734\", \"raw_minilm12_s2_question_only.jsonl\": \"43f19392b11d24cd557ad65cc35b149845ac05ee6dd13c8dc72f3d5bb1e06c50\", \"raw_minilm6_s0_continued.jsonl\": \"e056ca314e1779f1f1182430253ee83e88bfffff9e1fd2944d66f63b65cccd02\", \"raw_minilm6_s0_direct16.jsonl\": \"f4d285feff3efae5f5bddbd537e0759f064c9946351e1a741ee56623ee788cf0\", \"raw_minilm6_s0_direct16_question.jsonl\": \"20f0ef726f8190c40cc797eb3648574a341b1f7cda6b2b9d697f4c3e226af1b5\", \"raw_minilm6_s0_question_only.jsonl\": \"5282460c74142a84ee09fa45ac5409beed014db61a7ba12576aa69f6f016a99b\", \"raw_minilm6_s1_continued.jsonl\": \"302c0be673265a95d0e2480acb3ad3176a7e1d748ed43d62217ac5e496baf1af\", \"raw_minilm6_s1_direct16.jsonl\": \"c3bdda6cb72c6e704d84cc26c27809e8bf67b5f57ac25a4b914420aa8f2c5bfb\", \"raw_minilm6_s1_direct16_question.jsonl\": \"e39c8b3efc88278400addcc34c96705575b8f5ec970167c45bbeea4147c9afc7\", \"raw_minilm6_s1_question_only.jsonl\": \"f0d825cc4f952cc01d51f5937024e6dceb91d66812537f90d6fc978f2eda1746\", \"raw_minilm6_s2_continued.jsonl\": \"8d3ac62064d9da928eed50ca1d48abf3f6308640ba1453397c39e74dc0174aae\", \"raw_minilm6_s2_direct16.jsonl\": \"681024dc5a3002b47935868d6b00c5f8b458e59ce654a570c9c6d4308ad7028c\", \"raw_minilm6_s2_direct16_question.jsonl\": \"da73d7bf6c4bc8dc7424b131276265fef47fc2187ac738cbdef0aa9cdb68d1ef\", \"raw_minilm6_s2_question_only.jsonl\": \"bcbdb2bba156b7db166ed0bbdb20f0b85ed0ed0d76fc1463cac016f52f7b0a5f\", \"raw_tinybert_s0_continued.jsonl\": \"88dc5ea8509e1b9fed0143bcab17372bbf033fbc003a6ac47b3d0fe82430b00b\", \"raw_tinybert_s0_direct16.jsonl\": \"87e320a075b3b26d1f1c19ee22060b37f3adf9686295e7164e2450fc8973be13\", \"raw_tinybert_s0_direct16_question.jsonl\": \"1c7e09f8399bc64575d3b5052dbf4696c995abfd51d16082778744144d67cc11\", \"raw_tinybert_s0_question_only.jsonl\": \"184b09da43a4c09e8ed84deb0a15d8cc0532885d3057473362dd2f7775efdcbe\", \"raw_tinybert_s1_continued.jsonl\": \"23ff5ec295c8e82f167b632a75e44e07ab5dbb5f414b3d676c3116cc6c531d12\", \"raw_tinybert_s1_direct16.jsonl\": \"2e15e285e8679d903be5b4d4b32cd710c5f2233065e6f69dbcd60afbc56421f0\", \"raw_tinybert_s1_direct16_question.jsonl\": \"4c8e56b77120fce3d3ca6827680e0aafde935627db345977533f35a95c1dd829\", \"raw_tinybert_s1_question_only.jsonl\": \"bd83bf4adb2e0bd6804322a6ef0992c25013d644612d3561e03e1b64513e05db\", \"raw_tinybert_s2_continued.jsonl\": \"23a37b23a16cc375fa2259fe4afb67b0f92d6962d9c16cfe9c834aa2de8c0f2e\", \"raw_tinybert_s2_direct16.jsonl\": \"d9d9842b9c264d2670132c404553c5fef10c2f25865e21641e10668d3f159690\", \"raw_tinybert_s2_direct16_question.jsonl\": \"8c262a579d6fe89080c4fbeb49e5ef61b5cceb6e26a31be1b1701292335a1f34\", \"raw_tinybert_s2_question_only.jsonl\": \"bef018af0842f121ff6e2fba552d04738b70355006cb4b054b565cdfe232e859\"}}\n"}
+,{"stream_name":"stderr","time":9673.351534596,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":9673.351564476,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":9673.634526598,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":9673.63455101,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":9674.504918464,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":9675.742843007,"data":"[NbConvertApp] Writing 397205 bytes to __results__.html\n"}
+]

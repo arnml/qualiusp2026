@@ -19,7 +19,7 @@ import numpy as np
 PIN = "8789abec39081d7f09f649bc0defbac2f2e1f0c3"
 SMOKE = False  # the smoke kernel sets this to True: tiny sizes, one seed, no result
 ARCHS = ("electra",)  # the second kernel
-DEADLINE = 14400  # seconds after the start: no task is launched that would not fit, none outlives it
+DEADLINE = 21480  # seconds after the start: no task is launched that would not fit, none outlives it
 MODELS = {  # pinned revisions of the public MS MARCO cross-encoders, as in exp31
     "minilm6": ("cross-encoder/ms-marco-MiniLM-L6-v2", "233902d25c440f23af6f7d6e94d2946bac0bee0a"),
     "minilm12": ("cross-encoder/ms-marco-MiniLM-L12-v2", "7b0235231ca2674cb8ca8f022859a6eba2b1c968"),
