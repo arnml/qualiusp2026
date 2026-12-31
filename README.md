@@ -37,6 +37,8 @@ Replacing a same-question distractor with the correct predecessor improved next-
 
 [Experiment 27](experiments/exp27_null_residual/README.md) screened a method of our own, a correction on the frozen question-only selector trained to be zero under wrong evidence. It is rejected: exact sets reach 42.1%, against 58.1% for ordinary concatenation trained on the same items.
 
+[Experiment 31](experiments/exp31_retained_gain/README.md) compared low-rank grafts with one-shot selection on exact evidence sets, on 718 mostly two-hop questions. In five small cross-encoders the iteratively trained selector gains 11.8 to 26.0 points over one-shot selection, and the rank-16 graft stays within 3 points of it in every one.
+
 The full iterative model improved four-hop recall by 5.5 percentage points and answer F1 by 0.076 on questions with at least three hops. The [claim ledger](experiments/HYPOTHESES.md) records subgroup selection, null results and uncertainty.
 
 ## Verify from a public clone

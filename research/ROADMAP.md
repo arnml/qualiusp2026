@@ -14,6 +14,8 @@
 
 [Exp27](../experiments/exp27_null_residual/README.md) rejected the null-on-wrong-evidence correction. Under greedy selection a wrong earlier pick already loses the exact set, so a method aimed at robustness to wrong evidence needs a metric or a search where that robustness can count.
 
+[Exp31](../experiments/exp31_retained_gain/README.md) showed that on exact sets the rank-16 graft keeps the gain over one-shot selection in five models (mostly two-hop). Recall@5 had hidden that gain. Open: whether training a rank-16 change directly reaches it (core item 4), and longer chains.
+
 ## Extensions
 
 Cross-checkpoint transfer, a stronger benefit router and another reader depend on data and compute. Activation mediation remains a separate research direction. A negative sensitivity result narrows the interpretation to adaptation to conditioned inputs.
