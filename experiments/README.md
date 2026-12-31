@@ -16,7 +16,7 @@
 
 [Exp27](exp27_null_residual/README.md) is done (2026-12-30): a residual trained to be zero under wrong evidence is rejected in screening. The penalty removes most of its gain.
 
-[Exp31](exp31_retained_gain/README.md) is done (2026-12-31): a rank-16 graft keeps the exact-set gain over one-shot selection in five models. [Exp30](exp30_beam_rejection/README.md) was dropped before registration.
+[Exp31](exp31_retained_gain/README.md) is done (2026-12-31): a rank-16 graft keeps the exact-set gain over one-shot selection in five models. [Exp30](exp30_beam_rejection/README.md) was dropped before registration. [Exp34](exp34_repair_check/README.md) found that dropping a wrong later pick and picking again, without training, does not pass its marks.
 
 Measured run times and pass counts are in [COMPUTE_TIMES.md](COMPUTE_TIMES.md).
 

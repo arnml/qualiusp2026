@@ -1,0 +1,107 @@
+{
+ "check_same_pick": 1.0,
+ "all": {
+  "n": 1273,
+  "cases": 215,
+  "case_share": 0.16889238020424194,
+  "recovered_of_all": 0.041633935585231735,
+  "recovered_ci": [
+   0.030636292223095052,
+   0.05263157894736842
+  ],
+  "recovered_of_all_score_names_the_drop": 0.025923016496465043,
+  "first_new_ok_of_cases": 0.34418604651162793,
+  "spot_questions": 380,
+  "auc": 0.6171052631578947,
+  "auc_ci": [
+   0.5710526315789474,
+   0.6618421052631579
+  ],
+  "auc_pooled": 0.5959280575539568,
+  "auc_position_only": 0.8276315789473684
+ },
+ "2hop": {
+  "n": 935,
+  "cases": 106,
+  "case_share": 0.11336898395721925,
+  "recovered_of_all": 0.033155080213903745,
+  "recovered_ci": [
+   0.022459893048128343,
+   0.044919786096256686
+  ],
+  "recovered_of_all_score_names_the_drop": 0.022459893048128343,
+  "first_new_ok_of_cases": 0.29245283018867924,
+  "spot_questions": 223,
+  "auc": 0.6412556053811659,
+  "auc_ci": [
+   0.57847533632287,
+   0.7040358744394619
+  ],
+  "auc_pooled": 0.6234792575760622,
+  "auc_position_only": 0.7802690582959642
+ },
+ "3hop": {
+  "n": 338,
+  "cases": 109,
+  "case_share": 0.3224852071005917,
+  "recovered_of_all": 0.0650887573964497,
+  "recovered_ci": [
+   0.04142011834319527,
+   0.09467455621301775
+  ],
+  "recovered_of_all_score_names_the_drop": 0.03550295857988166,
+  "first_new_ok_of_cases": 0.3944954128440367,
+  "spot_questions": 157,
+  "auc": 0.5828025477707006,
+  "auc_ci": [
+   0.5191082802547771,
+   0.6464968152866242
+  ],
+  "auc_pooled": 0.594067512747032,
+  "auc_position_only": 0.8949044585987261
+ },
+ "holdout": {
+  "n": 937,
+  "cases": 133,
+  "case_share": 0.14194236926360726,
+  "recovered_of_all": 0.03415154749199573,
+  "recovered_ci": [
+   0.022411953041622197,
+   0.04589114194236926
+  ],
+  "recovered_of_all_score_names_the_drop": 0.020277481323372464,
+  "first_new_ok_of_cases": 0.3533834586466165,
+  "spot_questions": 249,
+  "auc": 0.6124497991967871,
+  "auc_ci": [
+   0.5562248995983936,
+   0.6686746987951807
+  ],
+  "auc_pooled": 0.5866925124947452,
+  "auc_position_only": 0.7951807228915663
+ },
+ "test": {
+  "n": 336,
+  "cases": 82,
+  "case_share": 0.24404761904761904,
+  "recovered_of_all": 0.0625,
+  "recovered_ci": [
+   0.03869047619047619,
+   0.08928571428571429
+  ],
+  "recovered_of_all_score_names_the_drop": 0.041666666666666664,
+  "first_new_ok_of_cases": 0.32926829268292684,
+  "spot_questions": 131,
+  "auc": 0.6259541984732825,
+  "auc_ci": [
+   0.549618320610687,
+   0.6984732824427481
+  ],
+  "auc_pooled": 0.6163639070875521,
+  "auc_position_only": 0.8893129770992366
+ },
+ "decision": {
+  "repair": false,
+  "spotting": false
+ }
+}

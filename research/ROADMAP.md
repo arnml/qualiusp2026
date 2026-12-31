@@ -16,6 +16,8 @@
 
 [Exp31](../experiments/exp31_retained_gain/README.md) showed that on exact sets the rank-16 graft keeps the gain over one-shot selection in five models (mostly two-hop). Recall@5 had hidden that gain. Open: whether training a rank-16 change directly reaches it (core item 4), and longer chains.
 
+[Exp34](../experiments/exp34_repair_check/README.md) tried a repair without training, dropping a wrong later pick and picking again. It failed both marks, so it is not pursued for this selector.
+
 ## Extensions
 
 Cross-checkpoint transfer, a stronger benefit router and another reader depend on data and compute. Activation mediation remains a separate research direction. A negative sensitivity result narrows the interpretation to adaptation to conditioned inputs.
