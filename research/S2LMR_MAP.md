@@ -78,7 +78,8 @@ No paper citing S2LMR was found on Scholar.
 4. **Stopping and unordered gold sets.** S2LMR already proposes both, so less room.
 
 **Screen for direction 1 ([exp33](../experiments/exp33_recovery_room/README.md)):** room to recover from a wrong first pick is 4.6
-points, under the mark of 5 set before counting. Mistakes at later steps were not counted.
+points, under the mark of 5 set before counting. A second, non-blind look finds 14.9 points of room after wrong later
+picks, which does not show that recovery training would help.
 
 ## Where this leaves low rank
 

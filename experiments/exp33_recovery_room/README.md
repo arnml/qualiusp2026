@@ -21,3 +21,21 @@ Values in percent or points of all questions in the set.
   erred later. Recovery training also acts on those later states, so this result does not show that there is nothing to
   gain there. Testing it needs a new mark, set knowing these numbers.
 - One small selector, one seed, 20 candidates: nothing about large pools or long contexts.
+
+## Second look: wrong later picks (not blind)
+
+Registered at 1689013, after the table above had been seen. The result follows from that table by subtraction, so it
+describes and confirms nothing. `python count_later.py`, output in [results_later.json](results_later.json).
+
+| b_eval | Questions | Wrong later | Already rescued | **Room** |
+|---|---|---|---|---|
+| All (2 and 3 supports) | 1,946 | 24.5 | 9.7 | **14.9** |
+| 2 supports | 1,505 | 18.4 | 8.3 | **10.1** |
+| 3 supports | 441 | 45.4 | 14.3 | **31.1** |
+
+The other sets are similar (15.4, 16.5 and, for the harder dev questions, 22.1 points overall).
+
+**Room is above the 5-point mark, so the screen does not close recovery at later picks.** It does not show that recovery
+training would help: these counts cannot separate a pick lost because a wrong passage is in the query from a passage the
+selector would miss anyway. That needs the selector run again with the wrong passage removed. For a correct first pick
+followed by a wrong second one, recovery training also acts only from the third pick on.
