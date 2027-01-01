@@ -24,6 +24,8 @@
 
 [Exp38](../experiments/exp38_decoy_names/README.md) swapped names between supporting passages and decoys. Sharing the chain's name is part of why decoys win once earlier picks are in the query (7.8 points). It does not say what a fix should be: the next step is a training experiment with the negative sampling controlled, against which any new method must be measured.
 
+[Exp39](../experiments/exp39_decoy_negatives/PROTOCOL.md) is that training experiment, registered and not run. Registering it retired 98 questions that exp37 had scored from the [exp21](../experiments/exp21_benefit_by_rank/allocation.json) reserve: 431 remain ([list](../experiments/exp39_decoy_negatives/retired.json)).
+
 ## Extensions
 
 Cross-checkpoint transfer, a stronger benefit router and another reader depend on data and compute. Activation mediation remains a separate research direction. A negative sensitivity result narrows the interpretation to adaptation to conditioned inputs.
