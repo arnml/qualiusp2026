@@ -156,6 +156,13 @@ def long_words(text):
     return set(re.findall(r"\w{4,}", text.lower()))
 
 
+def part_left(passage, name):
+    """Whether a word of name is still in passage once the whole name is taken out (articles and the like do not count)."""
+    words = lambda t: set(re.findall(r"\w+", t.lower()))
+    own = words(name) - {"a", "an", "and", "de", "in", "la", "of", "on", "the"} or words(name)
+    return bool(own & words(swap(passage, name, " ")))
+
+
 def links(r):
     """(earlier step, later step) for every #n of the decomposition, last first."""
     d = r["question_decomposition"]
@@ -212,11 +219,10 @@ def design(r, pool):
     control = find_control(r, "\n".join([r["question"], *ps]), name, relation(d[j]["question"]), pool)
     if control is None:
         return dict(dropped="no_control_name")
-    later = swap(ps[ch[t]], name, control["control"])
     return dict(bridge=name, **control, step_from=j, step_to=t, later=ch[t], decoys=decoys,
                 host=min(hosts, key=lambda i: order("host", r["id"], i)), bridge_in_earlier_passage=has(ps[ch[j]], name),
                 bridge_in_question=has(r["question"], name), passages_with_bridge=sum(has(p, name) for p in ps),
-                part_of_bridge_left=bool(long_words(name) & long_words(later) - long_words(control["control"])))
+                part_of_bridge_left=part_left(ps[ch[t]], name))
 
 
 def edit(question, ps, e, condition):
@@ -279,6 +285,10 @@ def analyze(raw, record, parity, smoke=False):
     missing = [(m, s) for m in MODELS for s in seeds or SEEDS if (m, s) not in got]
     dropped = Counter(r["dropped"] for r in record if "dropped" in r)
     out = dict(smoke=smoke, questions=len(record), dropped=dict(dropped), parity=parity)
+    # a void run reports no contrast and no mark: a model that fails parity, or a complete run that is not valid
+    failed = any(v is not None and v > TOLERANCE for v in parity.get("share_with_another_set", {}).values())
+    if not smoke and (failed or not missing and not parity["valid"]):
+        return dict(out, decision="void: the original condition does not reproduce exp26")
     if missing:
         return dict(out, decision="incomplete", missing=missing)
     at = [i for i, r in enumerate(record) if "dropped" not in r]
@@ -307,6 +317,7 @@ def analyze(raw, record, parity, smoke=False):
         z["injection_iterative_minus_oneshot"] = cell(exact["iterative", "inject_control"] - exact["iterative", "inject_bridge"]
                                                       - exact["oneshot", "inject_control"] + exact["oneshot", "inject_bridge"])
         z["gain"] = {c: cell(exact["iterative", c] - exact["oneshot", c]) for c in CONDITIONS}
+        z["gain_same_model"] = {c: cell(exact["iterative", c] - exact["first_step", c]) for c in CONDITIONS}
         return z
 
     everyone = np.ones(len(used), bool)
@@ -322,13 +333,34 @@ def analyze(raw, record, parity, smoke=False):
     out["per_seed"] = dict(injection_iterative=[float(v) for v in primary])
 
     gain = {c: (exact["iterative", c] - exact["oneshot", c]).mean(0) for c in CONDITIONS}
+    same = {c: (exact["iterative", c] - exact["first_step", c]).mean(0) for c in CONDITIONS}  # one checkpoint, with and without its picks
     noise = {m: everything[f"drop_{m}"]["rename_all"]["mean"] for m in MODELS}
-    valid = all(v <= RENAME_LIMIT for v in noise.values())
-    has_gain = everything["gain"]["original"]["ci"][0] > 0
-    kept = lambda base: dict(share=float(gain["break_chain"].sum() / gain[base].sum()) if gain[base].sum() > 0 else None,
-                             ci=boot([gain["break_chain"], gain[base]], group, lambda a, b: a / b))
+    valid = all(abs(v) <= RENAME_LIMIT for v in noise.values())
+    contrast = (exact["iterative", "inject_control"] - exact["iterative", "inject_bridge"]).mean(0)
+    harm = (exact["iterative", "original"] - exact["iterative", "inject_bridge"]).mean(0)
+    above_half = same["break_chain"] - RETAINED * same["original"]
+
+    def marks(g):
+        """The two marks under one grouping of the questions."""
+        c, h = interval(contrast, g), interval(harm, g)
+        first = "supported" if c["mean"] >= MARGIN and c["ci"][0] > 0 and h["ci"][0] > 0 else \
+            "rejected" if c["ci"][1] < MARGIN else "inconclusive"
+        if not valid or interval(same["original"], g)["ci"][0] <= 0:
+            return dict(primary=first, break_chain="undefined")
+        low, high = interval(above_half, g)["ci"]
+        return dict(primary=first, break_chain="less_than_half" if high < 0 else "half_or_more" if low > 0 else "inconclusive")
+
+    has_gain = interval(same["original"], group)["ci"][0] > 0
+    kept = lambda after, base: dict(share=float(after.sum() / base.sum()), ci=boot([after, base], group, lambda a, b: a / b)) \
+        if base.sum() > 0 else None
     out["break_chain"] = dict(rename_all_drop=noise, valid=valid, original_gain_above_zero=has_gain,
-                              retained=kept("original"), retained_against_rename_all=kept("rename_all"))
+                              minus_half_of_original=interval(above_half, group),
+                              retained=kept(same["break_chain"], same["original"]) if has_gain else None,
+                              retained_against_rename_all=kept(same["break_chain"], same["rename_all"]) if has_gain else None,
+                              retained_over_oneshot=kept(gain["break_chain"], gain["original"]))
+    # how often the bridge survives truncation in the query of the step after the earlier support was picked
+    shown = {c: [v for z in raw if "seen" in z for i in at if (v := z["seen"][c][i]) is not None] for c in CONDITIONS}
+    out["bridge_in_query"] = {c: dict(steps=len(v), share=float(np.mean(v))) for c, v in shown.items() if v}
 
     # decoys: difference between the gains of two sets of questions. apart sums to it, and has mean zero in every group if they are equal
     out["decoy"] = None
@@ -343,21 +375,17 @@ def analyze(raw, record, parity, smoke=False):
     p = dict(injection_oneshot=sign_flip(injected["oneshot"], group),
              injection_iterative_minus_oneshot=sign_flip(injected["iterative"] - injected["oneshot"], group),
              host_picked_iterative=sign_flip(chosen["iterative"], group), host_picked_oneshot=sign_flip(chosen["oneshot"], group),
-             break_chain_keeps_other_than_half=sign_flip(gain["break_chain"] - RETAINED * gain["original"], group),
+             break_chain_keeps_other_than_half=sign_flip(above_half, group),
              decoy_gain_difference=sign_flip(apart, group) if out["decoy"] else 1.0)
     out["tests"] = dict(p=p, holm=holm(p), primary_against_zero=sign_flip(injected["iterative"], group))
 
-    first = everything["injection_iterative"]
-    out["marks"] = dict(
-        primary=bool(first["mean"] >= MARGIN and first["ci"][0] > 0),
-        primary_rejected=bool(first["ci"][1] < MARGIN),
-        break_chain_keeps_half=bool(out["break_chain"]["retained"]["share"] >= RETAINED) if valid and has_gain else None)
     if smoke:
-        out["decision"] = "smoke: no decision"
-    elif not parity["valid"]:
-        out["decision"] = "void: the original condition does not reproduce exp26"
-    else:
-        out["decision"] = "supported" if out["marks"]["primary"] else "rejected" if out["marks"]["primary_rejected"] else "inconclusive"
+        return dict(out, marks=None, decision="smoke: no decision")
+    # a mark holds only if linked groups over the evaluated questions and over the whole file agree on it
+    under = dict(linked_groups=marks(group), whole_file_groups=marks(whole))
+    both = {k: v if v == under["whole_file_groups"][k] else "inconclusive" for k, v in under["linked_groups"].items()}
+    out["marks"] = dict(both, by_grouping=under)
+    out["decision"] = both["primary"]
     return out
 
 
@@ -460,7 +488,40 @@ class Scorer:
         return np.array([self.known[k] for k in keys])
 
 
-def select(name, score, rows, record):
+class NotReproduced(Exception):
+    """The picks of the original condition are not those of exp26: no edit is scored."""
+
+
+def visible(tok, query, passage, name, long):
+    """Whether name is still in the query after exp26's truncation of this pair."""
+    enc = tok(query, passage, truncation="longest_first" if long else "only_first", max_length=MAX_LENGTH, return_offsets_mapping=True)
+    cut = max((b for (_, b), s in zip(enc["offset_mapping"], enc.sequence_ids()) if s == 0), default=0)
+    return has(query[:cut], name)
+
+
+def bridge_seen(scorer, rows, record, picks):
+    """For the iterative selector: at the step after it picked the passage of the earlier step, is the bridge (the control
+    name under rename_all) in the query paired with the host (injections) or with the later passage (the rest)?
+    None: no edit, or that passage was never picked before the last step."""
+    from data import chain, paragraphs_of
+
+    out = {c: [None] * len(rows) for c in CONDITIONS}
+    for c in CONDITIONS:
+        for i, (r, e) in enumerate(zip(rows, record)):
+            if "dropped" in e:
+                continue
+            earlier, p = chain(r)[e["step_from"]], picks[c][i]
+            if earlier not in p[:-1]:
+                continue
+            q, ps = edit(r["question"], paragraphs_of(r)[1], e, c)
+            query = " [SEP] ".join([q, *(ps[j] for j in reversed(p[: p.index(earlier) + 1]))])
+            target = ps[e["host" if c.startswith("inject") else "later"]]
+            name = e["control" if c == "rename_all" else "bridge"]
+            out[c][i] = visible(scorer.tok, query, target, name, scorer.length(target) > LONG)
+    return out
+
+
+def select(name, score, rows, record, gate=None):
     """Picks, in order, of one selector under every condition; None for a question without edits.
 
     For the iterative selector, also the top k of its first step: the same weights without any pick in the query. It is free,
@@ -480,6 +541,8 @@ def select(name, score, rows, record):
         for k, context in procedures.items():
             for i, v in zip(at, x.greedy(score, data, context) if context else x.one_pass(score, data), strict=True):
                 out[k][c][i] = [int(j) for j in v]
+        if c == "original" and gate and not gate(out["picks"][c]):
+            raise NotReproduced(out["picks"][c])
     return out
 
 
@@ -526,9 +589,9 @@ def main(argv=None):
     script = Path(__file__) if "__file__" in globals() else None
     raw, failures = [], {}
 
-    def save():
+    def save(extra=()):
         """After every model, so that a crash leaves a folder that --analyze can read."""
-        parity = check_parity(raw, record, exp)
+        parity = check_parity([*raw, *extra], record, exp)
         (out / "parity.json").write_text(json.dumps(parity, indent=1) + "\n")
         meta = dict(pin=PIN, smoke=a.smoke, seeds=list(seeds), start=started, end=time.time(), passes=dict(scorer.passes), failures=failures,
                     versions=[sys.version.split()[0], torch.__version__, transformers.__version__, np.__version__],
@@ -543,13 +606,25 @@ def main(argv=None):
 
     hosts = [edit(r["question"], paragraphs_of(r)[1], e, c)[1][e["host"]] for r, e in zip(rows, record) if "dropped" not in e
              for c in ("inject_bridge", "inject_control")]
+    stopped = []  # the model that failed parity, if one did
     with (out / "raw.jsonl").open("w") as fh:
         for s in seeds:
             for name, tag in MODELS.items():
+                if stopped:
+                    break
                 t0, before = time.time(), Counter(scorer.passes)
                 try:
                     scorer.load(f"{tag}_s{s}")
-                    z = dict(model=name, seed=s, **select(name, scorer, rows, record))
+                    def gate(picks, name=name, s=s):
+                        return check_parity([dict(model=name, seed=s, picks=dict(original=picks))], record, exp)["valid"]
+
+                    z = dict(model=name, seed=s, **select(name, scorer, rows, record, None if a.smoke else gate))
+                    if name == "iterative":
+                        z["seen"] = bridge_seen(scorer, rows, record, z["picks"])
+                except NotReproduced as stop:
+                    stopped.append(dict(model=name, seed=s, picks=dict(original=stop.args[0])))
+                    failures[f"{name}_s{s}"] = "parity: the original picks are not those of exp26"
+                    print("STOPPED", name, "seed", s, failures[f"{name}_s{s}"], flush=True)
                 except Exception:  # noqa: BLE001 - keep the other models; a missing one makes the analysis "incomplete"
                     failures[f"{name}_s{s}"] = traceback.format_exc()
                     print("FAILED", name, "seed", s, failures[f"{name}_s{s}"], flush=True)
@@ -558,7 +633,7 @@ def main(argv=None):
                     raw.append(z)
                     fh.write(json.dumps(z) + "\n")
                     fh.flush()
-                parity = save()
+                parity = save(stopped)
                 print(name, "seed", s, round(time.time() - started), "s", dict(scorer.passes), "parity", parity["valid"], flush=True)
     results = analyze_folder(out)
     print(json.dumps(results, indent=1))

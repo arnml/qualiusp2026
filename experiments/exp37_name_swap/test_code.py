@@ -91,7 +91,8 @@ def test_design():
     assert m.design(r2, m.name_pool([r2])) == dict(dropped="no_control_name")
     assert m.design(question(["Ann Lee", "Oslo"], ["who", "#1 x"], ["a", "Ann Lee", "Ann Lee"], [0, 1]), pool) == dict(dropped="no_host_passage")
     part = question(["Ann Lee", "Oslo"], ["who", "#1 x"], ["a", "Ann Leeward met Ann Lee; then Lee left.", "b"], [0, 1])
-    assert m.design(part, pool)["part_of_bridge_left"] is False  # "Lee" is short: the flag reads words of four letters or more
+    assert m.design(part, pool)["part_of_bridge_left"] is True  # "Lee" counts, however short
+    assert not m.part_left("Leeward met Ann Lee.", "Ann Lee") and not m.part_left("the end", "the Who")
     part = question(["Anna Leeds", "Oslo"], ["who", "#1 x"], ["a", "Anna Leeds ran. Leeds left.", "b"], [0, 1])
     assert m.design(part, pool)["part_of_bridge_left"] is True
     print("design: link, host, control, drops, and the five conditions")
@@ -111,12 +112,17 @@ def fake(n_groups, rates, seed=0, per=4, seeds=(0, 1, 2)):
                 "same_relation", "control_word_seen", "bridge_in_earlier_passage", "part_of_bridge_left")})
         record.append(r)
     common = rng.random((n_groups, 2)).repeat(per, 0)
+    rates = dict(rates, first_step=rates.get("first_step", rates["oneshot"]))
     for s in seeds:
-        for name, rate in rates.items():
+        first = None
+        for name, rate in sorted(rates.items(), key=lambda z: z[0] != "first_step"):
             own = np.where(rng.random(len(record)) < 0.7, common[:, 0], rng.random(len(record)))
             picks = {c: [None if "dropped" in r and c != "original" else r["chain"] if u < rate[c] else [10 if v < 0.5 else 11, *r["chain"][1:]]
                          for r, u, v in zip(record, own, common[:, 1])] for c in m.CONDITIONS}
-            raw.append(dict(model=name, seed=s, picks=picks) | (dict(first_step=picks) if name == "iterative" else {}))
+            if name == "first_step":
+                first = picks
+                continue
+            raw.append(dict(model=name, seed=s, picks=picks) | (dict(first_step=first) if name == "iterative" else {}))
     return raw, record
 
 
@@ -135,25 +141,33 @@ def test_analysis():
     drop = r["all"]["drop_iterative"]
     assert abs(first["mean"] - (drop["inject_bridge"]["mean"] - drop["inject_control"]["mean"])) < 1e-12  # as the protocol words it
     b = r["break_chain"]
-    assert b["valid"] and abs(b["retained"]["share"] - 0.2) < 0.12 and r["marks"]["break_chain_keeps_half"] is False
+    assert b["valid"] and abs(b["retained"]["share"] - 0.2) < 0.12 and r["marks"]["break_chain"] == "less_than_half"
     assert b["retained"]["ci"][0] < b["retained"]["share"] < b["retained"]["ci"][1]
     assert r["tests"]["holm"]["break_chain_keeps_other_than_half"] < 0.05 and r["tests"]["holm"]["injection_iterative_minus_oneshot"] < 0.05
     assert r["tests"]["holm"]["host_picked_iterative"] < 0.05 and r["used"] == len(used) and sum(r["dropped"].values()) == len(record) - len(used)
     d = r["decoy"]
     assert abs(d["without_minus_with"]["mean"] - (d["gain_without"]["mean"] - d["gain_with"]["mean"])) < 1e-12
     assert m.analyze(raw[::-1], record, ok) == r
-    assert m.analyze(raw, record, dict(valid=False))["decision"].startswith("void")
+    void = m.analyze(raw, record, dict(valid=False))
+    assert void["decision"].startswith("void") and "marks" not in void and "all" not in void
+    one_fails = dict(valid=False, share_with_another_set=dict(iterative_s0=0.02))
+    assert m.analyze(raw[:1], record, one_fails)["decision"].startswith("void")
     assert m.analyze(raw[1:], record, ok) == dict(smoke=False, questions=len(record), dropped=r["dropped"], parity=ok, decision="incomplete", missing=[("iterative", 0)])
     assert m.analyze([], record, ok)["decision"] == m.analyze([], record, ok, smoke=True)["decision"] == "incomplete"
     assert m.analyze(raw[:2], record, ok, smoke=True)["decision"] == "smoke: no decision"
     raw, record = fake(600, dict(iterative=rates(0.55, 0.54, 0.54, 0.50, 0.55), oneshot=one))
     r = m.analyze(raw, record, ok)  # no effect; and renaming alone costs 5 points, which voids break_chain
-    assert r["decision"] == "rejected" and not r["break_chain"]["valid"] and r["marks"]["break_chain_keeps_half"] is None
+    assert r["decision"] == "rejected" and not r["break_chain"]["valid"] and r["marks"]["break_chain"] == "undefined"
+    raw, record = fake(600, dict(iterative=rates(0.55, 0.55, 0.65, 0.55, 0.55), oneshot=one))
+    r = m.analyze(raw, record, ok)  # the control name helps and the bridge does no harm
+    assert r["all"]["injection_iterative"]["mean"] > 0.05 and r["decision"] == "inconclusive"
+    raw, record = fake(600, dict(iterative=rates(0.55, 0.45, 0.55, 0.55, 0.55), oneshot=one))
+    assert m.analyze(raw, record, ok)["marks"]["break_chain"] == "half_or_more"
     raw, record = fake(40, dict(iterative=rates(0.55, 0.49, 0.54, 0.55, 0.55), oneshot=one))
     assert m.analyze(raw, record, ok)["decision"] in ("inconclusive", "supported")
     raw, record = fake(600, dict(iterative=one, oneshot=one))  # no gain to retain
     r = m.analyze(raw, record, ok)
-    assert not r["break_chain"]["original_gain_above_zero"] and r["marks"]["break_chain_keeps_half"] is None
+    assert not r["break_chain"]["original_gain_above_zero"] and r["marks"]["break_chain"] == "undefined"
     # level of the sign flip and of the interval under no effect, for a contrast and for the difference of two slices
     flips, draws, low, outside, slices = m.FLIPS, m.DRAWS, 0, 0, 0
     m.FLIPS, m.DRAWS = 5000, 1000
@@ -290,14 +304,24 @@ def test_end_to_end(rows, folder, a1, hashes, full):
     file.write_text("\n".join(map(json.dumps, rows)) + "\n")
     m.DEV, m.OUT = "cpu", str(folder / "out")
     m.provision = lambda: (EXP, a1, folder / "models", file, hashes)
+    tolerance = m.TOLERANCE
+    if full:
+        r = quiet_main(flags)
+        meta = json.loads((Path(m.OUT) / "run.json").read_bytes())
+        assert r["decision"].startswith("void") and "marks" not in r and list(meta["failures"]) == ["iterative_s0"]
+        assert not (Path(m.OUT) / "raw.jsonl").read_text() and meta["passes"]["asked"] <= 2312 * 20 * 4
+        print("parity gate: stopped before any edit, decision", r["decision"])
+        m.TOLERANCE = 1.0
     r = quiet_main(flags)
     out = Path(m.OUT + ("" if full else "_smoke"))
     load = lambda n: json.loads((out / n).read_bytes())
     assert load("results.json") == json.loads(json.dumps(r)) and json.loads(json.dumps(quiet_main(["--analyze", str(out)]))) == load("results.json")
     meta, record = load("run.json"), load("allocation.json")
     raw = [json.loads(v) for v in (out / "raw.jsonl").read_text().splitlines()]
-    assert len(raw) == 2 * len(meta["seeds"]) and not meta["failures"] and not r["parity"]["valid"]  # random models are not exp19's
-    assert r["decision"].startswith("void" if full else "smoke")
+    assert len(raw) == 2 * len(meta["seeds"]) and not meta["failures"] and r["parity"]["valid"] == full  # random models are not exp19's; full opens the gate
+    assert r["decision"] in (("supported", "rejected", "inconclusive") if full else ("smoke: no decision",))
+    assert all(set(z["seen"]) == set(m.CONDITIONS) for z in raw if z["model"] == "iterative") and r["bridge_in_query"]
+    m.TOLERANCE = tolerance
     want = sum((1 if c == "original" or "dropped" not in q else 0) * (40 + sum(20 - t for t in range(q["hops"]))) for q in record for c in m.CONDITIONS)
     assert meta["passes"]["asked"] == want * len(meta["seeds"]) and meta["passes"]["computed"] < want * len(meta["seeds"])
     # picks against a plain loop: one pair at a time, no cache, no batches
@@ -351,7 +375,7 @@ def test_end_to_end(rows, folder, a1, hashes, full):
             self.passes["asked"] += len(pairs)
             return np.array([len(words(q) & words(p)) + int(m.order("tie", p)[:6], 16) / 16**6 for q, p in pairs])
 
-    keep, m.Scorer = m.Scorer, Lexical
+    keep, m.Scorer, m.TOLERANCE = m.Scorer, Lexical, 1.0
     m.OUT = str(folder / "lexical")
     for q in rows:  # the question names the first passage; later ones are reached by the bridge only
         q["question"] = f"start{q['id']}x"
@@ -359,10 +383,11 @@ def test_end_to_end(rows, folder, a1, hashes, full):
         first["paragraph_text"] += " " + q["question"]
     file.write_text("\n".join(map(json.dumps, rows)) + "\n")
     r = quiet_main([])
-    m.Scorer = keep
+    m.Scorer, m.TOLERANCE = keep, tolerance
     z = r["all"]
-    assert z["gain"]["original"]["mean"] > 0.1 and z["injection_iterative"]["mean"] > 0.05 and r["marks"]["primary"]
-    assert abs(z["injection_oneshot"]["mean"]) < 0.02 and abs(z["injection_first_step"]["mean"]) < 0.02 and r["break_chain"]["valid"] and r["break_chain"]["retained"]["share"] < 0.5
+    assert z["gain"]["original"]["mean"] > 0.1 and z["injection_iterative"]["mean"] > 0.05 and r["decision"] == "supported"
+    assert abs(z["injection_oneshot"]["mean"]) < 0.02 and abs(z["injection_first_step"]["mean"]) < 0.02 and r["break_chain"]["minus_half_of_original"]["ci"][1] < 0
+    assert r["marks"]["break_chain"] == ("less_than_half" if r["break_chain"]["valid"] else "undefined")  # a rename effect over 2 points voids it
     print("planted name follower:", json.dumps({k: round(z[k]["mean"], 3) for k in ("injection_iterative", "injection_oneshot")}),
           "gain", {k: round(v["mean"], 3) for k, v in z["gain"].items()}, "retained", round(r["break_chain"]["retained"]["share"], 3))
 
