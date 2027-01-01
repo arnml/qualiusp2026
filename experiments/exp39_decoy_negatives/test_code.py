@@ -62,6 +62,7 @@ def check_plan(rows, plan):
         assert changed == [k for k in range(6) if hard[k] != drawn[k]] == sorted(z["places"]) and len(changed) == z["m"]
         for neg in (drawn, dec, hard):
             assert len(set(neg)) == 6 and not set(neg) & set(ch)
+        assert z["negatives"]["all"] == [i for i in range(len(ps)) if i not in ch]
         assert set(drawn) & set(z["decoys"]) <= set(dec) & set(hard)  # drawn decoys stay
         assert all(dec[k] in z["decoys"] and hard[k] not in z["decoys"] and hard[k] not in drawn for k in changed)
         if not z["short"]:
@@ -112,10 +113,10 @@ def fake(gain, over_random, guard, n=744, seeds=m.SEEDS):
     design = dict(decoy=[q(i, dict(decoys=[2], linked_to_training=i % 2 == 0, support_in_training=i % 5 == 0,
                                    decoy_added_in_training=i % 7 == 0)) for i in range(n)], guard=[q(i, {}) for i in range(n, n + 1300)])
     raw = []
-    base = dict(decoy=0.4 + over_random, hard=0.4 + over_random - gain, random=0.4)
+    base = dict(decoy=0.4 + over_random, hard=0.4 + over_random - gain, random=0.4, all=0.4 + over_random)
     for s in seeds:
         u, v = rng.random(n), rng.random(1300)
-        for arm in m.ARMS:
+        for arm in (*m.ARMS, m.EXTRA):
             for sel in m.SELECTORS:
                 sets = lambda w, rate: [[0, 1, 3, 4, 5] if z < rate else [0, 2, 1, 4, 5] for z in w]
                 part = dict(picks={c: sets(u, base[arm]) for c in m.CONDITIONS}, gold=[dict(support=1.0, decoys=[0.0, 2.0])] * n)
@@ -136,7 +137,11 @@ def test_analysis():
         assert abs(a["decoy_minus_hard"]["mean"] - gain) < 0.01 and abs(a["guard_decoy_minus_random"]["mean"] - guard) < 0.01
         assert abs(z["secondary"]["decoy_picked"]["mean"] + gain) < 0.01 and "not_linked_to_training" in z["described"]["subsets_of_the_primary"]
         json.dumps(z, allow_nan=False)
-    assert m.analyze(raw[:-1], design)["decision"] == "incomplete"
+    assert z["described"]["all_arm"]["iterative"]["decoy_minus_all"]["n"] == 744
+    less = m.analyze([r for r in raw if r["arm"] != "all"], design)  # the fourth arm has no part in the marks
+    assert less["decision"] == z["decision"] and less["described"]["all_arm"] == "incomplete" and less["primary"] == z["primary"]
+    assert less["secondary"] == z["secondary"]
+    assert m.analyze([r for r in raw if (r["arm"], r["seed"]) != ("hard", 4)], design)["decision"] == "incomplete"
     smoke = m.analyze([r for r in raw if r["seed"] == 0], design, smoke=True)
     assert smoke["decision"] == "smoke: no decision" and "primary" not in smoke
     # seeds that disagree widen the interval
@@ -170,18 +175,18 @@ def test_end_to_end(rows, folder, a1, hashes):
     out = Path(m.OUT)
     load = lambda n: json.loads((out / n).read_bytes())
     meta, raw = load("run.json"), [json.loads(v) for v in (out / "raw.jsonl").read_text().splitlines()]
-    assert not meta["failures"] and len(raw) == 12 and results["replay"]["valid"], meta["failures"]
+    assert not meta["failures"] and len(raw) == 16 and results["replay"]["valid"], meta["failures"]
     assert results["replay"]["share_with_another_set"] == 0.0 and results["decision"] in ("supported", "rejected", "trade", "inconclusive")
-    assert len({z["model_sha256"] for z in raw}) == 12, "two arms gave the same model"
+    assert len({z["model_sha256"] for z in raw}) == 16, "two arms gave the same model"
     assert run(["--analyze", str(out)]) == load("results.json")
-    print("end to end: 12 fits, replay equal, decision", results["decision"])
+    print("end to end: 16 fits, replay equal, decision", results["decision"])
 
     for z in raw[-3:]:
         (out / f"done_{z['arm']}_{z['selector']}_{z['seed']}.json").unlink()
     again = run([])
-    assert len(load("run.json")["reused"]) == 9 and set(load("run.json")["fits"]) and len(load("run.json")["fits"]) == 3
+    assert len(load("run.json")["reused"]) == 13 and set(load("run.json")["fits"]) and len(load("run.json")["fits"]) == 3
     assert again["primary"] == results["primary"]
-    print("resume: nine reused, three fitted again, same primary")
+    print("resume: thirteen reused, three fitted again, same primary")
 
 
 if __name__ == "__main__":

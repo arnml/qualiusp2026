@@ -2,7 +2,8 @@
 
 Three arms differ in which non-supports fill some negative places of exp12's pairs: the random draws ("random"), every decoy
 of the step put in ("decoy"), and as many other passages chosen by words shared with the query ("hard"). Each is fitted as
-Sel-Evidence iterative and as Sel-Question one shot, seeds 0 to 4, and scored on exp37's questions.
+Sel-Evidence iterative and as Sel-Question one shot, seeds 0 to 4, and scored on exp37's questions. Amendment 1 adds a fourth
+arm with every non-support as a negative ("all"): reported, with no part in any mark.
 
 One Kaggle script. It fetches the repository at a pinned commit for the code of exp12, exp25, exp26, exp37 and exp38 and for
 the saved questions and picks. Outputs, in /kaggle/working/exp39: manifest.json (the pairs of every arm, written before any
@@ -32,10 +33,12 @@ FULL_PIN = "43ed99aa86790ea73f334819ea2e7b7d3905c616"  # origin/main with exp38'
 DEV = "cuda"
 OUT = "/kaggle/working/exp39"
 SEEDS = (0, 1, 2, 3, 4)
-ARMS = ("random", "decoy", "hard")
+ARMS = ("random", "decoy", "hard")  # the marked arms
+EXTRA = "all"  # amendment 1: every non-support is a negative; described only
 SELECTORS = {"iterative": ("evidence", "iter"), "oneshot": ("question_only", "ctrl")}  # name -> (exp19's name, exp12's mode)
 CONDITIONS = ("original", "rename_all", "rename_decoys", "rename_supports")
 N_NEG, N_FIT, SMOKE_FIT, TOP = 6, 1000, 40, 5
+NO_NEW_FIT_AFTER = 10.5 * 3600  # seconds: end in time for Kaggle to keep the output; a re-run reuses it
 
 GAIN, GUARD, TOLERANCE = 0.03, -0.02, 0.005
 DRAWS, FLIPS, BOOT_SEED = 10_000, 100_000, 39
@@ -85,7 +88,7 @@ def replacements(y, rows):
             places = [k for k in range(N_NEG - 1, -1, -1) if drawn[k] not in dec]  # drawn non-decoys, last place first
             want = max(0, min(len(further), N_NEG - len(kept)))
             m = min(want, len(hard), len(places))
-            new = {a: list(drawn) for a in ARMS}
+            new = {a: list(drawn) for a in ARMS} | {EXTRA: non}
             for place, a, b in zip(places[:m], further, hard):
                 new["decoy"][place], new["hard"][place] = a, b
             out.append(dict(question=qi, step=t, decoys=dec, drawn_decoys=len(kept), m=m, short=m < want, places=places[:m], negatives=new))
@@ -114,7 +117,7 @@ def manifest(y, original, rows):
     plan = replacements(y, rows)
     lists, hashes = {}, {}
     for mode in ("iter", "ctrl"):
-        for arm in ARMS:
+        for arm in (*ARMS, EXTRA):
             lists[arm, mode] = arm_pairs(rows, mode, arm, plan)
             hashes[f"{arm}_{mode}"] = hashlib.sha256(json.dumps(lists[arm, mode]).encode()).hexdigest()
         base = lists["random", mode]
@@ -123,7 +126,9 @@ def manifest(y, original, rows):
             own = lists[arm, mode]
             assert len(own) == len(base) and all(a[0] == b[0] and a[2] == b[2] for a, b in zip(own, base))
             assert sum(a != b for a, b in zip(own, base)) <= sum(z["m"] for z in plan)
-    totals = dict(questions=len(rows), pairs=len(lists["random", "iter"]), changed=sum(z["m"] for z in plan),
+        gold = lambda z: [v for v in z if v[2]]
+        assert gold(lists[EXTRA, mode]) == gold(base)
+    totals = dict(questions=len(rows), pairs=len(lists["random", "iter"]), pairs_all=len(lists[EXTRA, "iter"]), changed=sum(z["m"] for z in plan),
                   short_steps=sum(z["short"] for z in plan), drawn_decoys=sum(z["drawn_decoys"] for z in plan),
                   steps=len(plan), steps_with_decoy=sum(bool(z["decoys"]) for z in plan))
     return dict(totals=totals, sha256=hashes, steps=plan)
@@ -211,6 +216,8 @@ def analyze(raw, design, smoke=False):
     missing = [f"{a}_{m}_{s}" for a in ARMS for m in SELECTORS for s in seeds or SEEDS if (a, m, s) not in got]
     if missing:
         return dict(smoke=smoke, decision="incomplete", missing=missing)
+    extra = all((EXTRA, m, s) in got for m in SELECTORS for s in seeds)
+    shown = (*ARMS, EXTRA) if extra else ARMS
 
     def table(arm, sel, cohort, cond, value, field="picks"):
         """value(picks, question) for every seed and question."""
@@ -225,10 +232,10 @@ def analyze(raw, design, smoke=False):
     def first_decoy(p, q):
         return next((k + 1 for k, j in enumerate(p[: len(q["chain"])]) if j in q["decoys"]), 0)
 
-    e = {(a, m, c): table(a, m, "decoy", c, exact) for a in ARMS for m in SELECTORS for c in CONDITIONS}
-    g = {(a, m): table(a, m, "guard", "original", exact) for a in ARMS for m in SELECTORS}
-    first = {(a, c): table(a, "iterative", "decoy", c, exact, "first_step") for a in ARMS for c in CONDITIONS}
-    chosen = {(a, m, c): table(a, m, "decoy", c, picked) for a in ARMS for m in SELECTORS for c in CONDITIONS}
+    e = {(a, m, c): table(a, m, "decoy", c, exact) for a in shown for m in SELECTORS for c in CONDITIONS}
+    g = {(a, m): table(a, m, "guard", "original", exact) for a in shown for m in SELECTORS}
+    first = {(a, c): table(a, "iterative", "decoy", c, exact, "first_step") for a in shown for c in CONDITIONS}
+    chosen = {(a, m, c): table(a, m, "decoy", c, picked) for a in shown for m in SELECTORS for c in CONDITIONS}
     group = {k: np.array([q[k] for q in new]) for k in ("group", "whole_file_group")}
     guard_group = {k: np.array([q[k] for q in guard]) for k in ("group", "whole_file_group")}
     pair = lambda m, a, b: e[a, m, "original"] - e[b, m, "original"]
@@ -259,18 +266,18 @@ def analyze(raw, design, smoke=False):
     # described, no mark
     z = out["described"] = {}
     cell = lambda t: {c: float(t[c].mean()) for c in CONDITIONS}
-    z["exact_set"] = {a: {m: cell({c: e[a, m, c] for c in CONDITIONS}) for m in SELECTORS} | dict(first_step=cell({c: first[a, c] for c in CONDITIONS})) for a in ARMS}
-    z["decoy_picked"] = {a: {m: cell({c: chosen[a, m, c] for c in CONDITIONS}) for m in SELECTORS} for a in ARMS}
+    z["exact_set"] = {a: {m: cell({c: e[a, m, c] for c in CONDITIONS}) for m in SELECTORS} | dict(first_step=cell({c: first[a, c] for c in CONDITIONS})) for a in shown}
+    z["decoy_picked"] = {a: {m: cell({c: chosen[a, m, c] for c in CONDITIONS}) for m in SELECTORS} for a in shown}
     z["names_2x2"] = {a: interval((e[a, "iterative", "rename_decoys"] + e[a, "iterative", "rename_supports"]) / 2
-                                  - (e[a, "iterative", "original"] + e[a, "iterative", "rename_all"]) / 2, group["group"]) for a in ARMS}
-    z["guard_exact_set"] = {a: {m: float(g[a, m].mean()) for m in SELECTORS} for a in ARMS}
-    z["errors_without_a_decoy"] = {a: {m: float(table(a, m, "decoy", "original", other_error).mean()) for m in SELECTORS} for a in ARMS}
+                                  - (e[a, "iterative", "original"] + e[a, "iterative", "rename_all"]) / 2, group["group"]) for a in shown}
+    z["guard_exact_set"] = {a: {m: float(g[a, m].mean()) for m in SELECTORS} for a in shown}
+    z["errors_without_a_decoy"] = {a: {m: float(table(a, m, "decoy", "original", other_error).mean()) for m in SELECTORS} for a in shown}
     z["recall_at_5"] = {a: {m: dict(decoy=float(table(a, m, "decoy", "original", top).mean()),
-                                    guard=float(table(a, m, "guard", "original", top).mean())) for m in SELECTORS} for a in ARMS}
-    entry = {a: table(a, "iterative", "decoy", "original", first_decoy) for a in ARMS}
+                                    guard=float(table(a, m, "guard", "original", top).mean())) for m in SELECTORS} for a in shown}
+    entry = {a: table(a, "iterative", "decoy", "original", first_decoy) for a in shown}
     z["pick_at_which_a_decoy_first_enters"] = {a: {str(k): float((v == k).mean()) for k in range(0, 5)} for a, v in entry.items()}
     z["next_support_beats_decoy"] = {}
-    for a in ARMS:
+    for a in shown:
         z["next_support_beats_decoy"][a] = {}
         for m in SELECTORS:
             shares = []
@@ -279,6 +286,11 @@ def analyze(raw, design, smoke=False):
                     z0, rest = v["support"], v["decoys"]
                     shares.append(np.mean([1.0 if z0 > w else 0.5 if z0 == w else 0.0 for w in rest]))
             z["next_support_beats_decoy"][a][m] = float(np.mean(shares))
+    z["all_arm"] = "incomplete"
+    if extra:  # amendment 1: no mark reads these
+        z["all_arm"] = {m: dict(all_minus_random=interval(pair(m, EXTRA, "random"), group["group"]),
+                                decoy_minus_all=interval(pair(m, "decoy", EXTRA), group["group"]),
+                                guard_all_minus_random=interval(g[EXTRA, m] - g["random", m], guard_group["group"])) for m in SELECTORS}
     z["per_seed_decoy_minus_hard"] = [float(v) for v in pair("iterative", "decoy", "hard").mean(1)]
     whole = group["whole_file_group"]
     largest = Counter(whole.tolist()).most_common(1)[0][0]
@@ -519,36 +531,40 @@ def main(argv=None):
             checkpoint(out, z, origin)
         fh.flush()
         save()
-        for s in seeds:
-            for arm in ARMS:
-                for selector, (kind, mode) in SELECTORS.items():
-                    if (arm, selector, s) in done or not (a.smoke or replay["valid"]):
-                        continue
-                    tag = f"{arm}_{kind}_s{s}"
-                    try:
-                        t0 = time.time()
-                        fit(exp12, pool, arm, mode, s, n_fit, plan["steps"], tag)
-                        fits[tag] = dict(seconds=round(time.time() - t0, 1), sha256=sha(exp12.MODELS / tag / "model" / "model.safetensors"))
-                        t0, before = time.time(), Counter(scorer.passes)
-                        scorer.models, scorer.hashes[tag] = exp12.MODELS, fits[tag]["sha256"]
-                        scorer.load(tag)
-                        z = dict(arm=arm, selector=selector, seed=s, model_sha256=fits[tag]["sha256"])
-                        z["decoy"] = score(scorer, y, design["decoy"], by, selector, CONDITIONS)
-                        z["decoy"]["gold"] = gold(scorer, y, design["decoy"], by, selector)
-                        z["guard"] = score(scorer, y, design["guard"], by, selector, ("original",))
-                        z.update(seconds=round(time.time() - t0, 1), passes=dict(scorer.passes - before))
-                    except Exception:  # noqa: BLE001 - keep the other fits; a missing one makes the analysis "incomplete"
-                        failures[tag] = traceback.format_exc()
-                        print("FAILED", tag, failures[tag], flush=True)
-                    else:
-                        raw.append(z)
-                        checkpoint(out, z, origin)
-                        fh.write(json.dumps(z) + "\n")
-                        fh.flush()
-                        if a.smoke:
-                            shutil.rmtree(exp12.MODELS / tag)
-                    save()
-                    print(tag, round(time.time() - started), "s", dict(scorer.passes), flush=True)
+        # the marked arms first, every seed; the all-negatives arm after them
+        jobs = [(s, arm, m) for s in seeds for arm in ARMS for m in SELECTORS] + [(s, EXTRA, m) for s in seeds for m in SELECTORS]
+        for s, arm, selector in jobs:
+            kind, mode = SELECTORS[selector]
+            if (arm, selector, s) in done or not (a.smoke or replay["valid"]):
+                continue
+            if time.time() - started > NO_NEW_FIT_AFTER:
+                failures["out_of_time"] = "some fits were not started; push again with this output attached"
+                break
+            tag = f"{arm}_{kind}_s{s}"
+            try:
+                t0 = time.time()
+                fit(exp12, pool, arm, mode, s, n_fit, plan["steps"], tag)
+                fits[tag] = dict(seconds=round(time.time() - t0, 1), sha256=sha(exp12.MODELS / tag / "model" / "model.safetensors"))
+                t0, before = time.time(), Counter(scorer.passes)
+                scorer.models, scorer.hashes[tag] = exp12.MODELS, fits[tag]["sha256"]
+                scorer.load(tag)
+                z = dict(arm=arm, selector=selector, seed=s, model_sha256=fits[tag]["sha256"])
+                z["decoy"] = score(scorer, y, design["decoy"], by, selector, CONDITIONS)
+                z["decoy"]["gold"] = gold(scorer, y, design["decoy"], by, selector)
+                z["guard"] = score(scorer, y, design["guard"], by, selector, ("original",))
+                z.update(seconds=round(time.time() - t0, 1), passes=dict(scorer.passes - before))
+            except Exception:  # noqa: BLE001 - keep the other fits; a missing one makes the analysis "incomplete"
+                failures[tag] = traceback.format_exc()
+                print("FAILED", tag, failures[tag], flush=True)
+            else:
+                raw.append(z)
+                checkpoint(out, z, origin)
+                fh.write(json.dumps(z) + "\n")
+                fh.flush()
+                if a.smoke:
+                    shutil.rmtree(exp12.MODELS / tag)
+            save()
+            print(tag, round(time.time() - started), "s", dict(scorer.passes), flush=True)
     results = analyze_folder(out)
     print(json.dumps(results, indent=1))
     print("DECISION", results["decision"], "| failed:", list(failures))

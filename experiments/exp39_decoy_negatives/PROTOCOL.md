@@ -152,6 +152,21 @@ Two details of the code: for recall@5 the iterative selector takes five greedy p
 k are the k picks of the exact set; `pairs`, `cohorts` and the retired questions were checked on the real file, on CPU,
 before registration. No fit or score was made.
 
+## Amendment 1 (2027-01-01, after registration, before any fit or score)
+
+A question from the literature review: why not train on every wrong passage? (MECS, CIKM 2026, appears from its appendix to
+do nearly that; this reading is an inference.) Approved by the author. **A fourth arm, "all": at every step every
+non-support is a negative**, with the same positives, queries, recipe, seeds and scoring, in both modes (10 more fits).
+
+**It has no mark and no part in any mark, test or validity check.** Reported: its results beside the other arms, and, per
+selector, [all minus random] and [decoy minus all] on the 744 and [all minus random] on the guard, with intervals. The
+three marked arms are fitted first; if the fourth is incomplete, the marks stand.
+
+Its limit: it has about 2.5 times as many pairs and steps and a lower share of positives, so a difference from the other
+arms cannot be put down to the decoys. Estimated, not measured: 1.5 to 3 more hours of T4.
+
+No new fit starts after 10.5 hours of a session; a second session reuses the finished ones.
+
 ## Decided by the author before registration
 
 The 98 scored questions leave the reserve; 1,000 training questions; margins of 3 and 2 points; the shared-word arm stays.
