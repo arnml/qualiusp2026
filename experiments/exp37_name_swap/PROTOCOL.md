@@ -192,3 +192,23 @@ real names: 950 usable, 49 without an exact match, 1 without a control; 37% with
 part of the bridge left in 35%. No rule depends on any score there. The `clean` and all-capitals rules came from reading them.
 
 **Not tested:** a GPU, Kaggle, the real checkpoints, the real training file (its drop counts are unknown), speed, memory.
+
+## Added analysis: the injection contrast at the first step
+
+Declared after registration and before any score of the full run was read. (If any full-run score was read first, label it
+"post hoc" instead.) It is not part of any registered mark, is not in the Holm family and changes no decision.
+
+The registered primary is, for the iterative selector, exact set under inject_control minus exact set under inject_bridge.
+Sel-Evidence's first step (top k, saved as `first_step`) uses the same weights with no earlier pick in the query. We also report
+the primary minus the same contrast at that first step: mean of three seeds, 95% bootstrap interval over linked groups
+(10,000 draws, seed 37) and two-sided group sign-flip p value (100,000), grouping among eligible questions and over the whole
+file.
+
+Reading: an interval above zero under both groupings says the bridge name misleads more once the earlier picks are in the
+query, as name following predicts. Otherwise a supported primary may be the name attracting the selector whatever was picked,
+and it is not written up as "the selector follows the name from the picked passage".
+
+Also reported, per seed: the share of the exp25 questions whose first-step top-k set differs from exp26's `e_only_1pass`,
+because the first step serves as a baseline and no registered check covers it.
+
+Run, after downloading the results: `python exp37_extra_first_step.py RUN_FOLDER REPO/experiments` (numpy only).
