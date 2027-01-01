@@ -1,0 +1,1252 @@
+[
+ {
+  "n": 1,
+  "id": "3hop2__66748_77886_69951",
+  "question": "Which house must revenue bills originate in the governing body that presides over impeachment trials of the institution that approves the US budget?",
+  "steps": [
+   [
+    "who has to approve the budget of the u.s. government",
+    "Congress"
+   ],
+   [
+    "who presides over any impeachment trial of the president of the united states",
+    "The House"
+   ],
+   [
+    "in which [The House] of [Congress] must revenue bills originate and why",
+    "House of Representatives"
+   ]
+  ],
+  "bridge": "The House",
+  "step": 2,
+  "gold": [
+   "United States budget process. The United States budget process begins when the President of the United States submits a budget request to Congress. The President's budget is formulated over a period of months with the assistance of the Office of Management and Budget (OMB), the largest office within the Executive Office of the President. The budget request includes funding requests for all federal executive departments and independent agencies. Budget documents include supporting documents and historical budget data and contains detailed information on spending and revenue proposals, along with policy proposals and initiatives with significant budgetary implications. The President's budget request constitutes an extensive proposal of the administration's intended revenue and spending plans for the following fiscal year. The budget proposal includes volumes of supporting information intended to persuade Congress of the necessity and value of the budget provisions. In addition, each federal executive department and independent agency provides additional detail and supporting documentation on its own funding requests. The documents are also posted on the OMB website.",
+   "Impeachment in the United States. The proceedings unfold in the form of a trial, with each side having the right to call witnesses and perform cross-examinations. The House members, who are given the collective title of managers during the course of the trial, present the prosecution case, and the impeached official has the right to mount a defense with his own attorneys as well. Senators must also take an oath or affirmation that they will perform their duties honestly and with due diligence. After hearing the charges, the Senate usually deliberates in private. The Constitution requires a two thirds super majority to convict a person being impeached.",
+   "Origination Clause. The Origination Clause, sometimes called the Revenue Clause, is part of Article I of the United States Constitution. This clause says that all bills for raising revenue must start in the House of Representatives, but the Senate may propose or concur with amendments as in the case of other bills."
+  ],
+  "decoy": "Money bill. While the United States of America is not a parliamentary democracy, the Origination Clause of the U.S. Constitution requires that all bills raising revenue originate in the House of Representatives, consistent with British constitutional practice; by convention, appropriation bills (bills that spend money) also originate in the House. Unlike in most Westminster systems, there are no limits on the Senate's ability to amend revenue bills or any requirement for the Senate to approve such bills within a certain timeframe. Both appropriations and revenue bills are often referred to as money bills to contrast them with authorization bills. The U.S. Supreme Court in United States v. Munoz - Flores (1990) held that: ``A law passed in violation of the Origination Clause would thus be no more immune from judicial scrutiny because it was passed by both Houses and signed by the President than would be a law passed in violation of the First Amendment ''."
+ },
+ {
+  "n": 2,
+  "id": "2hop__57261_34563",
+  "question": "Who paid £15 million to transfer the player who scored the most hat tricks in the Premier League to their club?",
+  "steps": [
+   [
+    "who scored most hat tricks in premier league",
+    "Alan Shearer"
+   ],
+   [
+    "Who paid £15 million to transfer [Alan Shearer] to their club?",
+    "Newcastle United"
+   ]
+  ],
+  "bridge": "Alan Shearer",
+  "step": 1,
+  "gold": [
+   "List of Premier League hat-tricks. Rank Player Hat - tricks Last hat - trick Alan Shearer 11 19 September 1999 Robbie Fowler 9 26 December 2001 Sergio Agüero 8 10 February 2018 Thierry Henry 7 May 2006 Harry Kane 26 December 2017 Michael Owen 17 December 2005 7 Wayne Rooney 7 29 November 2017 8 Luis Suárez 6 22 March 2014 9 Dimitar Berbatov 5 26 December 2011 Andy Cole 30 August 1999 Ruud van Nistelrooy 27 September 2003 Robin van Persie 22 April 2013 Ian Wright 13 September 1997 14 Yakubu Aiyegbeni 3 December 2011 Kevin Campbell 8 May 1999 Jermain Defoe 13 January 2016 Les Ferdinand 25 November 2000 Jimmy Floyd Hasselbaink 16 October 2004 Matthew Le Tissier 19 August 1995 Teddy Sheringham 26 August 2003 Chris Sutton 28 February 1998 Carlos Tevez 14 April 2012 Fernando Torres 29 April 2012 Dwight Yorke 25 February 2001 25 Emmanuel Adebayor 13 September 2008 Nicolas Anelka 1 November 2008 Tony Cottee 17 December 1994 Didier Drogba 14 August 2010 Dion Dublin 14 November 1998 Robbie Keane 26 September 2009 Frank Lampard 2 October 2011 Romelu Lukaku 4 February 2017 Ole Gunnar Solskjær 29 January 2002 Theo Walcott 24 May 2015 35 Demba Ba 31 October 2011 Christian Benteke 7 April 2015 Andy Carroll 9 April 2016 Kevin Gallacher 17 January 1998 Steven Gerrard 13 March 2012 Darren Huckerby 9 January 1999 Steffen Iversen 11 March 2000 Andrei Kanchelskis 27 April 1996 Paul Kitson 19 November 2001 Sadio Mané 1 May 2016 Benjani Mwaruwari 19 January 2008 Kevin Nolan 19 May 2013 Kevin Phillips 26 December 2000 Fabrizio Ravanelli 5 March 1997 Maxi Rodríguez 9 May 2011 Alexis Sánchez 3 December 2016 Paul Scholes 12 April 2003 Mark Viduka 5 April 2003 Callum Wilson 18 November 2017 Tony Yeboah 23 September 1995",
+   "Premier League. The record transfer fee for a Premier League player has risen steadily over the lifetime of the competition. Prior to the start of the first Premier League season Alan Shearer became the first British player to command a transfer fee of more than £3 million. The record rose steadily in the Premier League's first few seasons, until Alan Shearer made a record breaking £15 million move to Newcastle United in 1996. The three highest transfer in the sport's history had a Premier League club on the selling end, with Tottenham Hotspur selling Gareth Bale to Real Madrid for £85 million in 2013, Manchester United's sale of Cristiano Ronaldo to Real Madrid for £80 million in 2009, and Liverpool selling Luis Suárez to Barcelona for £75 million in 2014."
+  ],
+  "decoy": "Premier League records and statistics. Most goals in one half: 5, Jermain Defoe (for Tottenham Hotspur v. Wigan Athletic, 22 November 2009) W 9 -- 1 Fastest goal: 10 seconds, Ledley King (for Tottenham Hotspur v. Bradford City, 9 December 2000) Most goals scored by a substitute in a game: 4, Ole Gunnar Solskjær (for Manchester United v. Nottingham Forest, 6 February 1999) Most consecutive away league matches scored in: 9, Robin van Persie (for Arsenal, 1 January 2011 to 22 May 2011) Most consecutive seasons to score at least 30 Goals: 3 (1993 -- 1996), Alan Shearer (all for Blackburn Rovers) Most consecutive seasons to score at least 25 Goals: 4 (1993 -- 1997), Alan Shearer (1993 -- 1996 for Blackburn Rovers, 1996 -- 1997 for Newcastle United) Most consecutive seasons to score at least 20 Goals: 5 (2001 -- 2006), Thierry Henry (all for Arsenal) Most consecutive seasons to score at least 10 Goals: 11 (2004 -- 2015), Wayne Rooney (all for Manchester United) Most consecutive seasons to score at least 1 Goal: 21 (1992 -- 2013), Ryan Giggs (all for Manchester United) Fastest Premier League hat - trick: Sadio Mané, 2 minutes 56 seconds (for Southampton v. Aston Villa, 16 May 2015) Highest number of different clubs to score for: 7: Craig Bellamy (for Coventry City, Newcastle United, Blackburn Rovers, Liverpool, West Ham United, Manchester City, Cardiff City) Most own goals: 10, Richard Dunne Most own goals in a season: 4, Martin Škrtel (2013 -- 14) Most Hat - tricks against a single club: 3, Luis Suárez (for Liverpool v. Norwich City) Most Goals in a calendar month: 10 (December 2013), Luis Suárez (for Liverpool)"
+ },
+ {
+  "n": 3,
+  "id": "2hop__21781_466730",
+  "question": "The Embassy of France located in the city where leading Cubist architects worked is in what country?",
+  "steps": [
+   [
+    "Where did the leading Cubist architects work?",
+    "Prague"
+   ],
+   [
+    "Embassy of France, [Prague] >> country",
+    "Czech Republic"
+   ]
+  ],
+  "bridge": "Prague",
+  "step": 1,
+  "gold": [
+   "Cubism. The leading Cubist architects were Pavel Janák, Josef Gočár, Vlastislav Hofman, Emil Králíček and Josef Chochol. They worked mostly in Prague but also in other Bohemian towns. The best-known Cubist building is the House of the Black Madonna in the Old Town of Prague built in 1912 by Josef Gočár with the only Cubist café in the world, Grand Café Orient. Vlastislav Hofman built the entrance pavilions of Ďáblice Cemetery in 1912–1914, Josef Chochol designed several residential houses under Vyšehrad. A Cubist streetlamp has also been preserved near the Wenceslas Square, designed by Emil Králíček in 1912, who also built the Diamond House in the New Town of Prague around 1913.",
+   "Embassy of France, Prague. The Embassy of France to the Czech Republic is located on Velkopřevorské náměstí, in Malá Strana, Prague, next to Vltava's island Kampa. It occupies the large baroque Buquoy Palace (1719). The ground floor of the Embassy was flooded during the August 2002 floods."
+  ],
+  "decoy": "Cubism. The original Cubist architecture is very rare. There is only one country in the world where Cubism was really applied to architecture – namely Bohemia (today Czech Republic) and especially its capital, Prague. Czech architects were the first and only ones in the world to ever design original Cubist buildings. Cubist architecture flourished for the most part between 1910–1914, but the Cubist or Cubism-influenced buildings were also built after the World War I. After the war, the architectural style called Rondo-Cubism was developed in Prague fusing the Cubist architecture with round shapes."
+ },
+ {
+  "n": 4,
+  "id": "4hop1__129389_31258_43153_32993",
+  "question": "What is the only major mountain ranged located between the Appalachian Mountains and the mountains higher than those which contain temperate parts of the state where Lenoir Cotton Mill is located?",
+  "steps": [
+   [
+    "In which state is Lenoir Cotton Mill located?",
+    "Tennessee"
+   ],
+   [
+    "Which mountains contain those parts of [Tennessee] with a temperate climate?",
+    "Appalachians"
+   ],
+   [
+    "which mountains are higher the rockies or the [Appalachians]",
+    "Rocky Mountains"
+   ],
+   [
+    "What is the only major mountain ranged located between the Appalachian Mountains and [Rocky Mountains] ?",
+    "Interior Highlands"
+   ]
+  ],
+  "bridge": "Rocky Mountains",
+  "step": 3,
+  "gold": [
+   "Lenoir Cotton Mill. The Lenoir Cotton Mill was a 19th-century cotton mill located in the U.S. city of Lenoir City, Tennessee. One of the earliest examples of industrial architecture in Tennessee, the mill operated variously from its construction around 1830 until the 1950s. The mill was documented by the Historic American Buildings Survey and placed on the National Register of Historic Places in the 1970s. Efforts to restore the mill began in 1980, but before the restoration could be completed, the mill was destroyed by arson in 1991.",
+   "Tennessee. Most of the state has a humid subtropical climate, with the exception of some of the higher elevations in the Appalachians, which are classified as having a mountain temperate climate or a humid continental climate due to cooler temperatures. The Gulf of Mexico is the dominant factor in the climate of Tennessee, with winds from the south being responsible for most of the state's annual precipitation. Generally, the state has hot summers and mild to cool winters with generous precipitation throughout the year, with highest average monthly precipitation generally in the winter and spring months, between December and April. The driest months, on average, are August to October. On average the state receives 50 inches (130 cm) of precipitation annually. Snowfall ranges from 5 inches (13 cm) in West Tennessee to over 16 inches (41 cm) in the higher mountains in East Tennessee.",
+   "Appalachian Mountains. The Appalachian Mountains (French: les Appalaches), often called the Appalachians, are a system of mountains in eastern North America. The Appalachians first formed roughly 480 million years ago during the Ordovician Period. They once reached elevations similar to those of the Alps and the Rocky Mountains before experiencing natural erosion. The Appalachian chain is a barrier to east - west travel, as it forms a series of alternating ridgelines and valleys oriented in opposition to most highways and railroads running east - west.",
+   "Geography of the United States. The Great Plains lie west of the Mississippi River and east of the Rocky Mountains. A large portion of the country's agricultural products are grown in the Great Plains. Before their general conversion to farmland, the Great Plains were noted for their extensive grasslands, from tallgrass prairie in the eastern plains to shortgrass steppe in the western High Plains. Elevation rises gradually from less than a few hundred feet near the Mississippi River to more than a mile high in the High Plains. The generally low relief of the plains is broken in several places, most notably in the Ozark and Ouachita Mountains, which form the U.S. Interior Highlands, the only major mountainous region between the Rocky Mountains and the Appalachian Mountains."
+  ],
+  "decoy": "McGregor Range. The McGregor Range is a mountain range in the Central Interior of British Columbia, located between the main spine of the Rocky Mountains and the Fraser River on the northeast and southwest, and between the Torpy River on its southeast and the McGregor River on its northwest. Though adjacent to the Rockies and very mountainous, the McGregor Range is part of the McGregor Plateau, a subdivision of the Fraser Plateau."
+ },
+ {
+  "n": 5,
+  "id": "3hop1__522518_132413_15980",
+  "question": "What is the ranking of the founding city of the band that performed In Hiding in North America in terms of container processing?",
+  "steps": [
+   [
+    "In Hiding >> performer",
+    "Pearl Jam"
+   ],
+   [
+    "What city was [Pearl Jam] formed in?",
+    "Seattle"
+   ],
+   [
+    "What is [Seattle] 's ranking in North America in terms of container processing?",
+    "third largest"
+   ]
+  ],
+  "bridge": "Seattle",
+  "step": 2,
+  "gold": [
+   "In Hiding. \"In Hiding\" is a song by the American rock band Pearl Jam. Featuring lyrics written by vocalist Eddie Vedder and music written by guitarist Stone Gossard, \"In Hiding\" is the eleventh track on the band's fifth studio album, \"Yield\" (1998). Despite the lack of a commercial single release, the song managed to reach number 13 on the \"Billboard\" Modern Rock Tracks chart and number 14 on their Mainstream Rock Tracks chart.",
+   "Pearl Jam. Pearl Jam is an American rock band formed in 1990 in Seattle, Washington. The band's current lineup comprises founding members Eddie Vedder (lead vocals), Mike McCready (lead guitar), Stone Gossard (rhythm guitar) and Jeff Ament (bass), and longtime drummer Matt Cameron. Keyboardist Boom Gaspar has also been a session/touring member with the band since 2002. Drummers Jack Irons, Dave Krusen, Matt Chamberlain and Dave Abbruzzese are former members of the band.",
+   "Seattle. Seattle (i/siˈætəl/) is a West Coast seaport city and the seat of King County. With an estimated 662,400 residents as of 2015[update], Seattle is the largest city in both the state of Washington and the Pacific Northwest region of North America. In July 2013 it was the fastest-growing major city in the United States, and remained in the top five in May 2015 with an annual growth rate of 2.1%. The Seattle metropolitan area of around 3.6 million inhabitants is the 15th largest metropolitan area in the United States. The city is situated on an isthmus between Puget Sound (an inlet of the Pacific Ocean) and Lake Washington, about 100 miles (160 km) south of the Canada–United States border. A major gateway for trade with Asia, Seattle is the third largest port in North America in terms of container handling as of 2015."
+  ],
+  "decoy": "Seattle. Seattle's economy is driven by a mix of older industrial companies, and \"new economy\" Internet and technology companies, service, design and clean technology companies. The city's gross metropolitan product was $231 billion in 2010, making it the 11th largest metropolitan economy in the United States. The Port of Seattle, which also operates Seattle–Tacoma International Airport, is a major gateway for trade with Asia and cruises to Alaska, and is the 8th largest port in the United States in terms of container capacity. Though it was affected by the Great Recession, Seattle has retained a comparatively strong economy, and remains a hotbed for start-up businesses, especially in green building and clean technologies: it was ranked as America's No. 1 \"smarter city\" based on its government policies and green economy. In February 2010, the city government committed Seattle to becoming North America's first \"climate neutral\" city, with a goal of reaching zero net per capita greenhouse gas emissions by 2030."
+ },
+ {
+  "n": 6,
+  "id": "3hop2__29467_132265_73594",
+  "question": "The mangalyaan from the country where Goa is located was sent to the place where Ister Chaos is found by launching what?",
+  "steps": [
+   [
+    "Where was Goa?",
+    "India"
+   ],
+   [
+    "Where is Ister Chaos found?",
+    "Mars"
+   ],
+   [
+    "[India] 's mangalyaan was sent to the [Mars] by launching",
+    "a Polar Satellite Launch Vehicle (PSLV) rocket C25"
+   ]
+  ],
+  "bridge": "Mars",
+  "step": 2,
+  "gold": [
+   "Samurai. In December 1547, Francis was in Malacca (Malaysia) waiting to return to Goa (India) when he met a low-ranked samurai named Anjiro (possibly spelled \"Yajiro\"). Anjiro was not an intellectual, but he impressed Xavier because he took careful notes of everything he said in church. Xavier made the decision to go to Japan in part because this low-ranking samurai convinced him in Portuguese that the Japanese people were highly educated and eager to learn. They were hard workers and respectful of authority. In their laws and customs they were led by reason, and, should the Christian faith convince them of its truth, they would accept it en masse.",
+   "Ister Chaos. Ister Chaos is a broken up area in the Lunae Palus quadrangle of Mars. It is located at 13.0° N and 56.4° W. It is 103.4 km across and was named after a classical albedo feature at 10N, 56W.",
+   "Mars Orbiter Mission. The Mars Orbiter Mission probe lifted - off from the First Launch Pad at Satish Dhawan Space Centre (Sriharikota Range SHAR), Andhra Pradesh, using a Polar Satellite Launch Vehicle (PSLV) rocket C25 at 09: 08 UTC on 5 November 2013. The launch window was approximately 20 days long and started on 28 October 2013. The MOM probe spent about a month in Earth orbit, where it made a series of seven apogee - raising orbital manoeuvres before trans - Mars injection on 30 November 2013 (UTC). After a 298 - day transit to Mars, it was successfully inserted into Mars orbit on 24 September 2014."
+  ],
+  "decoy": "Mars Orbiter Mission. The Mars Orbiter Mission (MOM), also called Mangalyaan (``Mars - craft '', from Sanskrit: मंगल mangala,`` Mars'' and यान yāna, ``craft, vehicle ''), is a space probe orbiting Mars since 24 September 2014. It was launched on 5 November 2013 by the Indian Space Research Organisation (ISRO). It is India's first interplanetary mission and ISRO has also become the fourth space agency to reach Mars, after the Soviet space program, NASA, and the European Space Agency. It is the first Asian nation to reach Mars orbit, and the first nation in the world to do so in its first attempt."
+ },
+ {
+  "n": 7,
+  "id": "2hop__87221_316254",
+  "question": "What performer who played guitar on the Beatles While My Guitar Gently Weeps, recorded the album titled after his last name?",
+  "steps": [
+   [
+    "who played guitar on the beatles while my guitar gently weeps",
+    "Clapton"
+   ],
+   [
+    "[Clapton] >> performer",
+    "Eric Clapton"
+   ]
+  ],
+  "bridge": "Clapton",
+  "step": 1,
+  "gold": [
+   "While My Guitar Gently Weeps. On 6 September, during a ride from Surrey into London, Harrison asked Clapton to play guitar on the track. Clapton, who recognised Harrison's talent as a songwriter, and considered that his abilities had long been held back by Lennon and McCartney, was nevertheless reluctant to participate; he later recalled that his initial response was: ``I ca n't do that. Nobody ever plays on Beatles records. ''Harrison convinced him, and Clapton's lead guitar part, played on Harrison's Gibson Les Paul electric guitar`` Lucy'' (a recent gift from Clapton), was overdubbed that evening. Recalling the session in his 2007 autobiography, Clapton says that, while Lennon and McCartney were ``fairly non-committal '', he thought the track`` sounded fantastic'', adding: ``I knew George was happy, because he listened to it over and over in the control room. ''",
+   "Clapton (2010 album). Clapton is the eighteenth solo studio album by English rock guitarist and singer-songwriter Eric Clapton. It was released on 27 September 2010 in the United Kingdom and the following day in the United States."
+  ],
+  "decoy": "While My Guitar Gently Weeps. ``While My Guitar Gently Weeps ''is a song by the English rock band the Beatles from their 1968 double album The Beatles (also known as`` the White Album''). It was written by George Harrison, partly as an exercise in randomness after he consulted the Chinese I Ching. The song also serves as a comment on the disharmony within the Beatles at the time. The recording includes a lead guitar part played by Eric Clapton, although he was not formally credited for his contribution."
+ },
+ {
+  "n": 8,
+  "id": "3hop1__1266_41881_45098",
+  "question": "When did women get the vote, in the country that the Rhine separates from the nation where the scenes in Spectre with Detlef Bothe were shot?",
+  "steps": [
+   [
+    "In which country were the scenes with Detlef Bothe shot?",
+    "Austria."
+   ],
+   [
+    "The Rhine forms the border between [Austria.] and what other country?",
+    "Switzerland"
+   ],
+   [
+    "when did women get the vote in [Switzerland]",
+    "February 1971"
+   ]
+  ],
+  "bridge": "Switzerland",
+  "step": 2,
+  "gold": [
+   "Spectre (2015 film). In addition to the principal cast, Alessandro Cremona was cast as Marco Sciarra, Stephanie Sigman was cast as Estrella, and Detlef Bothe was cast as a villain for scenes shot in Austria. In February 2015 over fifteen hundred extras were hired for the pre-title sequence set in Mexico, though they were duplicated in the film, giving the effect of around ten thousand extras.",
+   "Rhine. Near Tamins-Reichenau the Anterior Rhine and the Posterior Rhine join and form the Rhine. The river makes a distinctive turn to the north near Chur. This section is nearly 86 km long, and descends from a height of 599 m to 396 m. It flows through a wide glacial alpine valley known as the Rhine Valley (German: Rheintal). Near Sargans a natural dam, only a few metres high, prevents it from flowing into the open Seeztal valley and then through Lake Walen and Lake Zurich into the river Aare. The Alpine Rhine begins in the most western part of the Swiss canton of Graubünden, and later forms the border between Switzerland to the West and Liechtenstein and later Austria to the East.",
+   "Women's suffrage in Switzerland. Women in Switzerland gained the right to vote in federal elections after a referendum in February 1971. In 1991 following a decision by the Federal Supreme Court of Switzerland, Appenzell Innerrhoden became the last Swiss canton to grant women the vote on local issues."
+  ],
+  "decoy": "EuroAirport Basel Mulhouse Freiburg. With Switzerland joining the Schengen Treaty in March 2009, the air side was rearranged to include a Schengen and non-Schengen zone. As border control is staffed by both Swiss and French border officers, passengers departing to or arriving from non-Schengen countries may receive either a Swiss or French passport stamp, depending on which officer they happen to approach."
+ },
+ {
+  "n": 9,
+  "id": "3hop1__5639_374149_23358",
+  "question": "What was the trade route between german and the country where the territory that was transferred along with the Chechen-Ingush Autonomous Soviet Socialist Republic is located?",
+  "steps": [
+   [
+    "What territory was transferred along with the Chechen-Ingush Autonomous Soviet Socialist Republic?",
+    "Karachay Autonomous Oblast"
+   ],
+   [
+    "[Karachay Autonomous Oblast] >> country",
+    "Soviet Union"
+   ],
+   [
+    "What was the trade route between german and [Soviet Union] ?",
+    "occupied Polish territories"
+   ]
+  ],
+  "bridge": "Soviet Union",
+  "step": 2,
+  "gold": [
+   "Russian Soviet Federative Socialist Republic. On January 9, 1957, Karachay Autonomous Oblast and Chechen-Ingush Autonomous Soviet Socialist Republic were restored by Khrushchev and they were transferred from the Georgian SSR back to the Russian SFSR.",
+   "Karachay Autonomous Oblast. Karachay Autonomous Oblast was an autonomous oblast in the Soviet Union created on 26 April 1926. It was formed by the split of the Karachay-Cherkess Autonomous Oblast in 1926, creating Karachay and Cherkess Autonomous Oblast. Karachay Autonomous Oblast was dissolved during World War II, when the Karachay people were exiled to Central Asia for their alleged collaboration with the Germans. During this time, part of the territory was incorporated into the Georgian SSR. In 1957 it and the Cherkess Autonomous Oblast merged to reinstate the Karachay-Cherkess Autonomous Oblast.",
+   "Molotov–Ribbentrop Pact. Germany and the Soviet Union entered an intricate trade pact on February 11, 1940, that was over four times larger than the one the two countries had signed in August 1939. The trade pact helped Germany to surmount a British blockade of Germany. In the first year, Germany received one million tons of cereals, half a million tons of wheat, 900,000 tons of oil, 100,000 tons of cotton, 500,000 tons of phosphates and considerable amounts of other vital raw materials, along with the transit of one million tons of soybeans from Manchuria.[citation needed] These and other supplies were being transported through Soviet and occupied Polish territories. The Soviets were to receive a naval cruiser, the plans to the battleship Bismarck, heavy naval guns, other naval gear and thirty of Germany's latest warplanes, including the Me-109 and Me-110 fighters and Ju-88 bomber. The Soviets would also receive oil and electric equipment, locomotives, turbines, generators, diesel engines, ships, machine tools and samples of German artillery, tanks, explosives, chemical-warfare equipment and other items."
+  ],
+  "decoy": "Russian Soviet Federative Socialist Republic. The Russian Soviet Federative Socialist Republic (Russian SFSR or RSFSR; Russian: Российская Советская Федеративная Социалистическая Республика, tr. Rossiyskaya Sovetskaya Federativnaya Sotsialisticheskaya Respublika  listen (help·info)) commonly referred to as Soviet Russia or simply as Russia, was a sovereign state in 1917–22, the largest, most populous, and most economically developed republic of the Soviet Union in 1922–91 and a sovereign part of the Soviet Union with its own legislation in 1990–91. The Republic comprised sixteen autonomous republics, five autonomous oblasts, ten autonomous okrugs, six krais, and forty oblasts. Russians formed the largest ethnic group. To the west it bordered Finland, Norway and Poland; and to the south, China, Mongolia and North Korea whilst bordering the Arctic Ocean to the north, the Pacific Ocean to the east and the Black sea and Caspian Sea to the south. Within the USSR, it bordered the Baltic republics (Lithuania, Latvia and Estonia), the Byelorussian SSR and the Ukrainian SSR to the west. To the south it bordered the Georgian, Azerbaijan and Kazakh SSRs."
+ },
+ {
+  "n": 10,
+  "id": "3hop1__48727_62641_18475",
+  "question": "When did the country that invaded and tried to take over the country with the best internet in the world call an end to the armistice?",
+  "steps": [
+   [
+    "who has the best internet in the world",
+    "South Korea"
+   ],
+   [
+    "who invaded [South Korea] and tried to take over their country",
+    "North Korea"
+   ],
+   [
+    "When did [North Korea] call an end to the armistice?",
+    "13 March 2013"
+   ]
+  ],
+  "bridge": "North Korea",
+  "step": 2,
+  "gold": [
+   "List of countries by Internet connection speeds. Rank Country / Territory Avg. connection speed (Mb / s) Relative speed - Global 5.6 5.6 South Korea 26.7 26.7 Sweden 19.1 19.1 Norway 18.8 18.8 Japan 17.4 17.4 5 Netherlands 17.0 17 6 Hong Kong 16.8 16.8 7 Latvia 16.7 16.7 8 Switzerland 16.7 16.7 9 Finland 16.6 16.6 10 Denmark 16.1 16.1",
+   "Korean War. The Korean War (in South Korean Hangul: 한국전쟁; Hanja: 韓國戰爭; RR: Hanguk Jeonjaeng, ``Korean War ''; in North Korean Chosŏn'gŭl: 조국해방전쟁; Hancha: 祖國解放戰爭; MR: Choguk haebang chǒnjaeng,`` Fatherland Liberation War''; 25 June 1950 -- 27 July 1953) was a war between North Korea (with the support of China and the Soviet Union) and South Korea (with the principal support of the United States). The war began on 25 June 1950 when North Korea invaded South Korea following a series of clashes along the border. The United Nations, with the United States as the principal force, came to the aid of South Korea. China came to the aid of North Korea, and the Soviet Union also gave some assistance to the North.",
+   "Korean War. After a new wave of UN sanctions, on 11 March 2013, North Korea claimed that it had invalidated the 1953 armistice. On 13 March 2013, North Korea confirmed it ended the 1953 Armistice and declared North Korea \"is not restrained by the North-South declaration on non-aggression\". On 30 March 2013, North Korea stated that it had entered a \"state of war\" with South Korea and declared that \"The long-standing situation of the Korean peninsula being neither at peace nor at war is finally over\". Speaking on 4 April 2013, the U.S. Secretary of Defense, Chuck Hagel, informed the press that Pyongyang had \"formally informed\" the Pentagon that it had \"ratified\" the potential usage of a nuclear weapon against South Korea, Japan and the United States of America, including Guam and Hawaii. Hagel also stated that the United States would deploy the Terminal High Altitude Area Defense anti-ballistic missile system to Guam, because of a credible and realistic nuclear threat from North Korea."
+  ],
+  "decoy": "Military Demarcation Line. The Military Demarcation Line (MDL), sometimes referred to as the Armistice Line, is the 154 mile - long land border or demarcation line between North Korea and South Korea. On either side of the line is the Korean Demilitarized Zone (DMZ). The MDL and DMZ were established by the Armistice at the end of the Korean War in 1953."
+ },
+ {
+  "n": 11,
+  "id": "3hop1__161478_53576_49385",
+  "question": "What was the pantheon in the city serving as the center of imperial life in the early fifth century in the empire whose government inspired the Carolingian empire used for?",
+  "steps": [
+   [
+    "What government was the Carolingian Empire inspired by?",
+    "the Roman Empire"
+   ],
+   [
+    "what city was the center of imperial life in [the Roman Empire] in the early fifth century",
+    "Rome"
+   ],
+   [
+    "what was the pantheon in [Rome] used for",
+    "temple, now a church"
+   ]
+  ],
+  "bridge": "Rome",
+  "step": 2,
+  "gold": [
+   "Military history of France. Under Charlemagne the Franks reached the height of their power. After campaigns against Lombards, Avars, Saxons, and Basques, the resulting Carolingian Empire stretched from the Pyrenees to Central Germany, from the North Sea to the Adriatic. In 800 the Pope made Charlemagne Emperor of the West in return for protection of the Church. The Carolingian Empire was a conscious effort to recreate a central administration modeled on that of the Roman Empire,[13] but the motivations behind military expansion differed. Charlemagne hoped to provide his nobles an incentive to fight by encouraging looting on campaign. Plunder and spoils of war were stronger temptations than imperial expansion, and several regions were invaded over and over in order to bolster the coffers of Frankish nobility.[14] Cavalry dominated the battlefields, and while the high costs associated with equipping horses and horse-riders helped limit their numbers, Carolingian armies maintained an average size of 20,000 by recruiting infantry from imperial territories near theaters of operation.[15] The Empire lasted from 800 to 843, when, following Frankish tradition, it was split between the sons of Louis the Pious by the Treaty of Verdun.",
+   "Early Middle Ages. For almost a thousand years, Rome was the most politically important, richest and largest city in Europe. Around 100 CE, it had a population of about 450,000, and declined to a mere 20,000 during the Early Middle Ages, reducing the sprawling city to groups of inhabited buildings interspersed among large areas of ruins and vegetation.",
+   "Pantheon, Rome. The Pantheon (/ ˈpænθiən / or US: / ˈpænθiɒn /; Latin: Pantheum, from Greek Πάνθειον Pantheion, ``(temple) of all the gods '') is a former Roman temple, now a church, in Rome, Italy, on the site of an earlier temple commissioned by Marcus Agrippa during the reign of Augustus (27 BC -- 14 AD). The present building was completed by the emperor Hadrian and probably dedicated about 126 AD. He retained Agrippa's original inscription, which has caused confusion over its date of construction as the original Pantheon burned down, so it is not certain when the present one was built."
+  ],
+  "decoy": "Pantheon, Rome. It is one of the best - preserved of all Ancient Roman buildings, in large part because it has been in continuous use throughout its history, and since the 7th century, the Pantheon has been used as a church dedicated to ``St. Mary and the Martyrs ''(Latin: Santa Maria ad Martyres) but informally known as`` Santa Maria Rotonda''. The square in front of the Pantheon is called Piazza della Rotonda. The Pantheon is a state property, ruled by Italy's Ministry of Cultural Heritage and Activities and Tourism through the Polo Museale del Lazio; in 2013 it was visited by over 6 million people."
+ },
+ {
+  "n": 12,
+  "id": "2hop__133022_449977",
+  "question": "What company manufactures the 747 model for the company that makes Thomas-Morse MB-3?",
+  "steps": [
+   [
+    "What company makes Thomas-Morse MB-3?",
+    "Boeing"
+   ],
+   [
+    "[Boeing] 747 >> manufacturer",
+    "Boeing Commercial Airplanes"
+   ]
+  ],
+  "bridge": "Boeing",
+  "step": 1,
+  "gold": [
+   "Thomas-Morse MB-3. The Thomas-Morse MB-3 was an open-cockpit biplane fighter primarily manufactured by the Boeing Company for the U.S. Army Air Service in 1922. The MB-3A was the mainstay fighter for the Air Service between 1922 and 1925.",
+   "Boeing 747-8. The Boeing 747-8 is a wide-body jet airliner developed by Boeing Commercial Airplanes. It was officially announced in 2005. The 747-8 is the third generation of the 747, with a lengthened fuselage, redesigned wings, new engines, and improved efficiency. The 747-8 is the largest 747 version, the largest commercial aircraft built in the United States, and the longest operational passenger aircraft in the world."
+  ],
+  "decoy": "Boeing 747. The Boeing 747 is a large, wide-body (two-aisle) airliner with four wing-mounted engines. Its wings have a high sweep angle of 37.5 degrees for a fast, efficient cruise of Mach 0.84 to 0.88, depending on the variant. The sweep also reduces the wingspan, allowing the 747 to use existing hangars. Its seating capacity is over 366 with a 3–4–3 seat arrangement (a cross section of 3 seats, an aisle, 4 seats, another aisle, and 3 seats) in economy class and a 2–3–2 layout in first class on the main deck. The upper deck has a 3–3 seat arrangement in economy class and a 2–2 layout in first class."
+ },
+ {
+  "n": 13,
+  "id": "3hop1__481477_23998_24103",
+  "question": "What theater sits on the campus of the largest employer in Biff McGuire's birthplace?",
+  "steps": [
+   [
+    "Biff McGuire >> place of birth",
+    "New Haven"
+   ],
+   [
+    "What entity serves as the largest employer in [New Haven] ?",
+    "Yale"
+   ],
+   [
+    "What theater sits on [Yale] 's campus?",
+    "Yale University Theatre"
+   ]
+  ],
+  "bridge": "Yale",
+  "step": 2,
+  "gold": [
+   "Biff McGuire. William \"Biff\" McGuire (born October 25, 1926, New Haven, Connecticut) is an American actor. In recent years he has used the name William Biff McGuire professionally.",
+   "New Haven, Connecticut. New Haven's economy originally was based in manufacturing, but the postwar period brought rapid industrial decline; the entire Northeast was affected, and medium-sized cities with large working-class populations, like New Haven, were hit particularly hard. Simultaneously, the growth and expansion of Yale University further affected the economic shift. Today, over half (56%) of the city's economy is now made up of services, in particular education and health care; Yale is the city's largest employer, followed by Yale – New Haven Hospital. Other large employers include St. Raphael Hospital, Smilow Cancer Hospital, Southern Connecticut State University, Assa Abloy Manufacturing, the Knights of Columbus headquarters, Higher One, Alexion Pharmaceuticals, Covidien and United Illuminating. Yale and Yale-New Haven are also among the largest employers in the state, and provide more $100,000+-salaried positions than any other employer in Connecticut.[citation needed]",
+   "New Haven, Connecticut. The city hosts numerous theatres and production houses, including the Yale Repertory Theatre, the Long Wharf Theatre, and the Shubert Theatre. There is also theatre activity from the Yale School of Drama, which works through the Yale University Theatre and the student-run Yale Cabaret. Southern Connecticut State University hosts the Lyman Center for the Performing Arts. The shuttered Palace Theatre (opposite the Shubert Theatre) is being renovated and will reopen as the College Street Music Hall in May, 2015. Smaller theatres include the Little Theater on Lincoln Street. Cooperative Arts and Humanities High School also boasts a state-of-the-art theatre on College Street. The theatre is used for student productions as well as the home to weekly services to a local non-denominational church, the City Church New Haven."
+  ],
+  "decoy": "New Haven, Connecticut. New Haven is a notable center for higher education. Yale University, at the heart of downtown, is one of the city's best known features and its largest employer. New Haven is also home to Southern Connecticut State University, part of the Connecticut State University System, and Albertus Magnus College, a private institution. Gateway Community College has a campus in downtown New Haven, formerly located in the Long Wharf district; Gateway consolidated into one campus downtown into a new state-of-the-art campus (on the site of the old Macy's building) and was open for the Fall 2012 semester."
+ },
+ {
+  "n": 14,
+  "id": "2hop__156539_44615",
+  "question": "When was the human development index adopted by Elizabeth Mataka's place of employment?",
+  "steps": [
+   [
+    "What is Elizabeth Mataka's place of employment?",
+    "United Nations"
+   ],
+   [
+    "when was the human development index adopted by [United Nations]",
+    "1990"
+   ]
+  ],
+  "bridge": "United Nations",
+  "step": 1,
+  "gold": [
+   "Elizabeth Mataka. Elizabeth Mataka was the United Nations Special Envoy for HIV/AIDS in Africa, as appointed on May 21, 2007 by UN Secretary-General Ban Ki-moon, replacing Stephen Lewis. She served in this position till 13 July 2012. Mataka is a national of Botswana and a resident of Zambia. She served as the vice-chair of the board of the Global Fund to Fight AIDS, Tuberculosis and Malaria.",
+   "Human Development Index. The origins of the HDI are found in the annual Human Development Reports produced by the Human Development Reports Office of the United Nations Development Programme (UNDP). These were devised and launched by Pakistani economist Mahbub ul Haq in 1990, and had the explicit purpose ``to shift the focus of development economics from national income accounting to people - centered policies ''. To produce the Human Development Reports, Mahbub ul Haq formed a group of development economists including Paul Streeten, Frances Stewart, Gustav Ranis, Keith Griffin, Farhan C.M, Sudhir Anand, and Meghnad Desai. Nobel laureate Amartya Sen utilized Haq's work in his own work on human capabilities. Haq believed that a simple composite measure of human development was needed to convince the public, academics, and politicians that they can and should evaluate development not only by economic advances but also improvements in human well - being."
+  ],
+  "decoy": "Human Development Index. The Human Development Index (HDI) is a composite statistic of life expectancy, education, and income per capita indicators, which are used to rank countries into four tiers of human development. A country scores higher HDI when the life expectancy at birth is longer, the education period is longer, and the income per capita is higher. The HDI was developed by the Pakistani economist Mahbub ul Haq, often framed in terms of whether people are able to \"be\" and \"do\" desirable things in their life, and was published by the United Nations Development Programme."
+ },
+ {
+  "n": 15,
+  "id": "2hop__790852_77860",
+  "question": "When did the river on which the Grand Valley Diversion Dam is located start forming the Grand Canyon?",
+  "steps": [
+   [
+    "Grand Valley Diversion Dam >> located on terrain feature",
+    "Colorado River"
+   ],
+   [
+    "when did [Colorado River] start to form the grand canyon",
+    "about 5 to 6 million years ago"
+   ]
+  ],
+  "bridge": "Colorado River",
+  "step": 1,
+  "gold": [
+   "Grand Valley Diversion Dam. The Grand Valley Diversion Dam is a diversion dam in the De Beque Canyon of the Colorado River, about northeast of Grand Junction, Colorado in the United States. It is a high, long concrete roller dam with six gates, which were the first and largest of their kind to be installed in the United States.",
+   "Grand Canyon. Nearly two billion years of Earth's geological history have been exposed as the Colorado River and its tributaries cut their channels through layer after layer of rock while the Colorado Plateau was uplifted. While some aspects about the history of incision of the canyon are debated by geologists, several recent studies support the hypothesis that the Colorado River established its course through the area about 5 to 6 million years ago. Since that time, the Colorado River has driven the down - cutting of the tributaries and retreat of the cliffs, simultaneously deepening and widening the canyon."
+  ],
+  "decoy": "Grand Canyon. The Grand Canyon (Hopi: Ongtupqa; Yavapai: Wi: kaʼi: la, Navajo: Tsékooh Hatsoh, Spanish: Gran Cañón) is a steep - sided canyon carved by the Colorado River in Arizona, United States. The Grand Canyon is 277 miles (446 km) long, up to 18 miles (29 km) wide and attains a depth of over a mile (6,093 feet or 1,857 meters)."
+ },
+ {
+  "n": 16,
+  "id": "3hop1__769887_299916_73944",
+  "question": "When was the first president election in the country that developed the MQM-105 Aquila by Ben Rich's employer?",
+  "steps": [
+   [
+    "Ben Rich >> employer",
+    "Lockheed"
+   ],
+   [
+    "[Lockheed] MQM-105 Aquila >> country",
+    "the United States"
+   ],
+   [
+    "the first presidential election in [the United States]",
+    "1788 -- 89"
+   ]
+  ],
+  "bridge": "the United States",
+  "step": 2,
+  "gold": [
+   "Ben Rich. Benjamin Robert Rich (June 18, 1925 – January 5, 1995) was an American engineer and the second Director of Lockheed's Skunk Works from 1975 to 1991, succeeding its founder, Kelly Johnson. Regarded as the \"father of stealth\", Rich was responsible for leading the development of the F-117, the first production stealth aircraft. He also worked on the F-104, U-2, A-12, SR-71, and F-22, among others.",
+   "Lockheed MQM-105 Aquila. The Lockheed MQM-105 Aquila (Eagle) was the first small battlefield drone developed in the United States during the 1970s to act as a target designator for the US Army.",
+   "1788–89 United States presidential election. The United States presidential election of 1788 -- 89 was the first quadrennial presidential election. It was held from Monday, December 15, 1788, to Saturday, January 10, 1789. It was conducted under the new United States Constitution, which had been ratified earlier in 1788. In the election, George Washington was unanimously elected for the first of his two terms as president, and John Adams became the first vice president."
+  ],
+  "decoy": "1876 United States presidential election. The United States presidential election of 1876 was the 23rd quadrennial presidential election, held on Tuesday, November 7, 1876. It was one of the most contentious and controversial presidential elections in American history. The results of the election remain among the most disputed ever, although it is not disputed that Samuel J. Tilden of New York outpolled Ohio's Rutherford B. Hayes in the popular vote. After a first count of votes, Tilden won 184 electoral votes to Hayes's 165, with 20 votes unresolved. These 20 electoral votes were in dispute in four states. In the case of Florida, Louisiana, and South Carolina, each party reported its candidate had won the state, while in Oregon one elector was replaced after being declared illegal for being an ``elected or appointed official ''. The question of who should have been awarded these electoral votes is the source of the continued controversy concerning the results of this election."
+ },
+ {
+  "n": 17,
+  "id": "2hop__240859_47878",
+  "question": "When did East Germany and Claudia Österheld's country of citizenship merge?",
+  "steps": [
+   [
+    "Claudia Österheld >> country of citizenship",
+    "West Germany"
+   ],
+   [
+    "when did east germany and [West Germany] unite",
+    "1990"
+   ]
+  ],
+  "bridge": "West Germany",
+  "step": 1,
+  "gold": [
+   "Claudia Österheld. Claudia Österheld (born 8 December 1968 in Kassel) is a West Germany sprint canoer who competed in the late 1980s. At the 1988 Summer Olympics in Seoul, she finished fifth in the K-4 500 m event while being eliminated in the semifinals of the K-2 500 m event.",
+   "German reunification. The German reunification (German: Deutsche Wiedervereinigung) was the process in 1990 in which the German Democratic Republic (GDR / DDR / East Germany) joined the Federal Republic of Germany (FRG / West Germany) to form the reunited nation of Germany, and when Berlin reunited into a single city, as provided by its then Grundgesetz constitution Article 23. The end of the unification process is officially referred to as German unity (German: Deutsche Einheit), celebrated on 3 October (German Unity Day) (German: Tag der deutschen Einheit). Following German reunification, Berlin was once again designated as the capital of united Germany."
+  ],
+  "decoy": "Germany. After Germany surrendered, the Allies partitioned Berlin and Germany's remaining territory into four military occupation zones. The western sectors, controlled by France, the United Kingdom, and the United States, were merged on 23 May 1949 to form the Federal Republic of Germany (Bundesrepublik Deutschland); on 7 October 1949, the Soviet Zone became the German Democratic Republic (Deutsche Demokratische Republik). They were informally known as West Germany and East Germany. East Germany selected East Berlin as its capital, while West Germany chose Bonn as a provisional capital, to emphasize its stance that the two - state solution was an artificial and temporary status quo."
+ },
+ {
+  "n": 18,
+  "id": "2hop__108044_46285",
+  "question": "Where is the water lily pond by the artist of Impression, Sunrise located?",
+  "steps": [
+   [
+    "The artwork Impression, Sunrise was by who?",
+    "Claude Monet"
+   ],
+   [
+    "where is the water lily pond by [Claude Monet] located",
+    "his flower garden at his home in Giverny"
+   ]
+  ],
+  "bridge": "Claude Monet",
+  "step": 1,
+  "gold": [
+   "Impression, Sunrise. Impression, Sunrise (French: \"Impression, soleil levant\") is a painting by Claude Monet first shown at what would become known as the \"Exhibition of the Impressionists\" in Paris in April, 1874. The painting is credited with inspiring the name of the Impressionist movement.",
+   "Water Lilies (Monet series). Water Lilies (or Nymphéas, French: (nɛ̃. fe. a)) is a series of approximately 250 oil paintings by French Impressionist Claude Monet (1840 -- 1926). The paintings depict his flower garden at his home in Giverny, and were the main focus of his artistic production during the last thirty years of his life. Many of the works were painted while Monet suffered from cataracts."
+  ],
+  "decoy": "Le Bassin Aux Nymphéas. Le Bassin Aux Nymphéas (\"Water Lily Pond\"; 1919) is one of the series of \"Water Lilies\" paintings by French impressionist artist Claude Monet. It is an oil on canvas painting measuring 100x300 cm."
+ },
+ {
+  "n": 19,
+  "id": "3hop2__29467_132098_73594",
+  "question": "What rocket from the country containing Goa launched the probe to the planet containing Ladon Valles?",
+  "steps": [
+   [
+    "Where was Goa?",
+    "India"
+   ],
+   [
+    "Where is Ladon Valles found?",
+    "Mars"
+   ],
+   [
+    "[India] 's mangalyaan was sent to the [Mars] by launching",
+    "a Polar Satellite Launch Vehicle (PSLV) rocket C25"
+   ]
+  ],
+  "bridge": "Mars",
+  "step": 2,
+  "gold": [
+   "Samurai. In December 1547, Francis was in Malacca (Malaysia) waiting to return to Goa (India) when he met a low-ranked samurai named Anjiro (possibly spelled \"Yajiro\"). Anjiro was not an intellectual, but he impressed Xavier because he took careful notes of everything he said in church. Xavier made the decision to go to Japan in part because this low-ranking samurai convinced him in Portuguese that the Japanese people were highly educated and eager to learn. They were hard workers and respectful of authority. In their laws and customs they were led by reason, and, should the Christian faith convince them of its truth, they would accept it en masse.",
+   "Ladon Valles. Ladon Valles is a river valley lying within the Margaritifer Sinus quadrangle (MC-19) region of the planet Mars located at 22.6° South and 28.7° West. It is 278 km long and was named after an ancient name for a Greek river.",
+   "Mars Orbiter Mission. The Mars Orbiter Mission probe lifted - off from the First Launch Pad at Satish Dhawan Space Centre (Sriharikota Range SHAR), Andhra Pradesh, using a Polar Satellite Launch Vehicle (PSLV) rocket C25 at 09: 08 UTC on 5 November 2013. The launch window was approximately 20 days long and started on 28 October 2013. The MOM probe spent about a month in Earth orbit, where it made a series of seven apogee - raising orbital manoeuvres before trans - Mars injection on 30 November 2013 (UTC). After a 298 - day transit to Mars, it was successfully inserted into Mars orbit on 24 September 2014."
+  ],
+  "decoy": "Mars Orbiter Mission. The Mars Orbiter Mission (MOM), also called Mangalyaan (``Mars - craft '', from Sanskrit: मंगल mangala,`` Mars'' and यान yāna, ``craft, vehicle ''), is a space probe orbiting Mars since 24 September 2014. It was launched on 5 November 2013 by the Indian Space Research Organisation (ISRO). It is India's first interplanetary mission and ISRO has also become the fourth space agency to reach Mars, after the Soviet space program, NASA, and the European Space Agency. It is the first Asian nation to reach Mars orbit, and the first nation in the world to do so in its first attempt."
+ },
+ {
+  "n": 20,
+  "id": "3hop2__763533_15169_74533",
+  "question": "Who was the president of the country Eckelson Township is located when a city was bombed by Little Boy?",
+  "steps": [
+   [
+    "Eckelson Township >> country",
+    "US"
+   ],
+   [
+    "Over what city was Little Boy detonated?",
+    "Hiroshima"
+   ],
+   [
+    "who was the [US] president when [Hiroshima] was bombed",
+    "President Truman"
+   ]
+  ],
+  "bridge": "Hiroshima",
+  "step": 2,
+  "gold": [
+   "Eckelson Township, Barnes County, North Dakota. Eckelson Township is a civil township in Barnes County, North Dakota, USA. As of the 2000 census, its population was 95.",
+   "Uranium. Two major types of atomic bombs were developed by the United States during World War II: a uranium-based device (codenamed \"Little Boy\") whose fissile material was highly enriched uranium, and a plutonium-based device (see Trinity test and \"Fat Man\") whose plutonium was derived from uranium-238. The uranium-based Little Boy device became the first nuclear weapon used in war when it was detonated over the Japanese city of Hiroshima on 6 August 1945. Exploding with a yield equivalent to 12,500 tonnes of TNT, the blast and thermal wave of the bomb destroyed nearly 50,000 buildings and killed approximately 75,000 people (see Atomic bombings of Hiroshima and Nagasaki). Initially it was believed that uranium was relatively rare, and that nuclear proliferation could be avoided by simply buying up all known uranium stocks, but within a decade large deposits of it were discovered in many places around the world.",
+   "Atomic bombings of Hiroshima and Nagasaki. The staff officer went to the airport and took off for the southwest. After flying for about three hours, while still nearly 160 km (100 mi) from Hiroshima, he and his pilot saw a great cloud of smoke from the bomb. After circling the city in order to survey the damage they landed south of the city, where the staff officer, after reporting to Tokyo, began to organize relief measures. Tokyo's first indication that the city had been destroyed by a new type of bomb came from President Truman's announcement of the strike, sixteen hours later."
+  ],
+  "decoy": "Atomic bombings of Hiroshima and Nagasaki. During the final stage of World War II, the United States detonated two nuclear weapons over the Japanese cities of Hiroshima and Nagasaki on August 6 and 9, 1945, respectively. The United States dropped the bombs after obtaining the consent of the United Kingdom, as required by the Quebec Agreement. The two bombings killed 129,000 -- 226,000 people, most of whom were civilians. They remain the only use of nuclear weapons in the history of warfare."
+ },
+ {
+  "n": 21,
+  "id": "3hop1__286131_77886_81306",
+  "question": "Who succeeds the speaker of the body which presides over any impeachment trial of the president of the country Matthias W. Day holds citizenship in as president?",
+  "steps": [
+   [
+    "Matthias W. Day >> country of citizenship",
+    "the United States"
+   ],
+   [
+    "who presides over any impeachment trial of the president of [the United States]",
+    "The House"
+   ],
+   [
+    "who succeeds the speaker of the [The House] as president",
+    "President pro tempore of the Senate"
+   ]
+  ],
+  "bridge": "The House",
+  "step": 2,
+  "gold": [
+   "Matthias W. Day. Matthias W. Day (August 8, 1853 – September 12, 1927) was a career American army officer who received the Medal of Honor, the United States' highest military decoration, for his actions during the American Indian Wars in the latter half of the 19th century. Day was a longtime officer with the African-American 9th Cavalry Regiment, seeing action during the Apache Wars against the Apache leaders Victorio and Geronimo.",
+   "Impeachment in the United States. The proceedings unfold in the form of a trial, with each side having the right to call witnesses and perform cross-examinations. The House members, who are given the collective title of managers during the course of the trial, present the prosecution case, and the impeached official has the right to mount a defense with his own attorneys as well. Senators must also take an oath or affirmation that they will perform their duties honestly and with due diligence. After hearing the charges, the Senate usually deliberates in private. The Constitution requires a two thirds super majority to convict a person being impeached.",
+   "United States presidential line of succession. The United States presidential line of succession is the order in which persons may become or act as President of the United States if the incumbent President becomes incapacitated, dies, resigns, or is removed from office (by impeachment by the House of Representatives and subsequent conviction by the Senate). The line of succession is set by the United States Constitution and the Presidential Succession Act of 1947 as subsequently amended to include newly created cabinet offices. The succession follows the order of Vice President, Speaker of the House of Representatives, President pro tempore of the Senate, and then the heads of federal executive departments who form the Cabinet of the United States. The Cabinet currently has fifteen members, beginning with the Secretary of State, and followed by the rest in the order of their positions' creation. Those heads of department who are ineligible to act as President are also ineligible to succeed the President by succession, for example most commonly if they are not a natural - born U.S. citizen."
+  ],
+  "decoy": "Impeachment in the United States. At the federal level, Article Two of the United States Constitution states in Section 4 that ``The President, Vice President, and all civil Officers of the United States shall be removed from Office on Impeachment for, and conviction of, Treason, Bribery, or other High Crimes and Misdemeanors. ''The House of Representatives has the sole power of impeaching, while the United States Senate has the sole power to try all impeachments. The removal of impeached officials is automatic upon conviction in the Senate. In Nixon v. United States (1993), the Supreme Court determined that the federal judiciary can not review such proceedings."
+ },
+ {
+  "n": 22,
+  "id": "3hop2__29467_132239_73594",
+  "question": "The probe sent to the planet with Ausonia Mensa by nationals of the country with Goa launched on what?",
+  "steps": [
+   [
+    "Where was Goa?",
+    "India"
+   ],
+   [
+    "Where is Ausonia Mensa found?",
+    "Mars"
+   ],
+   [
+    "[India] 's mangalyaan was sent to the [Mars] by launching",
+    "a Polar Satellite Launch Vehicle (PSLV) rocket C25"
+   ]
+  ],
+  "bridge": "Mars",
+  "step": 2,
+  "gold": [
+   "Samurai. In December 1547, Francis was in Malacca (Malaysia) waiting to return to Goa (India) when he met a low-ranked samurai named Anjiro (possibly spelled \"Yajiro\"). Anjiro was not an intellectual, but he impressed Xavier because he took careful notes of everything he said in church. Xavier made the decision to go to Japan in part because this low-ranking samurai convinced him in Portuguese that the Japanese people were highly educated and eager to learn. They were hard workers and respectful of authority. In their laws and customs they were led by reason, and, should the Christian faith convince them of its truth, they would accept it en masse.",
+   "Ausonia Mensa. Ausonia Mensa is a mensa in the Hellas quadrangle of Mars, located at 30.3° S and 262.3° W. It is 103 km across and was named after an albedo feature name. The term \"Mensa\" is used for a flat-topped prominence with cliff-like edges. Ausonia Mensa has many small channels. Some features look like alluvial fans. These channels add to the mass of evidence that water once flowed on Mars. Images of curved channels have been seen in images from Mars spacecraft dating back to the early seventies with the Mariner 9 orbiter.",
+   "Mars Orbiter Mission. The Mars Orbiter Mission probe lifted - off from the First Launch Pad at Satish Dhawan Space Centre (Sriharikota Range SHAR), Andhra Pradesh, using a Polar Satellite Launch Vehicle (PSLV) rocket C25 at 09: 08 UTC on 5 November 2013. The launch window was approximately 20 days long and started on 28 October 2013. The MOM probe spent about a month in Earth orbit, where it made a series of seven apogee - raising orbital manoeuvres before trans - Mars injection on 30 November 2013 (UTC). After a 298 - day transit to Mars, it was successfully inserted into Mars orbit on 24 September 2014."
+  ],
+  "decoy": "Protonilus Mensae. Protonilus Mensae is an area of Mars in the Ismenius Lacus quadrangle. It is centered on the coordinates of 43.86° N and 49.4° E. Its western and eastern longitudes are 37° E and 59.7° E. North and south latitudes are 47.06° N and 39.87° N. Protonilus Mensae is between Deuteronilus Mensae and Nilosyrtis Mensae; all lie along the Martian dichotomy boundary. Its name was adapted by the IAU in 1973."
+ },
+ {
+  "n": 23,
+  "id": "2hop__35893_798003",
+  "question": "What is the language for the person who translated Plato's work to Latin?",
+  "steps": [
+   [
+    "Who undertook translating Plato's works to Latin?",
+    "Marsilio Ficino"
+   ],
+   [
+    "[Marsilio Ficino] >> languages spoken, written or signed",
+    "Italian"
+   ]
+  ],
+  "bridge": "Marsilio Ficino",
+  "step": 1,
+  "gold": [
+   "Translation. Meanwhile, in Renaissance Italy, a new period in the history of translation had opened in Florence with the arrival, at the court of Cosimo de' Medici, of the Byzantine scholar Georgius Gemistus Pletho shortly before the fall of Constantinople to the Turks (1453). A Latin translation of Plato's works was undertaken by Marsilio Ficino. This and Erasmus' Latin edition of the New Testament led to a new attitude to translation. For the first time, readers demanded rigor of rendering, as philosophical and religious beliefs depended on the exact words of Plato, Aristotle and Jesus.",
+   "Giovanni Cavalcanti (poet). Giovanni Cavalcanti (1444–1509) was an Italian poet from Florence, a member of the Platonic Academy of Florence that met in the Villa Medici at Careggi under the guidance of Marsilio Ficino. Ficino and Cavalcanti were particular friends: Giovanni Cavalcanti lived for many years with Ficino at his villa, and Marsilio dedicated his essay \"De amore\" (1484) to Cavalcanti, who had urged him to compose it. Ficino introduced the concept of \"Platonic love\" and addressed many letters to his \"Giovanni amico mio perfettisimo\" (\"Giovanni my most perfect friend\")."
+  ],
+  "decoy": "Platonic Academy (Florence). The Neoplatonic Florentine Academy was founded after Gemistus Pletho reintroduced Plato's thoughts to Western Europe during the 1438 -- 39 Council of Florence. It was sponsored by Cosimo de 'Medici, led by Marsilio Ficino and supported by Medici until death of Lorenzo Medici. It was never a formal group but the members considered themselves a modern form of Plato's Academy. Important members were Poliziano, Cristoforo Landino, Pico della Mirandola, and Gentile de' Becchi. The academy would proceed to translate into Latin all of Plato's works, the Enneads of Plotinus, and various other Neoplatonic works."
+ },
+ {
+  "n": 24,
+  "id": "3hop1__701129_146907_90774",
+  "question": "When did the ball drop start in the city where the screenwriter of With the Mounted Police died?",
+  "steps": [
+   [
+    "With the Mounted Police >> screenwriter",
+    "Lloyd Lonergan"
+   ],
+   [
+    "What city did [Lloyd Lonergan] live when he died?",
+    "New York"
+   ],
+   [
+    "when did the ball drop in [New York] start",
+    "December 31, 1907"
+   ]
+  ],
+  "bridge": "New York",
+  "step": 2,
+  "gold": [
+   "With the Mounted Police. With the Mounted Police is a 1912 American silent short romantic thriller film written by Lloyd Lonergan. The films stars William Garwood as a Mounted Police Officer and Mignon Anderson his sweetheart.",
+   "Lloyd Lonergan. Lloyd Lonergan (March 3, 1870, Chicago, Illinois - April 6, 1937, New York City) was one of the most prolific scenario and screenwriters in American silent film.",
+   "Times Square Ball. The event was first organized by Adolph Ochs, owner of The New York Times newspaper, as a successor to a series of New Year's Eve fireworks displays he held at the building to promote its status as the new headquarters of the Times, while the ball itself was designed by Artkraft Strauss. First held on December 31, 1907, to welcome 1908, the ball drop has been held annually since, except in 1942 and 1943 in observance of wartime blackouts."
+  ],
+  "decoy": "The Catcher in the Rye. Holden Caulfield, a teenager from New York City, is living in an unspecified institution in southern California near Hollywood in 1951. Caulfield intends to live with his brother D.B, an author who Holden resents for becoming a screenwriter, after his release in one month. As he waits, Holden recalls the events of the previous Christmas."
+ },
+ {
+  "n": 25,
+  "id": "2hop__50842_71664",
+  "question": "Who is the king singing to in the show named for the person whose writings in The Federalist Papers is used to support the use of judicial review?",
+  "steps": [
+   [
+    "this person's writings in the federalist papers is used to support the use of judicial review",
+    "Hamilton"
+   ],
+   [
+    "who is the king singing to in [Hamilton]",
+    "the rebelling American colonists"
+   ]
+  ],
+  "bridge": "Hamilton",
+  "step": 1,
+  "gold": [
+   "The Federalist Papers. ``Federalist No. 10 ''is generally regarded as the most important of the 85 articles from a philosophical perspective. In it, Madison discusses the means of preventing rule by majority faction and advocates a large, commercial republic. This is complemented by`` Federalist No. 14'', in which Madison takes the measure of the United States, declares it appropriate for an extended republic, and concludes with a memorable defense of the constitutional and political creativity of the Federal Convention. In ``Federalist No. 84 '', Hamilton makes the case that there is no need to amend the Constitution by adding a Bill of Rights, insisting that the various provisions in the proposed Constitution protecting liberty amount to a`` bill of rights''. ``Federalist No. 78 '', also written by Hamilton, lays the groundwork for the doctrine of judicial review by federal courts of federal legislation or executive acts.`` Federalist No. 70'' presents Hamilton's case for a one - man chief executive. In ``Federalist No. 39 '', Madison presents the clearest exposition of what has come to be called`` Federalism''. In ``Federalist No. 51 '', Madison distills arguments for checks and balances in an essay often quoted for its justification of government as`` the greatest of all reflections on human nature.''",
+   "You'll Be Back. ``You'll Be Back ''is the seventh song from Act 1 of the musical Hamilton, based on the life of Alexander Hamilton, which premiered on Broadway in 2015. Lin - Manuel Miranda wrote both the music and lyrics to the song. It is sung by Jonathan Groff in the show's original cast recording. Within the context of the musical, it's performed by George III of the United Kingdom lamenting the anti-royal machinations of the rebelling American colonists."
+  ],
+  "decoy": "The Federalist Papers. The Federalist (later known as The Federalist Papers) is a collection of 85 articles and essays written under the pseudonym ``Publius ''by Alexander Hamilton, James Madison, and John Jay to promote the ratification of the United States Constitution. Seventy - seven of these essays were published serially in the Independent Journal, the New York Packet, and The Daily Advertiser between October 1787 and August 1788. A two - volume compilation of these and eight others was published in 1788 as The Federalist: A Collection of Essays, Written in Favour of the New Constitution, as Agreed upon by the Federal Convention, September 17, 1787. The collection was commonly known as The Federalist until the name The Federalist Papers emerged in the 20th century."
+ },
+ {
+  "n": 26,
+  "id": "2hop__108928_46285",
+  "question": "What is the location of the water lily pond by the creator of Boating on the River Epte?",
+  "steps": [
+   [
+    "Who is Boating on the River Epte by?",
+    "Claude Monet"
+   ],
+   [
+    "where is the water lily pond by [Claude Monet] located",
+    "his flower garden at his home in Giverny"
+   ]
+  ],
+  "bridge": "Claude Monet",
+  "step": 1,
+  "gold": [
+   "Boating on the River Epte. Boating on the River Epte (also known as The Canoe on the Epte) is an 1890 oil painting by French impressionist artist Claude Monet. It is currently housed at the São Paulo Museum of Art.",
+   "Water Lilies (Monet series). Water Lilies (or Nymphéas, French: (nɛ̃. fe. a)) is a series of approximately 250 oil paintings by French Impressionist Claude Monet (1840 -- 1926). The paintings depict his flower garden at his home in Giverny, and were the main focus of his artistic production during the last thirty years of his life. Many of the works were painted while Monet suffered from cataracts."
+  ],
+  "decoy": "Claude Monet. Monet's ambition of documenting the French countryside led him to adopt a method of painting the same scene many times in order to capture the changing of light and the passing of the seasons. From 1883, Monet lived in Giverny, where he purchased a house and property and began a vast landscaping project which included lily ponds that would become the subjects of his best-known works. In 1899, he began painting the water lilies, first in vertical views with a Japanese bridge as a central feature and later in the series of large-scale paintings that was to occupy him continuously for the next 20 years of his life."
+ },
+ {
+  "n": 27,
+  "id": "2hop__115616_120682",
+  "question": "The national railway that developed the USRA Heavy Mikado came to and end in which year?",
+  "steps": [
+   [
+    "Who developed USRA Heavy Mikado?",
+    "United States Railroad Administration"
+   ],
+   [
+    "Which year did [United States Railroad Administration] end?",
+    "1920"
+   ]
+  ],
+  "bridge": "United States Railroad Administration",
+  "step": 1,
+  "gold": [
+   "USRA Heavy Mikado. The USRA Heavy Mikado was a USRA standard class of steam locomotive designed under the control of the United States Railroad Administration (USRA), the nationalized railroad system in the United States during World War I. These locomotives were of 2-8-2 wheel arrangement in the Whyte notation, or 1′D1′ in UIC classification. A total of 233 locomotives were built to this plan for the USRA; postwar, it became a \"de facto\" standard design, which was built to the total of 957 locomotives including the USRA originals and all subsequent copies.",
+   "United States Railroad Administration. The United States Railroad Administration (USRA) was the name of the nationalized railroad system of the United States between December 28, 1917, and March 1st, 1920. It was possibly the largest American experiment with nationalization, and was undertaken against a background of war emergency."
+  ],
+  "decoy": "USRA Heavy Santa Fe. The USRA Heavy Santa Fe was a USRA standard class of steam locomotive designed under the control of the United States Railroad Administration, the nationalized railroad system in the United States during World War I. These locomotives were of 2-10-2 wheel arrangement in the Whyte notation, or 1′E1′ in UIC classification; this arrangement was commonly named \"Santa Fe\" in the United States. At the time, the Santa Fe was the largest non-articulated type in common use, primarily in slow drag freight duty in ore or coal service."
+ },
+ {
+  "n": 28,
+  "id": "2hop__108840_46285",
+  "question": "Where is the water lily pond by the creator of The Cliff Walk at Pourville located?",
+  "steps": [
+   [
+    "Which was the creator of The Cliff Walk at Pourville?",
+    "Claude Monet"
+   ],
+   [
+    "where is the water lily pond by [Claude Monet] located",
+    "his flower garden at his home in Giverny"
+   ]
+  ],
+  "bridge": "Claude Monet",
+  "step": 1,
+  "gold": [
+   "The Cliff Walk at Pourville. The Cliff Walk at Pourville is an 1882 painting by the French Impressionist painter Claude Monet. It currently resides at the Art Institute of Chicago. It is a landscape painting featuring two women atop a cliff above the sea.",
+   "Water Lilies (Monet series). Water Lilies (or Nymphéas, French: (nɛ̃. fe. a)) is a series of approximately 250 oil paintings by French Impressionist Claude Monet (1840 -- 1926). The paintings depict his flower garden at his home in Giverny, and were the main focus of his artistic production during the last thirty years of his life. Many of the works were painted while Monet suffered from cataracts."
+  ],
+  "decoy": "Claude Monet. Monet's ambition of documenting the French countryside led him to adopt a method of painting the same scene many times in order to capture the changing of light and the passing of the seasons. From 1883, Monet lived in Giverny, where he purchased a house and property and began a vast landscaping project which included lily ponds that would become the subjects of his best-known works. In 1899, he began painting the water lilies, first in vertical views with a Japanese bridge as a central feature and later in the series of large-scale paintings that was to occupy him continuously for the next 20 years of his life."
+ },
+ {
+  "n": 29,
+  "id": "3hop1__769887_299916_15552",
+  "question": "In what year was the death penalty suspended in the country where the MQM-105 Aquila manufacturer that employs Ben Rich is located?",
+  "steps": [
+   [
+    "Ben Rich >> employer",
+    "Lockheed"
+   ],
+   [
+    "[Lockheed] MQM-105 Aquila >> country",
+    "the United States"
+   ],
+   [
+    "In what year was the suspension of the death penalty in [the United States] ended?",
+    "1976"
+   ]
+  ],
+  "bridge": "the United States",
+  "step": 2,
+  "gold": [
+   "Ben Rich. Benjamin Robert Rich (June 18, 1925 – January 5, 1995) was an American engineer and the second Director of Lockheed's Skunk Works from 1975 to 1991, succeeding its founder, Kelly Johnson. Regarded as the \"father of stealth\", Rich was responsible for leading the development of the F-117, the first production stealth aircraft. He also worked on the F-104, U-2, A-12, SR-71, and F-22, among others.",
+   "Lockheed MQM-105 Aquila. The Lockheed MQM-105 Aquila (Eagle) was the first small battlefield drone developed in the United States during the 1970s to act as a target designator for the US Army.",
+   "Capital punishment in the United States. Capital punishment was suspended in the United States from 1972 through 1976 primarily as a result of the Supreme Court's decision in Furman v. Georgia. The last pre-Furman execution was that of Luis Monge on June 2, 1967. In this case, the court found that the death penalty was being imposed in an unconstitutional manner, on the grounds of cruel and unusual punishment in violation of the Eighth Amendment to the United States Constitution. The Supreme Court has never ruled the death penalty to be per se unconstitutional."
+  ],
+  "decoy": "Capital punishment in the United States. Four states in the modern era, Nebraska in 2008, New York and Kansas in 2004, and Massachusetts in 1984, had their statutes ruled unconstitutional by state courts. The death rows of New York and Massachusetts were disestablished, and attempts to restore the death penalty were unsuccessful. Kansas successfully appealed State v. Kleypas, the Kansas Supreme Court decision that declared the state's death penalty statute unconstitutional, to the United States Supreme Court. Nebraska's death penalty statute was rendered ineffective on February 8, 2008 when the required method, electrocution, was ruled unconstitutional by the Nebraska Supreme Court. In 2009, Nebraska enacted a bill that changed its method of execution to lethal injection."
+ },
+ {
+  "n": 30,
+  "id": "2hop__92234_46285",
+  "question": "Where is the water lily pond by the European modern painter who initiated impressionism located?",
+  "steps": [
+   [
+    "in the european modern painting who is the initiator of impressionism",
+    "Claude Monet"
+   ],
+   [
+    "where is the water lily pond by [Claude Monet] located",
+    "his flower garden at his home in Giverny"
+   ]
+  ],
+  "bridge": "Claude Monet",
+  "step": 1,
+  "gold": [
+   "Impressionism. The Impressionists faced harsh opposition from the conventional art community in France. The name of the style derives from the title of a Claude Monet work, Impression, soleil levant (Impression, Sunrise), which provoked the critic Louis Leroy to coin the term in a satirical review published in the Parisian newspaper Le Charivari.",
+   "Water Lilies (Monet series). Water Lilies (or Nymphéas, French: (nɛ̃. fe. a)) is a series of approximately 250 oil paintings by French Impressionist Claude Monet (1840 -- 1926). The paintings depict his flower garden at his home in Giverny, and were the main focus of his artistic production during the last thirty years of his life. Many of the works were painted while Monet suffered from cataracts."
+  ],
+  "decoy": "Claude Monet. Monet's ambition of documenting the French countryside led him to adopt a method of painting the same scene many times in order to capture the changing of light and the passing of the seasons. From 1883, Monet lived in Giverny, where he purchased a house and property and began a vast landscaping project which included lily ponds that would become the subjects of his best-known works. In 1899, he began painting the water lilies, first in vertical views with a Japanese bridge as a central feature and later in the series of large-scale paintings that was to occupy him continuously for the next 20 years of his life."
+ },
+ {
+  "n": 31,
+  "id": "4hop1__404363_705261_41881_22347",
+  "question": "What is the largest lake in the country bordered by The Rhine and adjacent to the country of citizenship of the composer of Aschenbrödel?",
+  "steps": [
+   [
+    "Aschenbrödel >> composer",
+    "Johann Strauss II"
+   ],
+   [
+    "[Johann Strauss II] >> country of citizenship",
+    "Austria"
+   ],
+   [
+    "The Rhine forms the border between [Austria] and what other country?",
+    "Switzerland"
+   ],
+   [
+    "What is the largest lake in [Switzerland] ?",
+    "Lake Geneva"
+   ]
+  ],
+  "bridge": "Switzerland",
+  "step": 3,
+  "gold": [
+   "Aschenbrödel. Aschenbrödel (\"Cinderella\") is a ballet written by Johann Strauss II. He had written all the principal parts of the ballet, and was intending to fill in the orchestration as time permitted. However, Strauss died in 1899, and it was finished by composer Josef Bayer in 1900.",
+   "Vienna Walzer Orchestra. The Vienna Walzer Orchestra (German: Wiener Walzer Orchester) is a chamber orchestra based in Vienna, Austria that specializes in traditional Viennese waltzes, polkas, marches and operetta arias from composers such as: J. Strauss II, F. Lehár, C.M. Ziehrer, among others. Their concerts also always include performances by ballet dancers and opera singers.",
+   "Rhine. Near Tamins-Reichenau the Anterior Rhine and the Posterior Rhine join and form the Rhine. The river makes a distinctive turn to the north near Chur. This section is nearly 86 km long, and descends from a height of 599 m to 396 m. It flows through a wide glacial alpine valley known as the Rhine Valley (German: Rheintal). Near Sargans a natural dam, only a few metres high, prevents it from flowing into the open Seeztal valley and then through Lake Walen and Lake Zurich into the river Aare. The Alpine Rhine begins in the most western part of the Swiss canton of Graubünden, and later forms the border between Switzerland to the West and Liechtenstein and later Austria to the East.",
+   "Switzerland. Switzerland lies between latitudes 45° and 48° N, and longitudes 5° and 11° E. It contains three basic topographical areas: the Swiss Alps to the south, the Swiss Plateau or Central Plateau, and the Jura mountains on the west. The Alps are a high mountain range running across the central-south of the country, comprising about 60% of the country's total area. The majority of the Swiss population live in the Swiss Plateau. Among the high valleys of the Swiss Alps many glaciers are found, totalling an area of 1,063 square kilometres (410 sq mi). From these originate the headwaters of several major rivers, such as the Rhine, Inn, Ticino and Rhône, which flow in the four cardinal directions into the whole of Europe. The hydrographic network includes several of the largest bodies of freshwater in Central and Western Europe, among which are included Lake Geneva (also called le Lac Léman in French), Lake Constance (known as Bodensee in German) and Lake Maggiore. Switzerland has more than 1500 lakes, and contains 6% of Europe's stock of fresh water. Lakes and glaciers cover about 6% of the national territory. The largest lake is Lake Geneva, in western Switzerland shared with France. The Rhône is both the main source and outflow of Lake Geneva. Lake Constance is the second largest Swiss lake and, like the Lake Geneva, an intermediate step by the Rhine at the border to Austria and Germany. While the Rhône flows into the Mediterranean Sea at the French Camarque region and the Rhine flows into the North Sea at Rotterdam in the Netherlands, about 1000 km apart, both springs are only about 22 km apart from each other in the Swiss Alps."
+  ],
+  "decoy": "Rhine. The Rhine emerges from Lake Constance, flows generally westward, as the Hochrhein, passes the Rhine Falls, and is joined by its major tributary, the river Aare. The Aare more than doubles the Rhine's water discharge, to an average of nearly 1,000 m3/s (35,000 cu ft/s), and provides more than a fifth of the discharge at the Dutch border. The Aare also contains the waters from the 4,274 m (14,022 ft) summit of Finsteraarhorn, the highest point of the Rhine basin. The Rhine roughly forms the German-Swiss border from Lake Constance with the exceptions of the canton of Schaffhausen and parts of the cantons of Zürich and Basel-Stadt, until it turns north at the so-called Rhine knee at Basel, leaving Switzerland."
+ },
+ {
+  "n": 32,
+  "id": "3hop1__108151_217516_76921",
+  "question": "What was the first underground line in the city where the artist who created the Portrait of Thomas Cromwell died?",
+  "steps": [
+   [
+    "The artwork Portrait of Thomas Cromwell was by who?",
+    "Hans Holbein"
+   ],
+   [
+    "[Hans Holbein] >> place of death",
+    "London"
+   ],
+   [
+    "what was the first underground line in [London]",
+    "City & South London Railway"
+   ]
+  ],
+  "bridge": "London",
+  "step": 2,
+  "gold": [
+   "Portrait of Thomas Cromwell. Portrait of Thomas Cromwell is a small oil painting by the German and Swiss artist Hans Holbein the Younger, usually dated to between 1532 and 1534, when Cromwell, an English lawyer and statesman who served as chief minister to King Henry VIII of England from 1532 to 1540, was around 48 years old. It is one of two portraits Holbein painted of him; the other is a tondo from a series of medallions of Tudor courtiers.",
+   "Portrait of Sir Thomas More (Holbein). The work was created during the period from 1526 when Holbein lived in London. He gained the friendship of the Dutch humanist Desiderius Erasmus, who recommended that he befriend More, then a powerful, knighted speaker at the English Parliament.",
+   "London Underground. The Underground has its origins in the Metropolitan Railway, the world's first underground railway. Opened in 1863, it is now part of the Circle, Hammersmith & City and Metropolitan lines; the first line to operate underground electric traction trains, the City & South London Railway in 1890, is now part of the Northern line. The network has expanded to 11 lines, and in 2016 -- 17 carried 1.379 billion passengers, making it the world's 11th busiest metro system. The 11 lines collectively handle approximately 4.8 million passengers a day."
+  ],
+  "decoy": "List of metro systems. This list of metro systems includes electrified rapid transit train systems worldwide. In some cases, metro systems are referred to as subways, U-Bahns or undergrounds. As of October 2014, 157 cities in 55 countries around the world host the approximately 160 metro systems that are listed here. The London Underground first opened as an ``underground railway ''in 1863 and its first electrified underground line opened in 1890, making it the world's first metro system. The metro system with the longest route length is the Shanghai Metro; the busiest one is the Beijing Subway; and the one with the most stations is the New York City Subway."
+ },
+ {
+  "n": 33,
+  "id": "2hop__318351_149236",
+  "question": "What title did the resident of Sandringham House hold?",
+  "steps": [
+   [
+    "Sandringham House >> occupant",
+    "Edward VII"
+   ],
+   [
+    "Which was the position that [Edward VII] held?",
+    "Emperor of India"
+   ]
+  ],
+  "bridge": "Edward VII",
+  "step": 1,
+  "gold": [
+   "Sandringham time. Sandringham time is the name given to the idiosyncratic alterations that King Edward VII made to the timekeeping at the royal estate of Sandringham. This time corresponds to , and was used between 1901 and 1936.",
+   "Edward VII. Edward VII (Albert Edward; 9 November 1841 – 6 May 1910) was King of the United Kingdom of Great Britain and Ireland and Emperor of India from 22 January 1901 until his death in 1910."
+  ],
+  "decoy": "George V. George V George V in 1923 King of the United Kingdom and the British Dominions, Emperor of India (more...) Reign 6 May 1910 -- 20 January 1936 Coronation 22 June 1911 Imperial Durbar 12 December 1911 Predecessor Edward VII Successor Edward VIII Prime Ministers See list (1865 - 06 - 03) 3 June 1865 Marlborough House, London 20 January 1936 (1936 - 01 - 20) (aged 70) Sandringham House, Norfolk Burial 28 January 1936 St George's Chapel, Windsor Castle Spouse Mary of Teck (m. 1893) Issue Detail Edward VIII George VI Mary, Princess Royal Prince Henry, Duke of Gloucester Prince George, Duke of Kent Prince John Full name George Frederick Ernest Albert House Windsor (from 17 July 1917) Saxe - Coburg and Gotha (until 17 July 1917) Father Edward VII Mother Alexandra of Denmark Signature Military career Service / branch Royal Navy (active service) Years of service 1877 -- 1892 (active service) Rank See list Commands held Torpedo Boat 79 HMS Thrush HMS Melampus"
+ },
+ {
+  "n": 34,
+  "id": "3hop1__709382_146811_58046",
+  "question": "When was the Parthenon built in Nashville, in the state Hello Love's performer died?",
+  "steps": [
+   [
+    "Hello Love >> performer",
+    "Hank Snow"
+   ],
+   [
+    "What city did [Hank Snow] live when he died?",
+    "Tennessee"
+   ],
+   [
+    "when was the parthenon in nashville [Tennessee] built",
+    "1897"
+   ]
+  ],
+  "bridge": "Tennessee",
+  "step": 2,
+  "gold": [
+   "Hello Love (song). \"Hello Love\" is a 1974 single by Hank Snow. \"Hello Love\" was Snow's seventh and final number one on the U.S. country singles chart, and his first number one in twelve years. The single stayed at number one for a single week and spent a total of ten weeks on the chart.",
+   "Hank Snow. Snow moved to Nashville, Tennessee, in 1949, and \"Hank Snow, the Singing Ranger\" (modified from his earlier nickname, the Yodeling Ranger), began recording for RCA Victor in the United States in 1949. His first release in the United States, \"Marriage Vow\" climbed to number ten on the country charts in the fall of 1949; However, it wasn't until he was invited to play at the Grand Ole Opry in 1950 that he gained serious significance in the United States. His second release in early 1950, \"I'm Moving On\" was the first of seven number 1 hits on the country charts. \"I'm Moving On\" stayed at the top for 21 weeks, setting the all-time record for most weeks at number 1.",
+   "Parthenon (Nashville). The Parthenon in Centennial Park, Nashville, Tennessee is a full - scale replica of the original Parthenon in Athens. It was designed by Confederate veteran William Crawford Smith and built in 1897 as part of the Tennessee Centennial Exposition."
+  ],
+  "decoy": "Nashville, Tennessee. The town of Nashville was founded by James Robertson, John Donelson, and a party of Overmountain Men in 1779, near the original Cumberland settlement of Fort Nashborough. It was named for Francis Nash, the American Revolutionary War hero. Nashville quickly grew because of its strategic location, accessibility as a port on the Cumberland River, a tributary of the Ohio River; and its later status as a major railroad center. By 1800, the city had 345 residents, including 136 African American slaves and 14 free blacks. In 1806, Nashville was incorporated as a city and became the county seat of Davidson County, Tennessee. In 1843, the city was named the permanent capital of the state of Tennessee."
+ },
+ {
+  "n": 35,
+  "id": "3hop1__35504_77886_81306",
+  "question": "Who succeeds the speaker of the body that presides over any impeachment trial of the President of the country whose flag and constitution were used as models by Liberia?",
+  "steps": [
+   [
+    "What was the Liberian flag and constitution modeled after?",
+    "the United States"
+   ],
+   [
+    "who presides over any impeachment trial of the president of [the United States]",
+    "The House"
+   ],
+   [
+    "who succeeds the speaker of the [The House] as president",
+    "President pro tempore of the Senate"
+   ]
+  ],
+  "bridge": "The House",
+  "step": 2,
+  "gold": [
+   "Liberia. The Republic of Liberia, beginning as a settlement of the American Colonization Society (ACS), declared its independence on July 26, 1847. The United States did not recognize Liberia's independence until during the American Civil War on February 5, 1862. Between January 7, 1822 and the American Civil War, more than 15,000 freed and free-born Black Americans from United States and 3,198 Afro-Caribbeans relocated to the settlement. The Black American settlers carried their culture with them to Liberia. The Liberian constitution and flag were modeled after the United States. In January 3, 1848 Joseph Jenkins Roberts, a wealthy free-born Black American from Virginia who settled in Liberia, was elected as Liberia's first president after the people proclaimed independence.",
+   "Impeachment in the United States. The proceedings unfold in the form of a trial, with each side having the right to call witnesses and perform cross-examinations. The House members, who are given the collective title of managers during the course of the trial, present the prosecution case, and the impeached official has the right to mount a defense with his own attorneys as well. Senators must also take an oath or affirmation that they will perform their duties honestly and with due diligence. After hearing the charges, the Senate usually deliberates in private. The Constitution requires a two thirds super majority to convict a person being impeached.",
+   "United States presidential line of succession. The United States presidential line of succession is the order in which persons may become or act as President of the United States if the incumbent President becomes incapacitated, dies, resigns, or is removed from office (by impeachment by the House of Representatives and subsequent conviction by the Senate). The line of succession is set by the United States Constitution and the Presidential Succession Act of 1947 as subsequently amended to include newly created cabinet offices. The succession follows the order of Vice President, Speaker of the House of Representatives, President pro tempore of the Senate, and then the heads of federal executive departments who form the Cabinet of the United States. The Cabinet currently has fifteen members, beginning with the Secretary of State, and followed by the rest in the order of their positions' creation. Those heads of department who are ineligible to act as President are also ineligible to succeed the President by succession, for example most commonly if they are not a natural - born U.S. citizen."
+  ],
+  "decoy": "United States Senate. The House of Representatives has impeached sixteen officials, of whom seven were convicted. (One resigned before the Senate could complete the trial.) Only two presidents of the United States have ever been impeached: Andrew Johnson in 1868 and Bill Clinton in 1998. Both trials ended in acquittal; in Johnson's case, the Senate fell one vote short of the two-thirds majority required for conviction."
+ },
+ {
+  "n": 36,
+  "id": "2hop__14241_16154",
+  "question": "How did many multiracial individuals, of the nation that started making an unlicensed version of the 40mm at the beginning of WWII, attain social and economic advantages?",
+  "steps": [
+   [
+    "Who started making an unlicensed version of the 40mm at the beginning of the war?",
+    "Americans"
+   ],
+   [
+    "How did many multiracial [Americans] attain social and economic advantages?",
+    "Many of majority European ancestry and appearance \"married white\" and assimilated into white society"
+   ]
+  ],
+  "bridge": "Americans",
+  "step": 1,
+  "gold": [
+   "Anti-aircraft warfare. The British had already arranged licence building of the Bofors 40 mm, and introduced these into service. These had the power to knock down aircraft of any size, yet were light enough to be mobile and easily swung. The gun became so important to the British war effort that they even produced a movie, The Gun, that encouraged workers on the assembly line to work harder. The Imperial measurement production drawings the British had developed were supplied to the Americans who produced their own (unlicensed) copy of the 40 mm at the start of the war, moving to licensed production in mid-1941.",
+   "Multiracial Americans. Americans with Sub-Saharan African ancestry for historical reasons: slavery, partus sequitur ventrem, one-eighth law, the one-drop rule of 20th-century legislation, have frequently been classified as black (historically) or African American, even if they have significant European American or Native American ancestry. As slavery became a racial caste, those who were enslaved and others of any African ancestry were classified by what is termed \"hypodescent\" according to the lower status ethnic group. Many of majority European ancestry and appearance \"married white\" and assimilated into white society for its social and economic advantages, such as generations of families identified as Melungeons, now generally classified as white but demonstrated genetically to be of European and sub-Saharan African ancestry."
+  ],
+  "decoy": "Multiracial Americans. Multiracial Americans are Americans who have mixed ancestry of \"two or more races\". The term may also include Americans of mixed-race ancestry who self-identify with just one group culturally and socially (cf. the one-drop rule). In the 2010 US census, approximately 9 million individuals, or 2.9% of the population, self-identified as multiracial. There is evidence that an accounting by genetic ancestry would produce a higher number, but people live according to social and cultural identities, not DNA. Historical reasons, including slavery creating a racial caste and the European-American suppression of Native Americans, often led people to identify or be classified by only one ethnicity, generally that of the culture in which they were raised. Prior to the mid-20th century, many people hid their multiracial heritage because of racial discrimination against minorities. While many Americans may be biologically multiracial, they often do not know it or do not identify so culturally, any more than they maintain all the differing traditions of a variety of national ancestries."
+ },
+ {
+  "n": 37,
+  "id": "3hop1__103886_157955_87543",
+  "question": "Who is the current prime minister of the nation whose invasion of the country that Yussef Al-Suwayed was from resulted in U.S. military action?",
+  "steps": [
+   [
+    "Where was Yussef Al-Suwayed from?",
+    "Kuwait"
+   ],
+   [
+    "What country's invasion of [Kuwait] resulted in U.S. military action?",
+    "Iraq"
+   ],
+   [
+    "who is the current prime minister of [Iraq]",
+    "Haider al - Abadi"
+   ]
+  ],
+  "bridge": "Iraq",
+  "step": 2,
+  "gold": [
+   "Yussef Al-Suwayed. Yussef Al-Suwayed (born 20 September 1958) is a Kuwaiti football midfielder who played for Kuwait in the 1982 FIFA World Cup. He also played for Kazma Sporting Club.",
+   "Gulf War. Although there were human rights abuses committed in Kuwait by the invading Iraqi military, the alleged incidents that received the most publicity in the US were fabrications of the public relations firm hired by the government of Kuwait to influence US opinion in favor of military intervention. Shortly after Iraq's invasion of Kuwait, the organization Citizens for a Free Kuwait was formed in the US. It hired the public relations firm Hill & Knowlton for about $11 million, paid by Kuwait's government.Among many other means of influencing US opinion, such as distributing books on Iraqi atrocities to US soldiers deployed in the region, \"Free Kuwait\" T-shirts and speakers to college campuses, and dozens of video news releases to television stations, the firm arranged for an appearance before a group of members of the US Congress in which a young woman identifying herself as a nurse working in the Kuwait City hospital described Iraqi soldiers pulling babies out of incubators and letting them die on the floor.The story helped tip both the public and Congress towards a war with Iraq: six Congressmen said the testimony was enough for them to support military action against Iraq and seven Senators referenced the testimony in debate. The Senate supported the military actions in a 52–47 vote. However, a year after the war, this allegation was revealed to be a fabrication. The young woman who had testified was found to be a member of Kuwait's Royal Family, in fact the daughter of Kuwait's ambassador to the US. She hadn't lived in Kuwait during the Iraqi invasion.",
+   "Prime Minister of Iraq. The Prime Minister of Iraq is Iraq's head of government. The Prime Minister was originally an appointed office, subsidiary to the head of state, and the nominal leader of the Iraqi parliament. Under the newly adopted constitution the Prime Minister is to be the country's active executive authority. Nouri al - Maliki (formerly Jawad al - Maliki) was selected to be Prime Minister on 21 April 2006. On 14 August 2014 al - Maliki agreed to step down as prime minister of Iraq to allow Haider al - Abadi to take his place."
+  ],
+  "decoy": "Tawfiq al-Suwaidi. Tawfiq al-Suwaidi (; May 11, 1892 – October 15, 1968) was an Iraqi politician who served as 5th Prime Minister of Iraq on three occasions stretching from 1929 to 1950."
+ },
+ {
+  "n": 38,
+  "id": "2hop__115618_120682",
+  "question": "Which year did the developer of USRA Light Mikado end?",
+  "steps": [
+   [
+    "Who developed USRA Light Mikado?",
+    "United States Railroad Administration"
+   ],
+   [
+    "Which year did [United States Railroad Administration] end?",
+    "1920"
+   ]
+  ],
+  "bridge": "United States Railroad Administration",
+  "step": 1,
+  "gold": [
+   "USRA Light Mikado. The USRA Light Mikado was a USRA standard class of steam locomotive designed under the control of the United States Railroad Administration, the nationalized railroad system in the United States during World War I. This was the standard light freight locomotive of the USRA types, and was of 2-8-2 wheel arrangement in the Whyte notation, or 1′D1′ in UIC classification.",
+   "United States Railroad Administration. The United States Railroad Administration (USRA) was the name of the nationalized railroad system of the United States between December 28, 1917, and March 1st, 1920. It was possibly the largest American experiment with nationalization, and was undertaken against a background of war emergency."
+  ],
+  "decoy": "USRA Heavy Mikado. The USRA Heavy Mikado was a USRA standard class of steam locomotive designed under the control of the United States Railroad Administration (USRA), the nationalized railroad system in the United States during World War I. These locomotives were of 2-8-2 wheel arrangement in the Whyte notation, or 1′D1′ in UIC classification. A total of 233 locomotives were built to this plan for the USRA; postwar, it became a \"de facto\" standard design, which was built to the total of 957 locomotives including the USRA originals and all subsequent copies."
+ },
+ {
+  "n": 39,
+  "id": "2hop__142843_412088",
+  "question": "What was the name of the house where the musician on Olé Coltrane was living?",
+  "steps": [
+   [
+    "Which performer released Olé Coltrane?",
+    "John Coltrane"
+   ],
+   [
+    "[John Coltrane] >> residence",
+    "John Coltrane Home"
+   ]
+  ],
+  "bridge": "John Coltrane",
+  "step": 1,
+  "gold": [
+   "Olé Coltrane. Olé Coltrane is the ninth album by jazz musician John Coltrane, released in 1961 on Atlantic Records, catalogue SD 1373. The album was recorded at A&R Studios in New York, and was the last of Coltrane's Atlantic albums to be made under his own supervision.",
+   "John Coltrane Home. The John Coltrane Home is a house in the Dix Hills neighborhood of Huntington, Suffolk County, New York, where saxophonist John Coltrane lived from 1964 until his death in 1967. It was in this home that he composed \"A Love Supreme\"."
+  ],
+  "decoy": "Settin' the Pace. Settin' the Pace is an album credited to jazz musician John Coltrane, released in 1961 on Prestige Records, catalogue 7213. It is assembled from unissued results of a single recording session at the studio of Rudy Van Gelder in Hackensack, New Jersey in 1958. Coltrane on tenor saxophone is accompanied by the Red Garland Trio with Garland on piano, Paul Chambers on bass, and Art Taylor on drums. With Garland and Chambers Coltrane had played together since at least October 1955 in Miles Davis' band. With Art Taylor they were part of the \"Tenor Conclave\" recordings in September 1956. As a quartet they had already recorded two albums for Prestige, \"John Coltrane with the Red Garland Trio\" and \"Soultrane\". The material the quartet recorded on this session were extended interpretations of three popular songs not played by jazz musicians before, and \"Little Melonae\", a classic bebop tune written by Jackie McLean."
+ },
+ {
+  "n": 40,
+  "id": "3hop1__52213_751642_160613",
+  "question": "What is Kang seeking to use against the country of citizenship of the only member of the Apollo 11 who did not walk on the moon?",
+  "steps": [
+   [
+    "who was the only member of the apollo 11 moon expedition who did not walk on the moon",
+    "Michael Collins"
+   ],
+   [
+    "[Michael Collins] >> country of citizenship",
+    "the United States"
+   ],
+   [
+    "What is Kang seeking to use against [the United States] ?",
+    "American nuclear weapons"
+   ]
+  ],
+  "bridge": "the United States",
+  "step": 2,
+  "gold": [
+   "Michael Collins (astronaut). Michael Collins (born October 31, 1930) (Major General, USAF, Ret.) is an American former astronaut and test pilot. Selected as part of the third group of fourteen astronauts in 1963, he flew into space twice. His first spaceflight was on Gemini 10, in which he and Command Pilot John Young performed two rendezvous with different spacecraft and undertook two extra-vehicular activities (EVAs, also known as spacewalks). His second spaceflight was as the Command Module Pilot for Apollo 11. While he stayed in orbit around the Moon, Neil Armstrong and Buzz Aldrin left in the Lunar Module to make the first manned landing on its surface. He is one of 24 people to have flown to the Moon.",
+   "Michael Collins (astronaut). Michael Collins (born October 31, 1930) is a former American astronaut, test pilot and major general of the United States Air Force Reserves. Selected as part of the third group of fourteen astronauts in 1963, he flew into space twice. His first spaceflight was on Gemini 10, in which he and Command Pilot John Young performed orbital rendezvous with two different spacecraft and undertook two extravehicular activities (EVAs, also known as spacewalks). His second spaceflight was as the command module pilot for Apollo 11. While he stayed in orbit around the Moon, Neil Armstrong and Buzz Aldrin left in the Apollo Lunar Module to make the first crewed landing on its surface.",
+   "Olympus Has Fallen. Kang seeks to use Asher's hostage status as leverage to force U.S. officials to withdraw the Seventh Fleet and U.S. forces from the Korean Peninsula, thus removing American opposition to a North Korean invasion of South Korea. He also seeks to destroy the American nuclear weapons stockpile by detonating them in their respective silos across the country, turning the United States into an irradiated wasteland. To accomplish this, he requires the access codes to a system called Cerberus, which are held by three top government officials, including the President, all of whom are inside the bunker. Asher orders the other two officials to reveal their codes to save their lives, certain that he will not give up his code."
+  ],
+  "decoy": "Apollo 16. Apollo 16 was the tenth crewed mission in the United States Apollo space program, the fifth and second-to-last to land on the Moon, and the second to land in the lunar highlands. The second of the so-called \"J missions,\" it was crewed by Commander John Young, Lunar Module Pilot Charles Duke and Command Module Pilot Ken Mattingly. Launched from the Kennedy Space Center in Florida at 12:54 PM EST on April 16, 1972, the mission lasted 11 days, 1 hour, and 51 minutes, and concluded at 2:45 PM EST on April 27."
+ },
+ {
+  "n": 41,
+  "id": "3hop2__29467_132151_73594",
+  "question": "How did the country where Goa is located launch Mangalyaan to the planet where Niger Vallis is found?",
+  "steps": [
+   [
+    "Where was Goa?",
+    "India"
+   ],
+   [
+    "Where is Niger Vallis found?",
+    "Mars"
+   ],
+   [
+    "[India] 's mangalyaan was sent to the [Mars] by launching",
+    "a Polar Satellite Launch Vehicle (PSLV) rocket C25"
+   ]
+  ],
+  "bridge": "Mars",
+  "step": 2,
+  "gold": [
+   "Samurai. In December 1547, Francis was in Malacca (Malaysia) waiting to return to Goa (India) when he met a low-ranked samurai named Anjiro (possibly spelled \"Yajiro\"). Anjiro was not an intellectual, but he impressed Xavier because he took careful notes of everything he said in church. Xavier made the decision to go to Japan in part because this low-ranking samurai convinced him in Portuguese that the Japanese people were highly educated and eager to learn. They were hard workers and respectful of authority. In their laws and customs they were led by reason, and, should the Christian faith convince them of its truth, they would accept it en masse.",
+   "Niger Vallis. Niger Vallis is a valley on Mars that appears to have been carved by water. It has been identified as an outflow channel. It merges with Dao Vallis which runs southwestward into Hellas Planitia from the volcanic Hadriacus Mons. Like Dao, it was formed around the Late Noachian and Early Hesperian Epochs. It is named after the Niger River in Africa.",
+   "Mars Orbiter Mission. The Mars Orbiter Mission probe lifted - off from the First Launch Pad at Satish Dhawan Space Centre (Sriharikota Range SHAR), Andhra Pradesh, using a Polar Satellite Launch Vehicle (PSLV) rocket C25 at 09: 08 UTC on 5 November 2013. The launch window was approximately 20 days long and started on 28 October 2013. The MOM probe spent about a month in Earth orbit, where it made a series of seven apogee - raising orbital manoeuvres before trans - Mars injection on 30 November 2013 (UTC). After a 298 - day transit to Mars, it was successfully inserted into Mars orbit on 24 September 2014."
+  ],
+  "decoy": "Reull Vallis. Reull Vallis is a valley on Mars that appears to have been carved by water. It runs westward into Hellas Planitia. It is named after the Gaelic word for planet. It is found in the Hellas quadrangle."
+ },
+ {
+  "n": 42,
+  "id": "3hop1__225129_732754_13793",
+  "question": "Until the 18th century, on what day was the Annunciation traditionally celebrated in the country where the screenwriter of Battle of the Damned holds citizenship?",
+  "steps": [
+   [
+    "Battle of the Damned >> screenwriter",
+    "Christopher Hatton"
+   ],
+   [
+    "[Christopher Hatton] >> country of citizenship",
+    "England"
+   ],
+   [
+    "On what day was the Annunciation tradtionally celebrated in [England] until the 18th century?",
+    "New Year's Day"
+   ]
+  ],
+  "bridge": "England",
+  "step": 2,
+  "gold": [
+   "Battle of the Damned. Battle of the Damned is a 2013 American science fiction film written, produced and directed by Christopher Hatton. The film stars Dolph Lundgren, Melanie Zanetti, Matt Doran and David Field. Following a deadly viral outbreak, private soldier Max Gatling (Lundgren) leads a handful of survivors and a team of robots in a fight against an army of the dead.",
+   "Christopher Hatton. Sir Christopher Hatton KG (1540 – 20 November 1591) was an English politician, Lord Chancellor of England and a favourite of Elizabeth I of England.",
+   "Mary, mother of Jesus. Mary's special position within God's purpose of salvation as \"God-bearer\" (Theotokos) is recognised in a number of ways by some Anglican Christians. All the member churches of the Anglican Communion affirm in the historic creeds that Jesus was born of the Virgin Mary, and celebrates the feast days of the Presentation of Christ in the Temple. This feast is called in older prayer books the Purification of the Blessed Virgin Mary on February 2. The Annunciation of our Lord to the Blessed Virgin on March 25 was from before the time of Bede until the 18th century New Year's Day in England. The Annunciation is called the \"Annunciation of our Lady\" in the 1662 Book of Common Prayer. Anglicans also celebrate in the Visitation of the Blessed Virgin on 31 May, though in some provinces the traditional date of July 2 is kept. The feast of the St. Mary the Virgin is observed on the traditional day of the Assumption, August 15. The Nativity of the Blessed Virgin is kept on September 8."
+  ],
+  "decoy": "The Annunciation, with Saint Emidius. The Annunciation, with Saint Emidius is an altarpiece by Italian artist Carlo Crivelli showing an artistic adaptation of the Annunciation. The altarpiece was painted for the Church of SS. Annunziata in the Italian town of Ascoli Piceno, in the region of Marche, to celebrate the self-government granted to the town in 1482 by Pope Sixtus IV. The painting was removed to the Pinacoteca di Brera in Milan in 1811, but passed to Auguste-Louis de Sivry in 1820, and had reached England by the mid-19th century. It has been housed in the National Gallery in London since it was donated by Henry Labouchere, 1st Baron Taunton in 1864."
+ },
+ {
+  "n": 43,
+  "id": "2hop__115731_120682",
+  "question": "In what year was the termination of the company that worked on USRA Light Pacific?",
+  "steps": [
+   [
+    "Who worked on USRA Light Pacific?",
+    "United States Railroad Administration"
+   ],
+   [
+    "Which year did [United States Railroad Administration] end?",
+    "1920"
+   ]
+  ],
+  "bridge": "United States Railroad Administration",
+  "step": 1,
+  "gold": [
+   "USRA Light Pacific. The USRA Light Pacific was a USRA standard class of steam locomotive designed under the control of the United States Railroad Administration, the nationalized railroad system in the United States during World War I. This was the standard light passenger locomotive of the USRA types, and was 4-6-2 wheel arrangement in the Whyte notation, or 2′C1′ in UIC classification.",
+   "United States Railroad Administration. The United States Railroad Administration (USRA) was the name of the nationalized railroad system of the United States between December 28, 1917, and March 1st, 1920. It was possibly the largest American experiment with nationalization, and was undertaken against a background of war emergency."
+  ],
+  "decoy": "USRA Heavy Mikado. The USRA Heavy Mikado was a USRA standard class of steam locomotive designed under the control of the United States Railroad Administration (USRA), the nationalized railroad system in the United States during World War I. These locomotives were of 2-8-2 wheel arrangement in the Whyte notation, or 1′D1′ in UIC classification. A total of 233 locomotives were built to this plan for the USRA; postwar, it became a \"de facto\" standard design, which was built to the total of 957 locomotives including the USRA originals and all subsequent copies."
+ },
+ {
+  "n": 44,
+  "id": "3hop2__29467_132159_73594",
+  "question": "what launched the probe to planet with Olympia Undae from the country containing Goa?",
+  "steps": [
+   [
+    "Where was Goa?",
+    "India"
+   ],
+   [
+    "Where is Olympia Undae found?",
+    "Mars"
+   ],
+   [
+    "[India] 's mangalyaan was sent to the [Mars] by launching",
+    "a Polar Satellite Launch Vehicle (PSLV) rocket C25"
+   ]
+  ],
+  "bridge": "Mars",
+  "step": 2,
+  "gold": [
+   "Samurai. In December 1547, Francis was in Malacca (Malaysia) waiting to return to Goa (India) when he met a low-ranked samurai named Anjiro (possibly spelled \"Yajiro\"). Anjiro was not an intellectual, but he impressed Xavier because he took careful notes of everything he said in church. Xavier made the decision to go to Japan in part because this low-ranking samurai convinced him in Portuguese that the Japanese people were highly educated and eager to learn. They were hard workers and respectful of authority. In their laws and customs they were led by reason, and, should the Christian faith convince them of its truth, they would accept it en masse.",
+   "Olympia Undae. Olympia Undae is a vast dune field in the north polar region of the planet Mars. It consists of a broad \"sand sea\" or erg that partly rings the north polar plateau (Planum Boreum) from about 120° to 240°E longitude and 78° to 83°N latitude. Stretching about across and covering an area of 470,000 km, Olympia Undae is the largest continuous dune field on Mars. It is similar in size to the Rub' Al Khali in the Arabian Peninsula, the largest active erg on Earth.",
+   "Mars Orbiter Mission. The Mars Orbiter Mission probe lifted - off from the First Launch Pad at Satish Dhawan Space Centre (Sriharikota Range SHAR), Andhra Pradesh, using a Polar Satellite Launch Vehicle (PSLV) rocket C25 at 09: 08 UTC on 5 November 2013. The launch window was approximately 20 days long and started on 28 October 2013. The MOM probe spent about a month in Earth orbit, where it made a series of seven apogee - raising orbital manoeuvres before trans - Mars injection on 30 November 2013 (UTC). After a 298 - day transit to Mars, it was successfully inserted into Mars orbit on 24 September 2014."
+  ],
+  "decoy": "Mars Orbiter Mission. The Mars Orbiter Mission (MOM), also called Mangalyaan (``Mars - craft '', from Sanskrit: मंगल mangala,`` Mars'' and यान yāna, ``craft, vehicle ''), is a space probe orbiting Mars since 24 September 2014. It was launched on 5 November 2013 by the Indian Space Research Organisation (ISRO). It is India's first interplanetary mission and ISRO has also become the fourth space agency to reach Mars, after the Soviet space program, NASA, and the European Space Agency. It is the first Asian nation to reach Mars orbit, and the first nation in the world to do so in its first attempt."
+ },
+ {
+  "n": 45,
+  "id": "3hop1__655498_805015_48308",
+  "question": "During WWII, when did America declare war on the country that has railway stations in the place where Princess Sophie of Saxe-Hildburghausen died?",
+  "steps": [
+   [
+    "Princess Sophie of Saxe-Hildburghausen >> place of death",
+    "Coburg"
+   ],
+   [
+    "Railway stations in [Coburg] >> country",
+    "Germany"
+   ],
+   [
+    "when did america declare war on [Germany] in ww2",
+    "11 December 1941"
+   ]
+  ],
+  "bridge": "Germany",
+  "step": 2,
+  "gold": [
+   "Princess Sophie of Saxe-Hildburghausen. Princess Sophie of Saxe-Hildburghausen (Ernestine Friederike Sophie; 22 February 1760, Hildburghausen – 28 October 1776, Coburg), was a Princess of Saxe-Hildburghausen by birth, and by marriage she became the Hereditary Princess of Saxe-Coburg-Saalfeld.",
+   "Railway stations in Coburg. There are six railway stations in the town of Coburg in Bavaria, southern Germany. These include: two passenger stations, three halts and one goods station.",
+   "German declaration of war against the United States. On 11 December 1941, four days after the Japanese attack on Pearl Harbor and the United States declaration of war against the Japanese Empire, Nazi Germany declared war against the United States, in response to what was claimed to be a series of provocations by the United States government when the US was still officially neutral during World War II. The decision to declare war was made by Adolf Hitler, apparently offhand, almost without consultation. Later that day, the United States declared war on Germany."
+  ],
+  "decoy": "Salzwedel station. Salzwedel station was built in 1870 during the construction of the Stendal–Uelzen railway (part of the America Line from Berlin to Bremen and Bremerhaven) by the Magdeburg-Halberstadt Railway Company. Railways formerly ran in seven directions from Salzwedel station or Salzwedel Neustadt station (which lay to the immediate east), as the table below shows. A locomotive depot (Bahnbetriebswerk) was built directly next to it in order to service these routes. During the Second World War, the station area was destroyed in an air raid on 22 February 1945, which caused about 300 deaths. Of the seven lines, only the Stendal–Uelzen railway remain. During the division of Germany the line was cut at the border, but continuous operations were restored on 19 December 1999. It has been extensively modernised since reunification and electrified so that it can be used an alternative route for Intercity-Express train from Berlin to Hamburg."
+ },
+ {
+  "n": 46,
+  "id": "2hop__465344_639206",
+  "question": "What conflict did the 55th Infantry Division from the part Holmes, Lancashire is located in participate in?",
+  "steps": [
+   [
+    "Holmes, Lancashire >> located in the administrative territorial entity",
+    "West Lancashire"
+   ],
+   [
+    "55th ([West Lancashire] ) Infantry Division >> conflict",
+    "World War I"
+   ]
+  ],
+  "bridge": "West Lancashire",
+  "step": 1,
+  "gold": [
+   "Holmes, Lancashire. Holmes is a hamlet in West Lancashire, England. It is adjacent to the larger village of Mere Brow, which is between the much larger villages of Banks to the west and Tarleton to the east. It is directly situated on the A565 road, which gives the village good links with Preston, Southport and Liverpool. Historically, the village was an agricultural settlement, due to the excellent soil, and farming is still important.",
+   "199th (Manchester) Brigade. The 199th (2/1st Manchester) Brigade was an infantry brigade formation of the British Army that saw active service during the Great War as part of 66th (2nd East Lancashire) Division and was reformed as 199th Infantry Brigade in World War II, serving with 55th (West Lancashire) Infantry Division until August 1944 when it was redesignated 166th Infantry Brigade."
+  ],
+  "decoy": "164th (North Lancashire) Brigade. The 164th (North Lancashire) Brigade was an infantry brigade of the British Army that saw active service in World War I and remained in the United Kingdom throughout World War II, now as the 164th Infantry Brigade. Throughout both wars the brigade was part of the 55th (West Lancashire) Division."
+ },
+ {
+  "n": 47,
+  "id": "2hop__53479_576533",
+  "question": "Who is the spouse of the actress who plays the fairy godmother in the new Cinderella?",
+  "steps": [
+   [
+    "who plays the fairy godmother in the new cinderella",
+    "Helena Bonham Carter"
+   ],
+   [
+    "[Helena Bonham Carter] >> spouse",
+    "Tim Burton"
+   ]
+  ],
+  "bridge": "Helena Bonham Carter",
+  "step": 1,
+  "gold": [
+   "Cinderella (2015 Disney film). Cate Blanchett as Stepmother, also known as Lady Tremaine Lily James as Cinderella, also known as Ella Eloise Webb as a young Ella Richard Madden as Prince, also known as Kit Helena Bonham Carter as Fairy Godmother Nonso Anozie as Captain Stellan Skarsgård as Grand Duke Sophie McShera as Drisella Holliday Grainger as Anastasia Derek Jacobi as King Ben Chaplin as Ella's father Hayley Atwell as Ella's mother Rob Brydon as Master Phineus Jana Perez as Princess Chelina of Zaragosa Alex Macqueen as Royal Crier",
+   "Planet of the Apes (2001 film). Planet of the Apes is a 2001 American science fiction film directed by Tim Burton and starring Mark Wahlberg, Tim Roth, Helena Bonham Carter, Michael Clarke Duncan, Paul Giamatti, and Estella Warren. The sixth film produced in the \"Planet of the Apes\" franchise, it was loosely adapted from Pierre Boulle's 1963 novel of the same name and the 1968 film version. It tells the story of astronaut Leo Davidson crash-landing on a planet inhabited by intelligent apes. The apes treat humans as slaves, but with the help of an ape named Ari, Leo starts a rebellion."
+  ],
+  "decoy": "Helena Bonham Carter. Bonham Carter began her film career playing the title character in Lady Jane (1986), and playing Lucy Honeychurch in A Room with a View (1985). Her other film roles include Ophelia in Hamlet (1990), Where Angels Fear to Tread (1991), Howards End (1992), Elizabeth Lavenza in Mary Shelley's Frankenstein (1994), Woody Allen's Mighty Aphrodite (1995), Marla Singer in Fight Club (1999), Bellatrix Lestrange in the Harry Potter series (2007 -- 11), Skynet in Terminator Salvation (2009), Miss Havisham in Great Expectations (2012), Madame Thénardier in Les Misérables (2012), the Fairy Godmother in Cinderella (2015) and Rose Weil in Ocean's 8 (2018). She has frequently collaborated with director Tim Burton; in Planet of the Apes (2001), Big Fish (2003), Corpse Bride (2005), Charlie and the Chocolate Factory (2005), Sweeney Todd: The Demon Barber of Fleet Street (2007), Dark Shadows (2012), and playing the Red Queen in Alice in Wonderland (2010) and its sequel Alice Through the Looking Glass (2016). Her other television films include A Pattern of Roses (1983), Fatal Deception: Mrs. Lee Harvey Oswald (1993), Live from Baghdad (2002), Toast (2010), and Burton & Taylor (2013)."
+ },
+ {
+  "n": 48,
+  "id": "3hop1__720134_671680_35371",
+  "question": "How long did the Great Irish Famine cause a population decline in the country of citizenship of the performer of Paddy on the Road?",
+  "steps": [
+   [
+    "Paddy on the Road >> performer",
+    "Christy Moore"
+   ],
+   [
+    "[Christy Moore] >> country of citizenship",
+    "Ireland"
+   ],
+   [
+    "How long did the Great Irish Famine cause a population decline in [Ireland] ?",
+    "century-long population decline"
+   ]
+  ],
+  "bridge": "Ireland",
+  "step": 2,
+  "gold": [
+   "Paddy on the Road. Paddy on the Road is the debut album by Irish folk musician Christy Moore, released in 1969. The album was produced and co-written by Dominic Behan. Steve Benbow organised the backing musicians and was responsible for the arrangements and conducting.",
+   "Listen (Christy Moore album). Listen is an album by Irish folk singer Christy Moore, released in Ireland on 17 April 2009 by Columbia Records. Recorded with long-time accompanist Declan Sinnott, it is his first studio album since 2005's \"Burning Times\". The album debuted at number one on the Irish Albums Chart.",
+   "British Isles. The population of England rose rapidly during the 19th and 20th centuries whereas the populations of Scotland and Wales have shown little increase during the 20th century, with the population of Scotland remaining unchanged since 1951. Ireland for most of its history comprised a population proportionate to its land area (about one third of the total population). However, since the Great Irish Famine, the population of Ireland has fallen to less than one tenth of the population of the British Isles. The famine, which caused a century-long population decline, drastically reduced the Irish population and permanently altered the demographic make-up of the British Isles. On a global scale, this disaster led to the creation of an Irish diaspora that numbers fifteen times the current population of the island."
+  ],
+  "decoy": "Queen Victoria. In 1845, Ireland was hit by a potato blight. In the next four years over a million Irish people died and another million emigrated in what became known as the Great Famine. In Ireland, Victoria was labelled \"The Famine Queen\". She personally donated £2,000 to famine relief, more than any other individual donor, and also supported the Maynooth Grant to a Roman Catholic seminary in Ireland, despite Protestant opposition. The story that she donated only £5 in aid to the Irish, and on the same day gave the same amount to Battersea Dogs Home, was a myth generated towards the end of the 19th century."
+ },
+ {
+  "n": 49,
+  "id": "2hop__132595_78066",
+  "question": "When did the company that built Ramblin' Wreck start making mustangs?",
+  "steps": [
+   [
+    "What company built Ramblin' Wreck?",
+    "Ford"
+   ],
+   [
+    "what was the first year [Ford] made mustangs",
+    "1962"
+   ]
+  ],
+  "bridge": "Ford",
+  "step": 1,
+  "gold": [
+   "Ramblin' Wreck. The Ramblin' Wreck from Georgia Tech is the 1930 Ford Model A Sport coupe that serves as the official mascot of the student body at the Georgia Institute of Technology. The Wreck is present at all major sporting events and student body functions. Its most noticeable role is leading the football team into Bobby Dodd Stadium at Historic Grant Field, a duty which the Wreck has performed since 1961. The Ramblin' Wreck is mechanically and financially maintained on campus by students in Ramblin' Reck Club.",
+   "Ford Mustang. The Ford Mustang is an American car manufactured by Ford. It was originally based on the platform of the second generation North American Ford Falcon, a compact car. The original 1962 Ford Mustang I two - seater concept car had evolved into the 1963 Mustang II four - seater concept car which Ford used to pretest how the public would take interest in the first production Mustang. The 1963 Mustang II concept car was designed with a variation of the production model's front and rear ends with a roof that was 2.7 inches shorter. Introduced early on April 17, 1964 (16 days after the Plymouth Barracuda), and thus dubbed as a ``19641⁄2 ''by Mustang fans, the 1965 Mustang was the automaker's most successful launch since the Model A. The Mustang has undergone several transformations to its current sixth generation."
+  ],
+  "decoy": "Ford Mustang (third generation). The third - generation Mustang was produced by Ford from 1978 until 1993. Built on Ford's Fox platform (and thus commonly referred to as the ``Fox ''or`` Foxbody'' Mustang), it evolved through a number of sub-models, trim levels, and drivetrain combinations during its production life. It underwent updates for 1987, and for a time seemed destined for replacement with a front - wheel drive Mazda platform. However, company executives were swayed by consumer opinion and the rear - wheel drive Mustang stayed, while the front wheel drive version was renamed the Ford Probe. Enthusiasts group the generation into two segments: the 1979 - 1986 cars, with their quad headlight arrangement, and the 1987 - 1993 cars, with their aerodynamic composite headlamps and front fascia styling. Production ended with the introduction of the fourth - generation Mustang (SN - 95) for the 1994 model year."
+ },
+ {
+  "n": 50,
+  "id": "3hop2__29467_132011_73594",
+  "question": "The Mangalyaan of the country Goa is located was sent to the planet Bahram Vallis is found by launching what?",
+  "steps": [
+   [
+    "Where was Goa?",
+    "India"
+   ],
+   [
+    "Where is Bahram Vallis found?",
+    "Mars"
+   ],
+   [
+    "[India] 's mangalyaan was sent to the [Mars] by launching",
+    "a Polar Satellite Launch Vehicle (PSLV) rocket C25"
+   ]
+  ],
+  "bridge": "Mars",
+  "step": 2,
+  "gold": [
+   "Samurai. In December 1547, Francis was in Malacca (Malaysia) waiting to return to Goa (India) when he met a low-ranked samurai named Anjiro (possibly spelled \"Yajiro\"). Anjiro was not an intellectual, but he impressed Xavier because he took careful notes of everything he said in church. Xavier made the decision to go to Japan in part because this low-ranking samurai convinced him in Portuguese that the Japanese people were highly educated and eager to learn. They were hard workers and respectful of authority. In their laws and customs they were led by reason, and, should the Christian faith convince them of its truth, they would accept it en masse.",
+   "Bahram Vallis. Bahram Vallis is an ancient river valley in the Lunae Palus quadrangle of Mars at 20.7° north latitude and 57.5° west longitude. It is about 302 km long and was named after the word for 'Mars' in Persian. Bahram Vallis is located midway between Vedra Valles and lower Kasei Valles. It is basically a single trunk valley, with scalloped walls in some places. The presence of streamlined erosional features on its floor shows that fluid was involved with its formation.",
+   "Mars Orbiter Mission. The Mars Orbiter Mission probe lifted - off from the First Launch Pad at Satish Dhawan Space Centre (Sriharikota Range SHAR), Andhra Pradesh, using a Polar Satellite Launch Vehicle (PSLV) rocket C25 at 09: 08 UTC on 5 November 2013. The launch window was approximately 20 days long and started on 28 October 2013. The MOM probe spent about a month in Earth orbit, where it made a series of seven apogee - raising orbital manoeuvres before trans - Mars injection on 30 November 2013 (UTC). After a 298 - day transit to Mars, it was successfully inserted into Mars orbit on 24 September 2014."
+  ],
+  "decoy": "Verde Vallis. Verde Vallis is an ancient river valley in the Sinus Sabaeus quadrangle on Mars. It is found in the Sinus Sabaeus quadrangle at 0.5° south latitude and 330.2° west longitude. It is named after a river in Arizona, USA."
+ }
+]
