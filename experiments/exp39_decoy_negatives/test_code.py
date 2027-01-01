@@ -98,6 +98,9 @@ def real_counts():
     design = m.cohorts(y, record, by, {whole[r["id"]] for r in fit}, set(), set())
     assert {k: len(v) for k, v in design.items()} == m.COHORTS
     assert sum(q["linked_to_training"] for q in design["decoy"]) == 409
+    from collections import Counter
+
+    print("unnamed titles:", {k: dict(sorted(Counter(q["unnamed"] for q in v).items())) for k, v in design.items()})
     retired = json.loads((HERE / "retired.json").read_bytes())["ids"]
     reserve = set(json.loads((EXP / "exp19_evidence_controls/allocation.json").read_bytes())["reserve"])
     reserve -= {v[0] for v in json.loads((EXP / "exp20_role_contrast/natural.json").read_bytes())}
@@ -109,7 +112,7 @@ def real_counts():
 def fake(gain, over_random, guard, n=744, seeds=m.SEEDS):
     """gain: exact set of decoy over hard; over_random: over random; guard: decoy over random on the guard questions."""
     rng = np.random.default_rng(0)
-    q = lambda i, extra: dict(id=f"q{i}", chain=[0, 1], group=i // 3, whole_file_group=i // 6, hops=2 + i % 3) | extra
+    q = lambda i, extra: dict(id=f"q{i}", chain=[0, 1], group=i // 3, whole_file_group=i // 6, hops=2 + i % 3, unnamed=i % 4 % 3) | extra
     design = dict(decoy=[q(i, dict(decoys=[2], linked_to_training=i % 2 == 0, support_in_training=i % 5 == 0,
                                    decoy_added_in_training=i % 7 == 0)) for i in range(n)], guard=[q(i, {}) for i in range(n, n + 1300)])
     raw = []
@@ -138,6 +141,8 @@ def test_analysis():
         assert abs(z["secondary"]["decoy_picked"]["mean"] + gain) < 0.01 and "not_linked_to_training" in z["described"]["subsets_of_the_primary"]
         json.dumps(z, allow_nan=False)
     assert z["described"]["all_arm"]["iterative"]["decoy_minus_all"]["n"] == 744
+    by = z["described"]["by_unnamed_titles"]
+    assert set(by) == {"0", "1", "2"} and sum(v["decoy"]["n"] for v in by.values()) == 744 and sum(v["guard"]["n"] for v in by.values()) == 1300
     less = m.analyze([r for r in raw if r["arm"] != "all"], design)  # the fourth arm has no part in the marks
     assert less["decision"] == z["decision"] and less["described"]["all_arm"] == "incomplete" and less["primary"] == z["primary"]
     assert less["secondary"] == z["secondary"]

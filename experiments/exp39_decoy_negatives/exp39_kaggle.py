@@ -145,11 +145,12 @@ def cohorts(y, record, rows_by_id, fitted_groups, trained_texts, added_texts):
         if "dropped" in r:
             continue
         row = rows_by_id[r["id"]]
-        ps = paragraphs_of(row)[1]
+        titles, ps = paragraphs_of(row)
         assert r["chain"] == chain(row)
         keep = {k: r[k] for k in ("id", "hops", "chain", "group", "whole_file_group")}
         keep["linked_to_training"] = r["whole_file_group"] in fitted_groups
         keep["support_in_training"] = any(ps[i] in trained_texts for i in r["chain"])
+        keep["unnamed"] = sum(not y.has(row["question"], titles[i]) for i in r["chain"])  # amendment 2: titles the question does not say
         if r["decoys"]:
             left = any(y.part_left(ps[i], r["bridge"]) for i in [*r["decoys"], *r["chain"]])
             keep.update(bridge=r["bridge"], control=r["control"], decoys=r["decoys"], step=r["step_to"], part_of_bridge_left=left,
@@ -299,6 +300,18 @@ def analyze(raw, design, smoke=False):
         not_linked_to_training=~flag("linked_to_training"), no_support_in_training=~flag("support_in_training"),
         no_decoy_added_in_training=~flag("decoy_added_in_training"), without_largest_group=whole != largest)
     z["subsets_of_the_primary"] = {k: interval(pair("iterative", "decoy", "hard")[:, m], group["group"][m]) for k, m in masks.items() if m.any()}
+    # amendment 2, described only: by how many gold titles do not occur in the question
+    z["by_unnamed_titles"] = {}
+    for name, questions, groups, table_of in (("decoy", new, group["group"], e), ("guard", guard, guard_group["group"], g)):
+        count = np.array([q["unnamed"] for q in questions])
+        for k in sorted(set(count.tolist())):
+            m = count == k
+            cell = z["by_unnamed_titles"].setdefault(str(k), {})
+            at = (lambda a: table_of[a, "iterative", "original"]) if name == "decoy" else (lambda a: table_of[a, "iterative"])
+            cell[name] = dict(n=int(m.sum()), hops={str(h): int(sum(q["hops"] == h for q, keep in zip(questions, m) if keep)) for h in (2, 3, 4)},
+                              exact_set={a: float(at(a)[:, m].mean()) for a in shown},
+                              decoy_minus_hard=interval((at("decoy") - at("hard"))[:, m], groups[m]),
+                              decoy_minus_random=interval((at("decoy") - at("random"))[:, m], groups[m]))
     if smoke:
         out["decision"] = "smoke: no decision"
         out.pop("primary")

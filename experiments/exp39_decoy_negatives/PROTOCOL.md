@@ -167,6 +167,15 @@ arms cannot be put down to the decoys. Estimated, not measured: 1.5 to 3 more ho
 
 No new fit starts after 10.5 hours of a session; a second session reuses the finished ones.
 
+## Amendment 2 (2027-01-01, before any full-run score)
+
+Approved by the author. **Described only, no mark:** the results split by how many gold passages of a question have a
+title that does not occur in the question ("unnamed"), by exp37's whole-word match on the full title. For each count, on
+the 744 and on the guard: questions and their hops, exact sets of every arm (iterative, text as written), [decoy minus
+hard] and [decoy minus random] with intervals. The idea of the split is credited to arXiv 2612.35738; that paper was not
+read for this amendment, and its definition may differ. The count goes with the number of hops, and a title with a
+qualifier such as "(film)" counts as unnamed unless the question has all of it.
+
 ## Decided by the author before registration
 
 The 98 scored questions leave the reserve; 1,000 training questions; margins of 3 and 2 points; the shared-word arm stays.
