@@ -13,6 +13,7 @@
 Tudo aqui é exploratório, em perguntas já usadas. Nada foi registrado nem rodou em GPU.
 
 **Atualização de 2027-01-01:** o [exp37](../../experiments/exp37_name_swap/README.md) foi registrado e rodou depois deste texto. O efeito de 5 pontos da isca injetada foi rejeitado (há um menor, de 2,4), e a marca da cadeia quebrada ficou indefinida. O restante desta página não foi revisto.
+Depois dele rodou o [exp38](../../experiments/exp38_decoy_names/README.md): quando a isca e os apoios têm o mesmo nome, o iterativo perde 7,8 pontos \[5,8; 10,1\] em conjunto exato em relação a nomes diferentes; sem escolhas anteriores na consulta o efeito não aparece. Falta o controle que renomeia outro nome.
 
 ## O que mudou nesta rodada
 

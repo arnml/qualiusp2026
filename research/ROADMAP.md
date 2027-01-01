@@ -22,6 +22,8 @@
 
 [Exp37](../experiments/exp37_name_swap/README.md) edited names in the texts. An injected bridge name misleads the iterative selector by less than the 5 points registered, and the test of removing it from the next passage was voided by its own renaming check. The large fall seen there is a description, not a result; a design that separates it from the disruption of renaming is still needed.
 
+[Exp38](../experiments/exp38_decoy_names/README.md) swapped names between supporting passages and decoys. Sharing the chain's name is part of why decoys win once earlier picks are in the query (7.8 points). It does not say what a fix should be: the next step is a training experiment with the negative sampling controlled, against which any new method must be measured.
+
 ## Extensions
 
 Cross-checkpoint transfer, a stronger benefit router and another reader depend on data and compute. Activation mediation remains a separate research direction. A negative sensitivity result narrows the interpretation to adaptation to conditioned inputs.

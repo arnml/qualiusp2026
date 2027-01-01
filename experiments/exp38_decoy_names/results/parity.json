@@ -1,0 +1,23 @@
+{
+ "share_with_another_set": {
+  "iterative_s0_original": 0.0,
+  "iterative_s0_rename_all": 0.0,
+  "first_step_s0_original": 0.0,
+  "first_step_s0_rename_all": 0.0,
+  "oneshot_s0_original": 0.0,
+  "oneshot_s0_rename_all": 0.0,
+  "iterative_s1_original": 0.0,
+  "iterative_s1_rename_all": 0.0,
+  "first_step_s1_original": 0.0,
+  "first_step_s1_rename_all": 0.0,
+  "oneshot_s1_original": 0.0,
+  "oneshot_s1_rename_all": 0.0,
+  "iterative_s2_original": 0.0,
+  "iterative_s2_rename_all": 0.0,
+  "first_step_s2_original": 0.0,
+  "first_step_s2_rename_all": 0.0,
+  "oneshot_s2_original": 0.0,
+  "oneshot_s2_rename_all": 0.0
+ },
+ "valid": true
+}
