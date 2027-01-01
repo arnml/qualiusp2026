@@ -12,6 +12,8 @@
 
 Tudo aqui é exploratório, em perguntas já usadas. Nada foi registrado nem rodou em GPU.
 
+**Atualização de 2027-01-01:** o [exp37](../../experiments/exp37_name_swap/README.md) foi registrado e rodou depois deste texto. O efeito de 5 pontos da isca injetada foi rejeitado (há um menor, de 2,4), e a marca da cadeia quebrada ficou indefinida. O restante desta página não foi revisto.
+
 ## O que mudou nesta rodada
 
 | Antes | Agora | Por quê |
@@ -48,7 +50,7 @@ a ponte não ganha · D: só diagnóstico · o que a seleção iterativa aprende
 | --- | --- | --- |
 | H1: o ganho do iterativo é menor nas perguntas com isca | os dois ganhos diferirem menos de 5 pontos | 23 pontos de diferença, exploratório |
 | H2: uma passada mais ligações não perde para o iterativo por mais de 3 pontos | o limite inferior ficar abaixo de −3, com o combinador ajustado só em treino | −0,9 no melhor caso, −8,3 no pior |
-| H3: escrever o nome da ponte num texto errado derruba o iterativo mais que um nome de controle | a diferença for menor que 5 pontos | não testado |
+| H3: escrever o nome da ponte num texto errado derruba o iterativo mais que um nome de controle | a diferença for menor que 5 pontos | **caiu:** 2,4 pontos \[1,7; 3,1\] ([exp37](../../experiments/exp37_name_swap/README.md), 2027-01-01) |
 | H4: nosso termo de ligação, treinado contra o atalho, ganha 4 pontos nas com isca | não ganhar, ou perder mais de 3 sem isca | não testado |
 | H5: em 4 saltos o iterativo usa algo além de nomes | não ganhar de uma passada mais ligações por 5 pontos | ganha por 9, em 117 perguntas |
 

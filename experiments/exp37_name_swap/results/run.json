@@ -1,0 +1,29 @@
+{
+ "pin": "746cac66a6ccbb5db2f1d3fb577b2ca5f9e0916e",
+ "smoke": false,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "start": 1798814716.253603,
+ "end": 1798816989.5356562,
+ "passes": {
+  "asked": 2992908,
+  "computed": 740178
+ },
+ "failures": {},
+ "versions": [
+  "3.13.16",
+  "2.11.0+cu130",
+  "5.24.1",
+  "2.1.3"
+ ],
+ "gpu": "Tesla T4",
+ "edited_hosts_over_the_limit": 0,
+ "sha256": {
+  "raw.jsonl": "ba83ccc7b64ed6df1e68a1dad25f4f44757b46b780acd5a5327a233c7a8ca0c5",
+  "allocation.json": "4a9c4931a4dd64c6f04db43d40c179f70abba4496d2cb19d51345308f29cf48f"
+ },
+ "script_sha256": "a805033744333d18b96e7676b1b64f6fcc997ef9ffa626c6d4a2d32ee60b8bb3"
+}

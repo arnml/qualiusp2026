@@ -1,0 +1,20 @@
+{
+ "share_with_another_set": {
+  "iterative_s0": 0.0,
+  "oneshot_s0": 0.0,
+  "iterative_s1": 0.0,
+  "oneshot_s1": 0.0,
+  "iterative_s2": 0.0,
+  "oneshot_s2": 0.0
+ },
+ "share_with_another_order": {
+  "iterative_s0": 0.0,
+  "oneshot_s0": 0.0,
+  "iterative_s1": 0.0,
+  "oneshot_s1": 0.0,
+  "iterative_s2": 0.0,
+  "oneshot_s2": 0.0
+ },
+ "questions": 1156,
+ "valid": true
+}

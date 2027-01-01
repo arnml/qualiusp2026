@@ -4,9 +4,19 @@ Run before any GPU run of the experiment.
 
 ## Changes made
 
-None yet. The verdict is "change the marks first"; the author decides before the protocol is registered.
-`test_code.py --full` passed on CPU (transformers 5.24.1, tiny random models) on the draft code.
-The counts quoted in the review were computed by the reviewer and not rechecked.
+Approved by the author on 2027-01-01 and made before registration (8b67ca4):
+
+1. The primary also requires harm against the original condition (item 1).
+2. break_chain measures the gain over the same checkpoint's first step (item 2), decides by an interval, not a point
+   estimate (item 3), and rename_all is read in both directions. Not adopted: requiring the whole interval of the
+   rename_all cost inside 2 points (item 4), for lack of power.
+3. Both marks must agree under linked groups of the eligible questions and of the whole file (item 8).
+4. Outcome table rewritten, with the inconclusive, undefined and void cases (item 5); limits stated (items 6, 7, 10).
+5. Code: parity checked before any edit and no mark on a void run (item 9); visibility of the bridge in the query is
+   recorded and the "no part of the bridge left" slice counts every word (item 7).
+
+`test_code.py --full` passed on CPU. The counts quoted in the review were computed by the reviewer; the run reproduces
+2,220 usable questions.
 
 ## Review
 

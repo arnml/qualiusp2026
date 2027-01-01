@@ -20,6 +20,8 @@
 
 [Exp34](../experiments/exp34_repair_check/README.md) tried a repair without training, dropping a wrong later pick and picking again. It failed both marks, so it is not pursued for this selector.
 
+[Exp37](../experiments/exp37_name_swap/README.md) edited names in the texts. An injected bridge name misleads the iterative selector by less than the 5 points registered, and the test of removing it from the next passage was voided by its own renaming check. The large fall seen there is a description, not a result; a design that separates it from the disruption of renaming is still needed.
+
 ## Extensions
 
 Cross-checkpoint transfer, a stronger benefit router and another reader depend on data and compute. Activation mediation remains a separate research direction. A negative sensitivity result narrows the interpretation to adaptation to conditioned inputs.
