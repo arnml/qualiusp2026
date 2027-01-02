@@ -15,8 +15,10 @@ Os ganhos e horas que elas propõem são palpites.
 - A referência mais próxima é o Beam Retrieval (NAACL 2024): no dev do MuSiQue-Ans, 20 candidatos, conjunto exato
   77,37 (feixe 1) e 79,31 (feixe 2), contra 53,50 do Ex(SA), com DeBERTa grande (Tabela 3, conferida na fonte,
   [arXiv 2308.08973v2](https://arxiv.org/html/2308.08973v2)). Os nossos números usam outros conjuntos de perguntas,
-  outro treino e k dado, então **não são comparáveis diretamente**. Nenhum experimento nosso mediu a distância nas
-  mesmas perguntas.
+  e outro treino, então **não são comparáveis diretamente**. O texto do artigo descreve uma parada por limiar, mas o
+  avaliador publicado tira o número de saltos do id da pergunta
+  ([test_model_tmp.py](https://github.com/canghongjian/beam_retriever/blob/main/test_model_tmp.py)), como o nosso k
+  dado. Nenhum experimento nosso mediu a distância nas mesmas perguntas.
 
 ## Fichas
 
