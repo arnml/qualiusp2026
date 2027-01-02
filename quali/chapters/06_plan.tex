@@ -1,7 +1,7 @@
 \chapter{Research Plan}
 \label{chap:plan}
 
-The rank-2 graft recovered much of the iterative recall gap and distinguished the correct predecessor from a distractor (Section~\ref{sec:res_oracle}). Experiment 19 showed that training with evidence adds more than tolerance to the format, and gave no evidence that it teaches the requested relation (Section~\ref{sec:res_controls}). Experiment 20 taught part of it with contrasting examples (Section~\ref{sec:res_teach}). The central question is now whether the remaining failure lies in the data or in the model, and whether natural questions need the relation.
+The rank-2 graft recovered much of the iterative recall gap and distinguished the correct predecessor from a distractor (Section~\ref{sec:res_oracle}). Experiment 19 showed that training with evidence adds more than tolerance to the format, and gave no evidence that it teaches the requested relation (Section~\ref{sec:res_controls}). Experiment 20 taught part of it with contrasting examples (Section~\ref{sec:res_teach}). A first test with more examples did not remove the remaining failure (experiment 22, Section~\ref{sec:semantic_test}). Whether it lies in the data or in the model, and whether natural questions need the relation, remain open.
 
 \section{Expected contribution and scope}
 \label{sec:plan_contrib}
@@ -47,7 +47,7 @@ We will preregister each study before scoring evaluation questions. The designs 
 \subsection{Core studies}
 \label{sec:core}
 
-Table~\ref{tab:followups} summarizes the tests of compactness and direct learning. Experiment 21 showed that rank 2 is compact for repair and that rank 16 also carries the benefit of evidence (Section~\ref{sec:res_dissociation}), so both ranks matter. Direct training is the baseline the graft must be judged against: if an adapter of the same rank trained directly does as well, extracting one from a full update has only explanatory value.
+Table~\ref{tab:followups} summarizes the tests of compactness and direct learning. Experiment 21 showed that rank 2 is compact for repair and that rank 16 also carries the benefit of evidence (Section~\ref{sec:res_dissociation}), so both ranks matter. Direct training is the baseline the graft must be judged against: if an adapter of the same rank trained directly does as well, extracting one from a full update has only explanatory value. Experiment 32 has done this for rank 16 only, on MuSiQue: the adapter trained directly on the one-shot selector was within 3 points of exact sets of the fully trained model in four of five models and inconclusive in ELECTRA ($-4.3$ points, $[-6.3,-2.3]$), so the general claim is not established. Only the directly trained adapter had its learning rate chosen among several values, and experiment 35, registered to repeat the comparison with equal tuning, has not run.
 
 \begin{table}[htbp]
 \centering
@@ -58,7 +58,7 @@ Table~\ref{tab:followups} summarizes the tests of compactness and direct learnin
 \toprule
 Study & Comparison & Interpretation \\
 \midrule
-Direct training & Train LoRA adapters \cite{hu2022lora} of ranks 2, 8 and 16 on the matched control using the conditioned pairs. Compare three seeds per dataset with the extracted graft and full model. & Test each adapter against the graft of the same rank using a one-sided 95\% lower bound and a proposed non-inferiority margin of 0.02 recall. Comparable performance can arise from different subspaces \cite{biderman2024loralearnsless,shuttleworth2025illusion}. \\
+Direct training & Train LoRA adapters \cite{hu2022lora} of ranks 2, 8 and 16 on the matched control using the conditioned pairs. Compare three seeds per dataset with the extracted graft and full model. Experiment 32 covers only rank 16 on MuSiQue, with exact sets. & Test each adapter against the graft of the same rank using a one-sided 95\% lower bound and a proposed non-inferiority margin of 0.02 recall. Comparable performance can arise from different subspaces \cite{biderman2024loralearnsless,shuttleworth2025illusion}. \\
 \addlinespace
 Stability & Repeat extraction across seeds. Compare retained energy, stable rank and principal angles with repeated Gaussian and seed-noise controls \cite{altaf2026noisebaseline}. & Report recovery per seed. Compare the first principal angle with the lower fifth percentile of the noise distribution. Test whether the vector-only update recovers less than 20\%. \\
 \addlinespace
@@ -72,7 +72,7 @@ Long chains & Compare the graft with one-shot selection and full iteration on re
 
 Experiment 20 showed that contrasting examples teach the role in simple sentences and not when another name stands between the person and the verb, and that they do not help on natural passages (Section~\ref{sec:res_teach}). Two questions follow.
 
-\textbf{Is the failure one of data or of the model?} Experiment 22 trains two selectors on passages with the same words in a different order. In one, the right name always stands next to the verb (``After meeting B, A founded X''). In the other, half of the sentences place the other name between them (``A, after meeting B, founded X''). The test uses 40 further relations and three constructions absent from the constructed passages, each in two forms with the same words, such as ``A, who once met B, founded X'' and ``B once met A, who founded X''. A case is solved only if both forms are right. Each construction is decided apart. It counts as taught if the gain exceeds 10 points and more than half of the cases are solved, with intervals corrected for the six comparisons. Success on one of the three (``according to B'') would only show transfer to a new phrase, because simple rules that fit the training passages also solve it. The protocol was registered before training, after two rounds of adversarial review. \textbf{It has no results yet.} If the failure persists, we will increase the number of examples and repeat the training with a larger cross-encoder.
+\textbf{Is the failure one of data or of the model?} Experiment 22 trains two selectors on passages with the same words in a different order. In one, the right name always stands next to the verb (``After meeting B, A founded X''). In the other, half of the sentences place the other name between them (``A, after meeting B, founded X''). The test uses 40 further relations and three constructions absent from the constructed passages, each in two forms with the same words, such as ``A, who once met B, founded X'' and ``B once met A, who founded X''. A case is solved only if both forms are right. Each construction is decided apart. It counts as taught if the gain exceeds 10 points and more than half of the cases are solved, with intervals corrected for the six comparisons. Success on one of the three (``according to B'') would only show transfer to a new phrase, because simple rules that fit the training passages also solve it. The protocol was registered before training, after two rounds of adversarial review. \textbf{No gain was found.} In cases solved, the second selector minus the first gave $-1.1$ points $[-2.7,0.5]$, $-0.1$ $[-0.3,0.1]$ and $0.0$ $[0.0,0.0]$ on the three constructions (99.17\% intervals over 40 relations), and the second selector solved none of the cases. At this dose and with these sentences, such examples give no gain of 10 points on any construction. This does not show that the model is unable to learn it. A possible next step, not registered, is to increase the number of examples and repeat the training with a larger cross-encoder.
 
 \textbf{Do natural questions need the role?} The natural steps of experiment 20 were chosen by titles, so names may suffice in many of them. We will annotate a sample of steps for whether the relation is needed to choose the passage, before scoring any model on it. If few steps need it, the lack of benefit reflects the benchmark. If many do and accuracy does not improve, the skill learned from constructed sentences does not transfer.
 
@@ -149,8 +149,8 @@ Table~\ref{tab:rq} maps the research questions of Chapter~\ref{chap:intro} to th
 \toprule
 RQ & Evidence so far & Follow-up \\
 \midrule
-RQ1 & The matched rank-2 graft recovers 86.8\% of the recall gap on MuSiQue (Section~\ref{sec:res_matched}) mostly as repair (Section~\ref{sec:res_dissociation}). Rank 16 also carries the benefit of evidence. & Direct training, stability \\
-RQ2 & The graft increases sensitivity to earlier evidence but falls short of the full model (Section~\ref{sec:res_oracle}). Content matters beyond format; use of the relation is not shown (Section~\ref{sec:res_controls}). Contrasting examples teach the role in part (Section~\ref{sec:res_teach}). & Contrasts with intervening names, annotated natural steps \\
+RQ1 & The matched rank-2 graft recovers 86.8\% of the recall gap on MuSiQue (Section~\ref{sec:res_matched}) mostly as repair (Section~\ref{sec:res_dissociation}). Rank 16 also carries the benefit of evidence. A rank-16 adapter trained directly reaches the full model in four of five models (experiment 32). & Direct training at other ranks and with equal tuning, stability \\
+RQ2 & The graft increases sensitivity to earlier evidence but falls short of the full model (Section~\ref{sec:res_oracle}). Content matters beyond format; use of the relation is not shown (Section~\ref{sec:res_controls}). Contrasting examples teach the role in part (Section~\ref{sec:res_teach}); more examples with intervening names gave no gain (Section~\ref{sec:semantic_test}). & Annotated natural steps \\
 RQ3 & Separate updates show high recovery, including 89.5\% on the HotpotQA follow-up set (Section~\ref{sec:audit}). & Stability, optional transfer \\
 RQ4 & Full iteration improves answers on long chains; the four-hop recall gain is not robust. The overall matched result is inconclusive (Sections~\ref{sec:res_matched}, \ref{sec:res_long}--\ref{sec:res_cascade}). & Four-hop graft test, reserved set, optional routing and second reader \\
 \bottomrule
@@ -184,7 +184,7 @@ Table~\ref{tab:schedule} lists the planned activities by month after the qualifi
 \toprule
 Activity & Months \\
 \midrule
-Reserve confirmation data; contrasts with intervening names & 1--3 \\
+Reserve confirmation data; annotate natural steps & 1--3 \\
 Stability, component removal and direct training & 1--3 \\
 Four-hop graft test and optional routing study & 3--4 \\
 Optional evaluation with a second reader & 4--5 \\

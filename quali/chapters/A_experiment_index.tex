@@ -1,7 +1,7 @@
 \chapter{Experiment Index}
 \label{app:index}
 
-Table~\ref{tab:index} lists the studies by identifier. Experiments 1, 2 and 5 were exploratory. Experiment 4 followed a staged design. The later protocol summaries for these four studies are retrospective. Experiment 3 and experiments 6 onward have prospective protocols. A confirmed result met a declared decision rule, a null result did not, and context denotes work used only for motivation. Section~\ref{sec:audit} explains the exception to the planned exclusions in experiment 16. Code, reports and the audit are available at \url{https://github.com/arnml/qualiusp2026}.
+Tables~\ref{tab:index} and~\ref{tab:index_later} list the studies by identifier. The studies after experiment 23 are not yet discussed in the chapters, except where a section is given. Experiments 1, 2 and 5 were exploratory. Experiment 4 followed a staged design. The later protocol summaries for these four studies are retrospective. Experiment 3 and the experiments from 6 onward that were run have prospective protocols; number 28 is unused. A confirmed result met a declared decision rule, a null result did not, and context denotes work used only for motivation. Section~\ref{sec:audit} explains the exception to the planned exclusions in experiment 16. Code, reports and the audit are available at \url{https://github.com/arnml/qualiusp2026}.
 
 \begin{table}[htbp]
 \centering
@@ -35,8 +35,38 @@ No. & Question & Answer (status) & Section \\
 19 & Does iterative training teach format, names or relations? & Content beyond format (confirmed, $+19.3$ points); role accuracy no better than control. & \ref{sec:res_controls} \\
 20 & Can contrasting examples teach the relation? & In part ($+72.1$ points, one pattern fails); no natural benefit & \ref{sec:res_teach} \\
 21 & At what rank does a graft give a benefit of evidence? & Rank 16: $+13.4$ points over the harmless level (confirmed) & \ref{sec:res_dissociation} \\
-22 & Do examples repair the failure on intervening names? & No results yet (registered) & \ref{sec:semantic_test} \\
+22 & Do examples repair the failure on intervening names? & No useful gain on any of three constructions (null) & \ref{sec:semantic_test} \\
 23 & Do the grafts keep the four-hop gain? & Not established (reused questions) & \ref{sec:res_long} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Experiment index, continued: studies after experiment 23.}
+\label{tab:index_later}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabularx}{\textwidth}{@{}r>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+No. & Question & Answer (status) & Section \\
+\midrule
+24 & Can training make the benefit of an earlier passage depend on its content? & Draft, not pursued; not run & --- \\
+25 & How much can an ideal bridge add? & Annotated bridge answers: $+8.9$ points of exact sets over the question alone, no better than the selector's own picks (passed its gate) & --- \\
+26 & Do the annotated answers add to the same checkpoint? & Yes: $+13.4$ points over the question alone; its own earlier picks add 16.1 (confirmed) & --- \\
+27 & Can a residual be trained to be zero under wrong evidence? & No: 42.1\% of exact sets against 58.1\% for plain concatenation (rejected; screening) & --- \\
+29 & Can a fixed-rank graft selected on evidence keep more of the benefit? & Registered screen; no report in the repository & --- \\
+30 & Beam search that rejects wrong chains & Dropped before registration: Beam Retrieval already trains this way; not run & --- \\
+31 & Does a low-rank graft keep the gain in exact sets over one-shot selection? & Rank 16 keeps it in all five models (confirmed; 707 of 718 questions have two hops) & --- \\
+32 & Does a rank-16 change trained directly reach the full model? & In four of five models; general claim not established (null) & \ref{sec:core} \\
+33 & Is there room to recover from a wrong first pick? & 4.6 points, under the mark of 5 (null) & --- \\
+34 & Can a wrong later pick be repaired without training? & Both marks failed: 4.2 points recovered, AUC 0.62 (null) & --- \\
+35 & Does the direct rank-16 lead survive equal tuning? & Registered, not run & --- \\
+36 & Does scoring evidence sets as trees help? & Draft, on hold; not run & --- \\
+37 & Does the iterative selector follow bridge names? & 5-point effect rejected; a smaller one, $+2.4$ points $[1.7,3.1]$ (null) & --- \\
+38 & Why do decoys that repeat the bridge name win? & Shared names cost 7.8 points of exact sets $[5.8,10.1]$ (confirmed) & --- \\
+39 & Do decoys used as training negatives help? & No: $-1.4$ points $[-3.1,0.2]$ against a shared-word control (rejected) & --- \\
 \bottomrule
 \end{tabularx}
 \end{table}

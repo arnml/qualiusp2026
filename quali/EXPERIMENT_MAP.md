@@ -35,6 +35,27 @@
 | [exp21](../experiments/exp21_benefit_by_rank/README.md) | Benefit of evidence by graft rank | Ch. 5.1 | C (three tests in sequence) | rank 2 −6.1 points against the full model; rank 16 +13.4 [8.6, 18.3] over the harmless level |
 | [exp23](../experiments/exp23_graft_four_hop/README.md) | Do the grafts keep the four-hop gain? (reanalysis of the exp13 questions) | Ch. 5.4 | N (not established) | full − one shot +3.8 [−4.2, 12.6]; rank 16 − full −1.3 [−2.8, 0.2]; rank 2 − full −5.2 [−8.9, −1.1] |
 
+## Done or registered after exp23, not yet in the results chapter
+
+| Exp | What | Status | Key number |
+|---|---|---|---|
+| [exp22](../experiments/exp22_intervening_names/README.md) | More examples with intervening names (cited in Ch. 6 and the appendix) | N (no useful gain) | −1.1, −0.1 and 0.0 points on three constructions |
+| [exp24](../experiments/exp24_content_dependence/PROTOCOL.md) | Content-dependent benefit | draft, not pursued, not run | — |
+| [exp25](../experiments/exp25_oracle_bridge/README.md) | What an ideal bridge adds | passed its gate | +8.9 [4.8, 13.1] exact set |
+| [exp26](../experiments/exp26_answer_control/README.md) | Annotated answers on the same checkpoint | C (gate holds) | +13.4 [9.4, 17.4] exact set |
+| [exp27](../experiments/exp27_null_residual/README.md) | Residual trained to be zero under wrong evidence | rejected (screening) | 42.1 vs 58.1 exact set |
+| [exp29](../experiments/exp29_functional_selection/PROTOCOL.md) | Evidence-aware singular component selection | registered; no report in the repository | — |
+| [exp30](../experiments/exp30_beam_rejection/README.md) | Beam search with chain rejection | dropped before registration, not run | — |
+| [exp31](../experiments/exp31_retained_gain/README.md) | Gain over one shot kept by low-rank grafts, five models | C (rank 16) | rank 16 − full −1.6 to −0.2 |
+| [exp32](../experiments/exp32_direct_lowrank/README.md) | Rank 16 trained directly (cited in Ch. 6 and the appendix) | N (not established) | ELECTRA −4.3 [−6.3, −2.3] |
+| [exp33](../experiments/exp33_recovery_room/README.md) | Room to recover from a wrong first pick | N (under the mark) | 4.6 points (mark 5) |
+| [exp34](../experiments/exp34_repair_check/README.md) | Repair of a wrong later pick without training | N | 4.2 points; AUC 0.62 |
+| [exp35](../experiments/exp35_fair_tuning/PROTOCOL.md) | Equal tuning for the direct rank-16 lead | registered, not run | — |
+| [exp36](../experiments/exp36_tree_set/PROTOCOL.md) | Evidence sets scored as trees | draft, on hold, not run | — |
+| [exp37](../experiments/exp37_name_swap/README.md) | Bridge names written into other passages | N (5-point effect rejected) | +2.4 [1.7, 3.1] exact set |
+| [exp38](../experiments/exp38_decoy_names/README.md) | Names shared by decoys and supports | C | +7.8 [5.8, 10.1] exact set |
+| [exp39](../experiments/exp39_decoy_negatives/README.md) | Decoys as training negatives | rejected | −1.4 [−3.1, +0.2] against the shared-word control |
+
 ## Historical studies (appendix only)
 
 | Exp | What | Why not in the text now | Revisit if |
