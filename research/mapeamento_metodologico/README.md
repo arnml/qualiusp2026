@@ -95,3 +95,23 @@ Leitura nossa:
 
 MECS (precisa do PDF salvo à mão), o artigo do EGR, e a submissão OpenReview vuh798aNjV. Não foram percorridas as
 citações do Beam Retrieval, do MECS e do SetR.
+
+## Ciclos 2 e 3 (2027-01-02): a pergunta pode mudar, desde que continue em multi-salto
+
+| Ficha | Direção | Resultado |
+|---|---|---|
+| [10](10_ciclo2_corpus_aberto.md) | recuperação em corpus aberto com modelos pequenos | nenhuma candidata; o treino nos próprios estados já foi publicado (2610.40409) |
+| [11](11_ciclo2_custo.md) | modelos pequenos no lugar do LLM | nenhuma; já publicado em várias formas |
+| [12](12_ciclo2_lacunas.md) | leitor, compressão, fatos, tabelas, português, atalhos | nenhuma com folga confiável, pouca disputa e método novo |
+| [13](13_ciclo3_codex.md) | a partir dos nossos resultados | uma pista: verificador que escolhe entre os conjuntos de dois seletores |
+
+Buscas curtas, sem leitura linha a linha. "Nenhuma" quer dizer que não achamos, não que não exista.
+
+**A pista que resta.** Nas perguntas de 3 e 4 saltos do exp26, com a semente 0, o seletor iterativo acha o conjunto
+exato em 50,8%, o de uma passada em 38,8%, e escolher o certo entre os dois com o gabarito daria 61,7%
+([análise exploratória dos resultados salvos](../tese_2027_01/analise_resultados_salvos/RESULTS.md)). Um cross-encoder
+pequeno treinado nas discordâncias tentaria recuperar parte desses 10,9 pontos.
+
+Ressalvas: 10,9 é o teto, não o ganho esperado (o Codex palpita +2 a +5); a comparação justa inclui a **média das notas
+dos dois seletores** e um feixe de mesmo custo, que podem ficar com o mesmo ganho; o SetCE já reordena conjuntos
+completos e o Beam Retrieval treina com cadeias concorrentes, então a novidade é pequena.

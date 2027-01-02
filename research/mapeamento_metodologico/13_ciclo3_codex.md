@@ -1,0 +1,19 @@
+# Ciclo 3: proposta e crítica a partir dos nossos resultados
+
+Codex (gpt-6.2-sol, high, somente leitura), 2027-01-02. Relatório na íntegra. Saída de modelo, não conferida, salvo o que o README do mapeamento diz.
+
+**A new method with a strong gain is possible, but I wouldn’t make it the thesis’s success condition.** I’d call a gain strong at **+5 percentage points against a well-tuned baseline at matched cost**. The best lead is in the saved rankings: our selectors get different questions right.
+
+### 1. Train a verifier on disagreements between selectors
+
+Keep the one-shot and iterative checkpoints frozen. When they propose different *k*-passage sets, give a small cross-encoder the question, the shared passages, and the passages unique to each set. Train it to choose between the two actual proposals. In the saved Exp26 replay on 3–4-hop questions, choosing with the labels raises exact-set accuracy from **50.8% to 61.7%** for seed 0. I’d expect **+2–5 points** on similar questions. The **+10.9** is the ceiling for those two proposals on that sample. [Saved-ranking analysis](../../research/tese_2027_01/analise_resultados_salvos/RESULTS.md)
+
+**Prior art and kill test.** SetCE already reranks complete sets, and Beam Retrieval trains on competing chains. I’m unsure whether anyone has tested this exact pairwise comparison of two frozen selectors. Do one MiniLM fit on actual disagreements and screen it on held-out linked groups. Drop it below **+3 exact-set points** over the stronger selector, or if independent SetCE-style scoring of the same proposals matches it. The strongest objection is that a stronger iterative baseline or a compute-matched beam may erase the complementarity. [SetCE](https://arxiv.org/html/2607.05712) · [Beam Retrieval](https://aclanthology.org/2024.naacl-long.96/)
+
+### 2. Spend one extra passage where it can complete the chain
+
+Use the gap between the weakest selected passage and the next candidate to allocate an extra passage to uncertain questions under a fixed mean prompt-token budget. The saved score gap detects incorrect sets at **0.817 AUC**. Exp33 gained **11.5 points of complete-support coverage** by giving *everyone* one extra pick. My estimate is **0–4 points over a budget-matched allocation**. The strongest objection is that the gap detects failure, while the useful target is *recoverable* failure. In the same audit, using the gap to decide when to swap a passage gained zero. [Saved-ranking analysis](../../research/tese_2027_01/analise_resultados_salvos/RESULTS.md) · [Exp33](../../experiments/exp33_recovery_room/README.md)
+
+**Prior art and kill test.** Adaptive-k already uses score gaps, so this is an efficiency comparison with limited novelty. Replay the cached rankings on CPU against random allocation and Exp10’s adaptive policy at the same measured token budget. Drop it below **+3 points of complete-support coverage** over the better baseline. If it passes, check answer F1 with a predicted cutoff. [Adaptive-k](https://arxiv.org/html/2506.08479) · [Exp10](../../experiments/exp10_adaptive_iterative/README.md)
+
+**Most defensible thesis:** *What does iterative evidence selection learn, and when does that help?* Exp19 separates evidence content from input format. Exp31 shows that rank 16 preserves the exact-set gain across five small selectors on overwhelmingly two-hop questions. Exp38 shows that shared bridge names can cause errors, while Exp39 shows that sampling those decoys as negatives failed at the tested dose. Confirm those findings on reserved linked groups against a stronger baseline. Use Exp40 to establish that baseline and Exp41 to measure oracle headroom. I’d screen the verifier first and make it a thesis chapter only if the gain survives that comparison. [Claim ledger](../../experiments/HYPOTHESES.md)
