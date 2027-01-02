@@ -24,7 +24,7 @@
 
 [Exp38](../experiments/exp38_decoy_names/README.md) swapped names between supporting passages and decoys. Sharing the chain's name is part of why decoys win once earlier picks are in the query (7.8 points). It does not say what a fix should be: the next step is a training experiment with the negative sampling controlled, against which any new method must be measured.
 
-[Exp39](../experiments/exp39_decoy_negatives/PROTOCOL.md) is that training experiment, registered and not run. Registering it retired 98 questions that exp37 had scored from the [exp21](../experiments/exp21_benefit_by_rank/allocation.json) reserve: 431 remain ([list](../experiments/exp39_decoy_negatives/retired.json)).
+[Exp39](../experiments/exp39_decoy_negatives/README.md) is that training experiment. Its mark was rejected: putting the decoys among the negatives (3.5% of the pairs) did not gain 3 points over a shared-word control (−1.4 [−3.1, +0.2]). Training on all negatives, described with no mark and with about 2.5 times the pairs, gained 5.4 points over random negatives, so a new method has to be compared against that too. Registering it retired 98 questions that exp37 had scored from the [exp21](../experiments/exp21_benefit_by_rank/allocation.json) reserve: 431 remain ([list](../experiments/exp39_decoy_negatives/retired.json)).
 
 ## Extensions
 

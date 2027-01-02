@@ -45,6 +45,8 @@ Replacing a same-question distractor with the correct predecessor improved next-
 
 [Experiment 38](experiments/exp38_decoy_names/README.md) asked why a wrong passage that repeats the bridge name beats the next evidence passage. Giving the decoys and the supporting passages different names raises the iterative selector's exact sets by 7.8 points (95% CI 5.8–10.1) over giving them the same name; the selectors that see no earlier pick show no such effect. Renaming also changes other things in a passage, and no other name was renamed as a placebo.
 
+[Experiment 39](experiments/exp39_decoy_negatives/README.md) then trained with every decoy among the negatives. It did not gain 3 points of exact set over a control that uses wrong passages sharing other words with the question (−1.4 points, 95% CI −3.1 to +0.2). This covers one dose (3.5% of the training pairs) on 1,000 questions and one epoch.
+
 The full iterative model improved four-hop recall by 5.5 percentage points and answer F1 by 0.076 on questions with at least three hops. The [claim ledger](experiments/HYPOTHESES.md) records subgroup selection, null results and uncertainty.
 
 ## Verify from a public clone
